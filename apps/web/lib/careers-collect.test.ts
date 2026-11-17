@@ -183,10 +183,11 @@ test('같은 회사가 두 ATS 에 올린 같은 공고는 하나만', () => {
   assert.equal(dedupeJobs([a, b]).length, 1)
 })
 
-test('스킬을 못 찾은 공고는 적합도에서 스킬 몫이 빠진다', () => {
+test('스킬을 못 찾은 공고는 스킬 몫을 절반(모름)으로 본다 — 직무만 맞아서 100%가 되지 않게', () => {
   const job = { ...toCareerJob(raw({}), 'x')!, skills: [] }
   const fit = computeFit(job, { ...emptyCareerProfile(), skills: ['Rust'], roles: ['frontend'] })
-  assert.equal(fit.score, 100)
+  // 스킬 40 중 20 + 직무 25 → 45/65
+  assert.equal(fit.score, Math.round((45 / 65) * 100))
 })
 
 test('한 회사 공고 절반 이상에 반복되는 문단은 지운다', () => {

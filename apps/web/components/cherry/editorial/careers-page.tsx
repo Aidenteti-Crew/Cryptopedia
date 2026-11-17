@@ -8,10 +8,12 @@ import {
   CAREER_ROLES,
   CAREER_SKILLS,
   EMPLOYMENT_TYPES,
+  EXPERIENCE_LEVELS,
   SALARY_STEPS,
   nearestSalaryStep,
   WORK_MODES,
   computeFit,
+  countCheckedConditions,
   emptyCareerProfile,
   formatLocation,
   formatMoney,
@@ -22,9 +24,12 @@ import {
   labelOf,
   loadCareerProfile,
   loadCurrency,
+  loadStarred,
   saveCareerProfile,
   saveCurrency,
+  saveStarred,
   searchJobs,
+  sourceName,
   type CareerFit,
   type CareerJob,
   type CareerProfile,
@@ -33,6 +38,7 @@ import {
 } from '@/lib/careers'
 
 import { AboutHeader } from './about-header'
+import { CareerStarButton } from './career-star-button'
 
 /* 채용 (/careers) — 블록체인 지식과 같은 흰 바탕 화면(읽기 쉬움이 우선). 깊이 없이 한 화면:
    왼쪽 = 내 조건(체크하는 즉시 저장 · 반영), 오른쪽 = 검색 + 공고 목록.
@@ -80,6 +86,8 @@ export function CareersPage({ data }: { data: CareersData }) {
   const [profile, setProfile] = useState<CareerProfile>(emptyCareerProfile)
   const [currency, setCurrency] = useState<Currency>('KRW')
   const [query, setQuery] = useState('')
+  const [starred, setStarred] = useState<string[]>([])
+  const [starredOnly, setStarredOnly] = useState(false)
   const [panelOpen, setPanelOpen] = useState(false) // 모바일에서만 접고 편다
   const panel = useStickyTop<HTMLElement>()
 
@@ -87,13 +95,18 @@ export function CareersPage({ data }: { data: CareersData }) {
     const saved = loadCareerProfile()
     if (saved) setProfile(saved)
     setCurrency(loadCurrency())
+    setStarred(loadStarred())
   }, [])
 
   const update = (next: CareerProfile) => {
     setProfile(next)
-    const empty =
-      !next.roles.length && !next.skills.length && !next.workModes.length && !next.minSalary
-    saveCareerProfile(empty ? null : next)
+    saveCareerProfile(countCheckedConditions(next) ? next : null)
+  }
+
+  const toggleStar = (id: string) => {
+    const next = starred.includes(id) ? starred.filter((item) => item !== id) : [...starred, id]
+    setStarred(next)
+    saveStarred(next)
   }
 
   const changeCurrency = (next: Currency) => {
@@ -115,18 +128,15 @@ export function CareersPage({ data }: { data: CareersData }) {
   // 조건이 있으면 잘 맞는 순, 없으면 최신 순
   const jobs = useMemo(() => {
     const byRecent = (a: CareerJob, b: CareerJob) => b.postedAt.localeCompare(a.postedAt)
-    return [...searchJobs(listable, query)].sort(
+    const pool = starredOnly ? listable.filter((job) => starred.includes(job.id)) : listable
+    return [...searchJobs(pool, query)].sort(
       ready
         ? (a, b) => (fits.get(b.id)?.score ?? 0) - (fits.get(a.id)?.score ?? 0) || byRecent(a, b)
         : byRecent
     )
-  }, [listable, query, fits, ready])
+  }, [listable, query, fits, ready, starredOnly, starred])
 
-  const checkedCount =
-    profile.roles.length +
-    profile.skills.length +
-    profile.workModes.length +
-    (profile.minSalary ? 1 : 0)
+  const checkedCount = countCheckedConditions(profile)
 
   return (
     <div className="editorial-root min-h-screen bg-[var(--editorial-paper)] text-[var(--editorial-ink)]">
@@ -201,29 +211,43 @@ export function CareersPage({ data }: { data: CareersData }) {
               />
             </label>
 
-            <p
-              role="status"
-              aria-live="polite"
-              className="py-3 text-[13px] text-[var(--editorial-muted)]"
-            >
-              <strong className="font-medium tabular-nums text-[var(--editorial-ink)]">
-                {jobs.length}
-              </strong>
-              개 ·{' '}
-              {ready ? '잘 맞는 순' : '최신 순 · 직무나 스킬을 체크하면 잘 맞는 순으로 바뀌어요'}
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+              <p
+                role="status"
+                aria-live="polite"
+                className="text-[13px] text-[var(--editorial-muted)]"
+              >
+                <strong className="font-medium tabular-nums text-[var(--editorial-ink)]">
+                  {jobs.length}
+                </strong>
+                개 ·{' '}
+                {ready ? '잘 맞는 순' : '최신 순 · 직무나 스킬을 체크하면 잘 맞는 순으로 바뀌어요'}
+              </p>
+              <Chip on={starredOnly} onClick={() => setStarredOnly((on) => !on)}>
+                관심 공고만
+                <span className="tabular-nums">{starred.length}</span>
+              </Chip>
+            </div>
 
             {jobs.length ? (
               <ol className="divide-y divide-[var(--editorial-line)] border-y border-[var(--editorial-line)]">
                 {jobs.map((job) => (
                   <li key={job.id}>
-                    <JobRow job={job} fit={fits.get(job.id)} currency={currency} />
+                    <JobRow
+                      job={job}
+                      fit={fits.get(job.id)}
+                      currency={currency}
+                      starred={starred.includes(job.id)}
+                      onToggleStar={() => toggleStar(job.id)}
+                    />
                   </li>
                 ))}
               </ol>
             ) : (
               <p className="border-y border-[var(--editorial-line)] py-16 text-center text-[15px] text-[var(--editorial-ink)]">
-                맞는 공고가 없어요
+                {starredOnly && !query
+                  ? '별표한 공고가 없어요 · 공고 오른쪽 ☆을 눌러 모아 보세요'
+                  : '맞는 공고가 없어요'}
               </p>
             )}
 
@@ -274,6 +298,22 @@ function ProfilePanel({
             {skill}
           </Chip>
         ))}
+      </Group>
+
+      <Group label="경력">
+        {/* 하나만 고른다 — 다시 누르면 고르지 않음 */}
+        {EXPERIENCE_LEVELS.map((level) => {
+          const on = profile.experience === level.id
+          return (
+            <Chip
+              key={level.id}
+              on={on}
+              onClick={() => onChange({ ...profile, experience: on ? null : level.id })}
+            >
+              {level.label}
+            </Chip>
+          )
+        })}
       </Group>
 
       <Group label="근무">
@@ -395,10 +435,14 @@ function JobRow({
   job,
   fit,
   currency,
+  starred,
+  onToggleStar,
 }: {
   job: CareerJob
   fit: CareerFit | undefined
   currency: Currency
+  starred: boolean
+  onToggleStar: () => void
 }) {
   const matched = new Set(fit?.matchedSkills)
   const facts = [
@@ -409,6 +453,7 @@ function JobRow({
     },
     { label: '연봉', value: formatSalary(job.salary, currency) },
     { label: '기간', value: formatPeriod(job) },
+    { label: '출처', value: sourceName(job) },
   ].filter((fact): fact is { label: string; value: string } => !!fact.value)
 
   return (
@@ -451,27 +496,30 @@ function JobRow({
       <div className="flex shrink-0 items-center justify-between gap-4 sm:flex-col sm:items-end sm:justify-start">
         {/* 하나도 안 맞는 공고는 0% 대신 비워 둔다 — 맞는 공고의 숫자만 눈에 띄게 */}
         {fit && fit.score > 0 ? <FitScore score={fit.score} /> : <span />}
-        {job.sourceUrl ? (
-          <a
-            href={job.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${job.company} ${job.title} 원문에서 지원 (새 창)`}
-            className={APPLY_BUTTON}
-          >
-            지원하기
-            <ArrowUpRight size={15} aria-hidden />
-          </a>
-        ) : (
-          <span
-            aria-disabled
-            title="샘플 공고라 원문 링크가 없어요"
-            className={`${APPLY_BUTTON} cursor-not-allowed opacity-40`}
-          >
-            지원하기
-            <ArrowUpRight size={15} aria-hidden />
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          <CareerStarButton on={starred} onToggle={onToggleStar} label={job.title} />
+          {job.sourceUrl ? (
+            <a
+              href={job.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${job.company} ${job.title} 원문에서 지원 (새 창)`}
+              className={APPLY_BUTTON}
+            >
+              지원하기
+              <ArrowUpRight size={15} aria-hidden />
+            </a>
+          ) : (
+            <span
+              aria-disabled
+              title="샘플 공고라 원문 링크가 없어요"
+              className={`${APPLY_BUTTON} cursor-not-allowed opacity-40`}
+            >
+              지원하기
+              <ArrowUpRight size={15} aria-hidden />
+            </span>
+          )}
+        </div>
       </div>
     </article>
   )

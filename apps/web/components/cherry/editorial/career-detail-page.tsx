@@ -7,19 +7,22 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import {
   CAREER_ROLES,
   EMPLOYMENT_TYPES,
-  JOB_SOURCES,
-  KOREA_ELIGIBILITY,
+  SENIORITY_LABELS,
   formatLocation,
   formatPeriod,
   formatSalary,
   labelOf,
   loadCurrency,
+  loadStarred,
+  saveStarred,
+  sourceName,
   type CareerJob,
   type Currency,
 } from '@/lib/careers'
 import type { CareerDetail } from '@/lib/careers-translate'
 
 import { AboutHeader } from './about-header'
+import { CareerStarButton } from './career-star-button'
 
 /* 채용 공고 상세 (/careers/[id]) — 목록과 같은 흰 바탕 화면.
    수집한 원문 공고를 AI 로 한국어 정리한 것(요약 · 주요 업무 · 자격 요건 · 우대 · 근무 조건)을 보이고,
@@ -37,8 +40,19 @@ const SECTIONS: { key: keyof Omit<CareerDetail, 'summary' | 'korea'>; label: str
 export function CareerDetailPage({ job, detail }: { job: CareerJob; detail: CareerDetail | null }) {
   // 연봉 통화는 목록에서 고른 것과 같게 (이 브라우저에 저장된 값)
   const [currency, setCurrency] = useState<Currency>('KRW')
-  useEffect(() => setCurrency(loadCurrency()), [])
+  const [starred, setStarred] = useState(false)
+  useEffect(() => {
+    setCurrency(loadCurrency())
+    setStarred(loadStarred().includes(job.id))
+  }, [job.id])
 
+  const toggleStar = () => {
+    const rest = loadStarred().filter((id) => id !== job.id)
+    saveStarred(starred ? rest : [...rest, job.id])
+    setStarred(!starred)
+  }
+
+  // 한국 지원 여부는 적지 않는다 — 지원 불가 공고는 수집 단계에서 이미 걸렀다 (11/11 회의)
   const facts = [
     { label: '위치', value: formatLocation(job) },
     {
@@ -46,10 +60,10 @@ export function CareerDetailPage({ job, detail }: { job: CareerJob; detail: Care
       value: job.employment ? labelOf(EMPLOYMENT_TYPES, job.employment) : '미기재',
     },
     { label: '직무', value: labelOf(CAREER_ROLES, job.role) },
+    { label: '경력', value: SENIORITY_LABELS[job.seniority] },
     { label: '연봉', value: formatSalary(job.salary, currency) },
-    { label: '한국에서 지원', value: labelOf(KOREA_ELIGIBILITY, job.koreaEligible) },
     { label: '모집 기간', value: formatPeriod(job) },
-    { label: '출처', value: labelOf(JOB_SOURCES, job.source) },
+    { label: '출처', value: sourceName(job) },
   ]
 
   return (
@@ -70,18 +84,21 @@ export function CareerDetailPage({ job, detail }: { job: CareerJob; detail: Care
           <h1 className="min-w-0 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-[var(--editorial-strong)] sm:text-[34px]">
             {job.title}
           </h1>
-          {job.sourceUrl && (
-            <a
-              href={job.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${job.company} ${job.title} 원문에서 지원 (새 창)`}
-              className={`${APPLY_BUTTON} shrink-0 sm:mt-1`}
-            >
-              지원하기
-              <ArrowUpRight size={15} aria-hidden />
-            </a>
-          )}
+          <div className="flex shrink-0 items-center gap-2 sm:mt-1">
+            <CareerStarButton on={starred} onToggle={toggleStar} label={job.title} />
+            {job.sourceUrl && (
+              <a
+                href={job.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${job.company} ${job.title} 원문에서 지원 (새 창)`}
+                className={APPLY_BUTTON}
+              >
+                지원하기
+                <ArrowUpRight size={15} aria-hidden />
+              </a>
+            )}
+          </div>
         </div>
         <p className="mt-4 text-[16px] leading-7 text-[var(--editorial-ink)]">
           {detail?.summary ?? job.summaryKo ?? '한국어 요약을 준비하고 있어요.'}

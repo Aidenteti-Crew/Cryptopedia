@@ -38,6 +38,22 @@ export const EMPLOYMENT_TYPES = [
   { id: 'intern', label: '인턴' },
 ] as const
 
+/* 내 경력 — 연차 구간. 마이 페이지(로그인 후)에서도 같은 칸을 쓴다.
+   공고의 seniority 와 비교한다: 구간마다 잘 맞는 단계를 정해 두고, 한 단계 차이는 절반 점수 */
+export const EXPERIENCE_LEVELS = [
+  { id: '0-1', label: '1년 미만' },
+  { id: '1-3', label: '1~3년' },
+  { id: '3-5', label: '3~5년' },
+  { id: '5+', label: '5년 이상' },
+] as const
+
+export const SENIORITY_LABELS = {
+  junior: '주니어',
+  mid: '미드',
+  senior: '시니어',
+  lead: '리드',
+} as const
+
 export const JOB_SOURCES = [
   { id: 'linkedin', label: 'LinkedIn' },
   { id: 'web3-board', label: 'Web3 잡보드' },
@@ -83,6 +99,7 @@ export type WorkMode = Ids<typeof WORK_MODES>
 export type KoreaEligibility = Ids<typeof KOREA_ELIGIBILITY>
 export type JobSource = Ids<typeof JOB_SOURCES>
 export type EmploymentType = Ids<typeof EMPLOYMENT_TYPES>
+export type ExperienceLevel = Ids<typeof EXPERIENCE_LEVELS>
 
 const idsOf = <T extends readonly { id: string }[]>(list: T) =>
   list.map((item) => item.id) as unknown as [Ids<T>, ...Ids<T>[]]
@@ -157,6 +174,8 @@ export const careerProfileSchema = z.object({
     .object({ amount: z.number().positive(), currency: z.enum(CURRENCIES) })
     .nullable()
     .default(null),
+  /** 내 경력(연차 구간) — null 이면 고르지 않음 (예전 기록에 없으면 null) */
+  experience: z.enum(idsOf(EXPERIENCE_LEVELS)).nullable().default(null),
 })
 
 export type CareerProfile = z.infer<typeof careerProfileSchema>
@@ -166,7 +185,16 @@ export const emptyCareerProfile = (): CareerProfile => ({
   skills: [],
   workModes: [],
   minSalary: null,
+  experience: null,
 })
+
+/** 고른 조건 개수 — 0 이면 저장할 것이 없다 */
+export const countCheckedConditions = (profile: CareerProfile) =>
+  profile.roles.length +
+  profile.skills.length +
+  profile.workModes.length +
+  (profile.minSalary ? 1 : 0) +
+  (profile.experience ? 1 : 0)
 
 /* 적합도를 계산할 만큼 골랐는지 — 직무나 스킬 중 하나는 있어야 한다 */
 export const isProfileReady = (profile: CareerProfile | null): profile is CareerProfile =>
@@ -217,13 +245,43 @@ export const CURRENCY_STORAGE_KEY = 'chainery-career-currency'
 
 /* ── 적합도 ──
    체크한 항목만 점수에 넣고 100점으로 맞춘다 (체크하지 않은 항목 때문에 점수가 깎이지 않게).
-   스킬은 맞는 비율만큼, 직무·근무는 맞으면 전부, 연봉은 비공개면 절반. */
+   스킬은 맞는 비율만큼, 직무·근무는 맞으면 전부, 경력은 한 단계 차이면 절반, 연봉은 비공개면 절반.
 
-const WEIGHTS = { skills: 45, role: 25, workMode: 18, salary: 12 } as const
+   스킬 비율은 공고에서 찾은 스킬 수만큼만 믿는다 — 스킬이 1개뿐인 공고는 그 하나만 맞아도 100%가 되어
+   점수가 98 · 77 처럼 몰렸다. 찾은 스킬이 SKILL_EVIDENCE 개보다 적으면 그만큼 '모름(절반)' 쪽으로 당긴다.
+   스킬을 하나도 못 찾은 공고는 빼지 않고 절반으로 본다 (빼면 직무·근무만으로 100%가 된다). */
+
+const WEIGHTS = { skills: 40, role: 25, workMode: 15, experience: 10, salary: 10 } as const
+const SKILL_EVIDENCE = 4
+
+const SENIORITY_ORDER = ['junior', 'mid', 'senior', 'lead'] as const
+/* 연차 구간마다 잘 맞는 공고 단계 */
+const EXPERIENCE_FITS: Record<ExperienceLevel, readonly CareerJob['seniority'][]> = {
+  '0-1': ['junior'],
+  '1-3': ['junior', 'mid'],
+  '3-5': ['mid', 'senior'],
+  '5+': ['senior', 'lead'],
+}
+
+/** 스킬 몫(0~1) — 찾은 스킬이 적을수록 절반 쪽으로 당긴다 */
+export function skillShare(matched: number, found: number) {
+  const evidence = Math.min(1, found / SKILL_EVIDENCE)
+  const ratio = found ? matched / found : 0
+  return ratio * evidence + 0.5 * (1 - evidence)
+}
+
+/** 경력 몫(0~1) — 잘 맞는 단계면 1, 한 단계 차이면 0.5, 그 이상이면 0 */
+export function experienceShare(level: ExperienceLevel, seniority: CareerJob['seniority']) {
+  const index = SENIORITY_ORDER.indexOf(seniority)
+  const distance = Math.min(
+    ...EXPERIENCE_FITS[level].map((fit) => Math.abs(SENIORITY_ORDER.indexOf(fit) - index))
+  )
+  return distance === 0 ? 1 : distance === 1 ? 0.5 : 0
+}
 
 /* 공고를 펼쳤을 때 보이는 조건별 결과 — 짧은 이름 + 맞음 / 안 맞음 / 확인 필요 */
 export interface FitCheck {
-  key: 'role' | 'workMode' | 'salary'
+  key: 'role' | 'workMode' | 'experience' | 'salary'
   state: 'match' | 'gap' | 'info'
   label: string
 }
@@ -243,9 +301,9 @@ export function computeFit(job: CareerJob, profile: CareerProfile): CareerFit {
   const matchedSkills = job.skills.filter((skill) => mine.has(skill))
   const missingSkills = job.skills.filter((skill) => !mine.has(skill))
 
-  if (profile.skills.length && job.skills.length) {
+  if (profile.skills.length) {
     possible += WEIGHTS.skills
-    earned += (matchedSkills.length / job.skills.length) * WEIGHTS.skills
+    earned += skillShare(matchedSkills.length, job.skills.length) * WEIGHTS.skills
   }
 
   if (profile.roles.length) {
@@ -267,6 +325,17 @@ export function computeFit(job: CareerJob, profile: CareerProfile): CareerFit {
       key: 'workMode',
       state: match ? 'match' : 'gap',
       label: labelOf(WORK_MODES, job.workMode),
+    })
+  }
+
+  if (profile.experience) {
+    possible += WEIGHTS.experience
+    const share = experienceShare(profile.experience, job.seniority)
+    earned += share * WEIGHTS.experience
+    checks.push({
+      key: 'experience',
+      state: share === 1 ? 'match' : 'gap',
+      label: SENIORITY_LABELS[job.seniority],
     })
   }
 
@@ -346,6 +415,30 @@ export function saveCareerProfile(profile: CareerProfile | null, storage = brows
   }
 }
 
+/* ── 별표(관심 공고) — 로그인 전에는 이 브라우저에 공고 id 목록으로. 지원했는지는 적지 않는다 (11/11 회의) ── */
+
+export const STARRED_STORAGE_KEY = 'chainery-career-starred'
+
+export function loadStarred(storage = browserStorage()): string[] {
+  try {
+    const parsed = z
+      .array(z.string())
+      .safeParse(JSON.parse(storage?.getItem(STARRED_STORAGE_KEY) ?? '[]'))
+    return parsed.success ? [...new Set(parsed.data)] : []
+  } catch {
+    return []
+  }
+}
+
+export function saveStarred(ids: string[], storage = browserStorage()) {
+  try {
+    if (ids.length) storage?.setItem(STARRED_STORAGE_KEY, JSON.stringify(ids))
+    else storage?.removeItem(STARRED_STORAGE_KEY)
+  } catch {
+    // 저장하지 못해도 이번 화면에서는 별표가 보인다
+  }
+}
+
 /* 원 / 달러 선택은 조건과 따로 저장한다 — 조건을 지워도 보던 통화는 그대로. 처음에는 원화 */
 export function loadCurrency(storage = browserStorage()): Currency {
   try {
@@ -381,4 +474,21 @@ export function formatLocation(job: Pick<CareerJob, 'workMode' | 'location'>) {
   if (job.workMode === 'remote') return job.location ? `원격 · ${job.location}` : '원격'
   if (job.workMode === 'hybrid') return job.location ? `${job.location} · 하이브리드` : '하이브리드'
   return job.location || '지역 미기재'
+}
+
+/* ── 출처 이름 — 공고를 가져온 플랫폼을 밝힌다 (출처 표시를 요구하는 잡보드가 있다 · 11/11 회의)
+   수집한 공고 id 는 '<수집처>-<보드>-<원문 id>' (careers-collect toCareerJob) — 앞부분으로 플랫폼을 안다.
+   회사 채용 시스템(ATS)에서 직접 받은 공고는 '<회사> 채용 페이지'. */
+const PLATFORM_NAMES: Record<string, string> = {
+  jobstash: 'JobStash',
+  cryptojobslist: 'CryptoJobsList',
+  cryptocurrencyjobs: 'Cryptocurrency Jobs',
+}
+const COMPANY_ATS = new Set(['greenhouse', 'lever', 'ashby', 'ninehire'])
+
+export function sourceName(job: Pick<CareerJob, 'id' | 'company' | 'source'>) {
+  const prefix = job.id.split('-')[0]
+  if (PLATFORM_NAMES[prefix]) return PLATFORM_NAMES[prefix]
+  if (COMPANY_ATS.has(prefix)) return `${job.company} 채용 페이지`
+  return labelOf(JOB_SOURCES, job.source)
 }
