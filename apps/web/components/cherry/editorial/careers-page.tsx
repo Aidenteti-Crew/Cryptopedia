@@ -31,8 +31,10 @@ import {
   type CareersData,
   type Currency,
 } from '@/lib/careers'
+import { isVerifiedJob, pinRank } from '@/lib/careers-manual'
 
 import { AboutHeader } from './about-header'
+import { JobBadges } from './career-badges'
 import { CareerProfileFields, Chip } from './career-fields'
 import { CareerStarButton } from './career-star-button'
 
@@ -76,7 +78,7 @@ function useStickyTop<T extends HTMLElement>() {
   return { ref, top }
 }
 
-export function CareersPage({ data }: { data: CareersData }) {
+export function CareersPage({ data, pinned = [] }: { data: CareersData; pinned?: string[] }) {
   // 내 조건 · 통화는 이 브라우저에만 저장 — 서버 렌더와 첫 화면에서는 기본값으로 그리고, 읽은 뒤 바꾼다
   const [profile, setProfile] = useState<CareerProfile>(emptyCareerProfile)
   const [myDefaults, setMyDefaults] = useState<CareerProfile | null>(null)
@@ -124,16 +126,23 @@ export function CareersPage({ data }: { data: CareersData }) {
     return map
   }, [listable, profile, ready])
 
-  // 조건이 있으면 잘 맞는 순, 없으면 최신 순
+  // 어드민이 고정한 공고(HR 의뢰)가 늘 맨 위 — 그 아래는 조건이 있으면 잘 맞는 순, 없으면 최신 순
   const jobs = useMemo(() => {
-    const byRecent = (a: CareerJob, b: CareerJob) => b.postedAt.localeCompare(a.postedAt)
+    const byPin = (a: CareerJob, b: CareerJob) => {
+      const diff = pinRank(pinned, a.id) - pinRank(pinned, b.id)
+      return Number.isNaN(diff) ? 0 : diff
+    }
+    const byRecent = (a: CareerJob, b: CareerJob) => byPin(a, b) || b.postedAt.localeCompare(a.postedAt)
     const pool = starredOnly ? listable.filter((job) => starred.includes(job.id)) : listable
     return [...searchJobs(pool, query)].sort(
       ready
-        ? (a, b) => (fits.get(b.id)?.score ?? 0) - (fits.get(a.id)?.score ?? 0) || byRecent(a, b)
+        ? (a, b) =>
+            byPin(a, b) ||
+            (fits.get(b.id)?.score ?? 0) - (fits.get(a.id)?.score ?? 0) ||
+            byRecent(a, b)
         : byRecent
     )
-  }, [listable, query, fits, ready, starredOnly, starred])
+  }, [listable, query, fits, ready, starredOnly, starred, pinned])
 
   const checkedCount = countCheckedConditions(profile)
   const onDefaults = !!myDefaults && JSON.stringify(myDefaults) === JSON.stringify(profile)
@@ -248,6 +257,7 @@ export function CareersPage({ data }: { data: CareersData }) {
                   <li key={job.id}>
                     <JobRow
                       job={job}
+                      pinned={pinned.includes(job.id)}
                       fit={fits.get(job.id)}
                       currency={currency}
                       starred={starred.includes(job.id)}
@@ -280,12 +290,14 @@ export function CareersPage({ data }: { data: CareersData }) {
    오른쪽(모바일은 아래): 적합도 + 원문에서 지원하기 ── */
 function JobRow({
   job,
+  pinned,
   fit,
   currency,
   starred,
   onToggleStar,
 }: {
   job: CareerJob
+  pinned: boolean
   fit: CareerFit | undefined
   currency: Currency
   starred: boolean
@@ -306,7 +318,10 @@ function JobRow({
   return (
     <article className="flex flex-col gap-4 py-6 sm:flex-row sm:items-start sm:gap-6 sm:px-4">
       <Link href={`/careers/${job.id}`} className="group min-w-0 flex-1">
-        <p className="text-[13px] font-medium text-[var(--editorial-muted)]">{job.company}</p>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <p className="text-[13px] font-medium text-[var(--editorial-muted)]">{job.company}</p>
+          <JobBadges pinned={pinned} verified={isVerifiedJob(job)} />
+        </div>
         <h2 className="mt-1 text-[18px] font-semibold leading-snug text-[var(--editorial-strong)] group-hover:text-[var(--editorial-accent)]">
           {job.title}
         </h2>

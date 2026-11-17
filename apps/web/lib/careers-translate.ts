@@ -2,27 +2,14 @@ import { createHash } from 'node:crypto'
 
 import { z } from 'zod'
 
-import type { CareerJob } from './careers'
+import { careerDetailSchema, type CareerDetail, type CareerJob } from './careers'
 
 /* 채용 공고 한국어 정리 — 수집한 영문 공고 본문을 AI 에게 주고, 한국어로 항목별 정리를 받는다.
    사이트의 다른 수집 콘텐츠(apps/pipeline 의 title_ko · summary_ko)와 같은 AI 설정(LLM_*)을 쓴다.
    여기는 지시문 · 응답 검사 · 캐시 키만 있는 순수 함수라 테스트로 고정한다. 네트워크는 scripts/translate-careers.ts */
 
-export const careerDetailSchema = z.object({
-  /** 목록에 보이는 한 줄 요약 */
-  summary: z.string().min(1).max(200),
-  /** 주요 업무 */
-  responsibilities: z.array(z.string().min(1)).max(10),
-  /** 자격 요건 */
-  requirements: z.array(z.string().min(1)).max(10),
-  /** 우대 사항 */
-  preferred: z.array(z.string().min(1)).max(8),
-  /** 근무 조건 · 복지 (위치 · 원격 · 연봉 · 혜택 등 본문에 적힌 것만) */
-  conditions: z.array(z.string().min(1)).max(8),
-  /** 본문의 거주 · 취업 자격 조건으로 본 한국 지원 가능 여부 */
-  korea: z.enum(['yes', 'no', 'unclear']),
-})
-export type CareerDetail = z.infer<typeof careerDetailSchema>
+/* 항목별 한국어 정리 형식은 브라우저에서도 쓰여서(어드민 폼) node 의존이 없는 careers.ts 에 둔다 */
+export { careerDetailSchema, type CareerDetail } from './careers'
 
 /** 번역 결과 파일 — 공고 id 마다 한국어 정리와, 어떤 본문을 번역했는지(hash) */
 export const careerDetailsSchema = z.record(

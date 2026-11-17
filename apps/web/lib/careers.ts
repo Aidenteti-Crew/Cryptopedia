@@ -120,7 +120,7 @@ const moneyRangeSchema = z.object({
   currency: z.enum(CURRENCIES),
 })
 
-const jobSchema = z.object({
+export const careerJobSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
   company: z.string().min(1),
@@ -145,16 +145,35 @@ const jobSchema = z.object({
   postedAt: z.string(),
   /* 마감일 'YYYY-MM-DD' — 대부분의 공고는 마감일 없이 채용될 때까지 열려 있다(null · 없음 = 채용 시 마감) */
   closesAt: z.string().nullable().optional(),
+  /* 운영자가 어드민에서 '마감 처리'한 공고 — 마감일과 상관없이 마감 (careers-manual.json 의 closed 에서 붙는다) */
+  closedEarly: z.boolean().optional(),
   fetchedAt: z.string(),
 })
 
 export const careersSchema = z.object({
   /** true 면 화면 확인용 샘플 — 제목 아래에 샘플이라고 적는다 */
   sample: z.boolean(),
-  items: z.array(jobSchema),
+  items: z.array(careerJobSchema),
 })
 
-export type CareerJob = z.infer<typeof jobSchema>
+export type CareerJob = z.infer<typeof careerJobSchema>
+
+/* 공고 상세 — 항목별 한국어 정리. 수집 공고는 AI 번역(careers-translate), 직접 올린 공고는 어드민에서 쓴다 */
+export const careerDetailSchema = z.object({
+  /** 목록에 보이는 한 줄 요약 */
+  summary: z.string().min(1).max(200),
+  /** 주요 업무 */
+  responsibilities: z.array(z.string().min(1)).max(10),
+  /** 자격 요건 */
+  requirements: z.array(z.string().min(1)).max(10),
+  /** 우대 사항 */
+  preferred: z.array(z.string().min(1)).max(8),
+  /** 근무 조건 · 복지 (위치 · 원격 · 연봉 · 혜택 등 본문에 적힌 것만) */
+  conditions: z.array(z.string().min(1)).max(8),
+  /** 본문의 거주 · 취업 자격 조건으로 본 한국 지원 가능 여부 */
+  korea: z.enum(['yes', 'no', 'unclear']),
+})
+export type CareerDetail = z.infer<typeof careerDetailSchema>
 export type CareersData = z.infer<typeof careersSchema>
 
 /* ── 수집 기준 ──
@@ -491,13 +510,14 @@ export const formatDay = (day: string) => day.slice(0, 10).replaceAll('-', '.')
 
 /** 공고 기간 — 등록일 ~ 마감일. 마감일이 없으면(대부분) 채용될 때 내려가므로 '채용 시 마감'
     등록일은 공고가 얼마나 오래됐는지 보여 주는 값이라 늘 보인다 */
-export function formatPeriod(job: Pick<CareerJob, 'postedAt' | 'closesAt'>) {
+export function formatPeriod(job: Pick<CareerJob, 'postedAt' | 'closesAt' | 'closedEarly'>) {
+  if (job.closedEarly) return `${formatDay(job.postedAt)} ~ 마감`
   return `${formatDay(job.postedAt)} ~ ${job.closesAt ? formatDay(job.closesAt) : '채용 시 마감'}`
 }
 
-/** 마감일이 지난 공고 — 목록에 올리지 않는다 */
-export const isClosed = (job: Pick<CareerJob, 'closesAt'>, today = new Date()) =>
-  !!job.closesAt && job.closesAt < today.toISOString().slice(0, 10)
+/** 마감된 공고(마감일이 지났거나 운영자가 마감 처리) — 목록에 올리지 않는다 */
+export const isClosed = (job: Pick<CareerJob, 'closesAt' | 'closedEarly'>, today = new Date()) =>
+  !!job.closedEarly || (!!job.closesAt && job.closesAt < today.toISOString().slice(0, 10))
 
 /** 화면의 위치 칸 — 근무 방식과 장소를 한 칸에: '원격 · 아시아·태평양', '원격', '서울 강남구', '서울 강남구 · 하이브리드' */
 export function formatLocation(job: Pick<CareerJob, 'workMode' | 'location'>) {

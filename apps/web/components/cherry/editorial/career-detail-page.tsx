@@ -19,10 +19,11 @@ import {
   type CareerJob,
   type Currency,
 } from '@/lib/careers'
-import type { CareerDetail } from '@/lib/careers-translate'
+import type { CareerDetail } from '@/lib/careers'
 
 import { AboutHeader } from './about-header'
 import { CareerStarButton } from './career-star-button'
+import { JobBadges } from './career-badges'
 
 /* 채용 공고 상세 (/careers/[id]) — 목록과 같은 흰 바탕 화면.
    수집한 원문 공고를 AI 로 한국어 정리한 것(요약 · 주요 업무 · 자격 요건 · 우대 · 근무 조건)을 보이고,
@@ -37,7 +38,16 @@ const SECTIONS: { key: keyof Omit<CareerDetail, 'summary' | 'korea'>; label: str
   { key: 'conditions', label: '근무 조건 · 복지' },
 ]
 
-export function CareerDetailPage({ job, detail }: { job: CareerJob; detail: CareerDetail | null }) {
+export function CareerDetailPage({
+  job,
+  detail,
+  verified = false,
+}: {
+  job: CareerJob
+  detail: CareerDetail | null
+  /** chainery 가 직접 받은 공고(어드민 등록) — 상세는 AI 요약이 아니라 운영자가 쓴 것 */
+  verified?: boolean
+}) {
   // 연봉 통화는 목록에서 고른 것과 같게 (이 브라우저에 저장된 값)
   const [currency, setCurrency] = useState<Currency>('KRW')
   const [starred, setStarred] = useState(false)
@@ -78,7 +88,10 @@ export function CareerDetailPage({ job, detail }: { job: CareerJob; detail: Care
           채용 목록
         </Link>
 
-        <p className="mt-6 text-[14px] text-[var(--editorial-muted)]">{job.company}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          <p className="text-[14px] text-[var(--editorial-muted)]">{job.company}</p>
+          <JobBadges pinned={false} verified={verified} />
+        </div>
         {/* 제목 옆에 지원 버튼 — 원문 공고로 바로 간다 */}
         <div className="mt-1 flex items-start justify-between gap-4">
           <h1 className="min-w-0 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-[var(--editorial-strong)] sm:text-[34px]">
@@ -157,8 +170,10 @@ export function CareerDetailPage({ job, detail }: { job: CareerJob; detail: Care
         )}
 
         <p className="mt-12 border-t border-[var(--editorial-line)] pt-6 text-xs leading-6 text-[var(--editorial-muted)]">
-          {detail && '원문 공고를 AI가 한국어로 요약했어요. '}지원 자격과 마감은 원문에서 확인해
-          주세요.
+          {verified
+            ? 'chainery가 회사에서 직접 받은 공고예요. '
+            : detail && '원문 공고를 AI가 한국어로 요약했어요. '}
+          지원 자격과 마감은 원문에서 확인해 주세요.
           <br />
           채용을 이유로 지갑 연결, 시드 문구, 입금을 요구한다면 사기예요.
         </p>
