@@ -1,0 +1,185 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { ArrowRight, Check } from 'lucide-react'
+
+import {
+  countCheckedConditions,
+  emptyCareerProfile,
+  loadCurrency,
+  loadMyCareerProfile,
+  nearestSalaryStep,
+  saveCurrency,
+  saveMyCareerProfile,
+  type CareerProfile,
+  type Currency,
+} from '@/lib/careers'
+
+import { AboutHeader } from './about-header'
+import { CareerProfileFields } from './career-fields'
+
+/* 내 정보 (/my) — 채용 기본 조건을 한 번 저장해 두면, 채용 목록을 열 때 그 조건으로 바로 맞춤 정렬된다
+   (11/11 회의: 데브폴리오 마이 페이지처럼 스킬 · 경력을 넣어 두고, 채용 목록의 왼쪽 조건은 그대로 둔다).
+   채용 목록 왼쪽과 달리 누르는 즉시 저장하지 않는다 — 기본값이라 '저장'을 눌러야 바뀐다.
+   로그인이 붙기 전까지는 이 브라우저에 저장한다. */
+
+const SECTION_COUNT = 5
+
+const filledSections = (profile: CareerProfile) =>
+  [
+    profile.roles.length,
+    profile.skills.length,
+    profile.experience,
+    profile.workModes.length,
+    profile.minSalary,
+  ].filter(Boolean).length
+
+export function MyPage() {
+  const [saved, setSaved] = useState<CareerProfile>(emptyCareerProfile)
+  const [draft, setDraft] = useState<CareerProfile>(emptyCareerProfile)
+  const [currency, setCurrency] = useState<Currency>('KRW')
+  const [status, setStatus] = useState<'idle' | 'saved' | 'failed'>('idle')
+
+  useEffect(() => {
+    const mine = loadMyCareerProfile() ?? emptyCareerProfile()
+    setSaved(mine)
+    setDraft(mine)
+    setCurrency(loadCurrency())
+  }, [])
+
+  const dirty = JSON.stringify(saved) !== JSON.stringify(draft)
+  const filled = filledSections(draft)
+
+  const edit = (next: CareerProfile) => {
+    setDraft(next)
+    setStatus('idle')
+  }
+
+  const changeCurrency = (next: Currency) => {
+    setCurrency(next)
+    saveCurrency(next)
+    if (draft.minSalary && draft.minSalary.currency !== next)
+      edit({ ...draft, minSalary: nearestSalaryStep(draft.minSalary, next) })
+  }
+
+  const save = () => {
+    if (saveMyCareerProfile(draft)) {
+      setSaved(draft)
+      setStatus('saved')
+    } else setStatus('failed')
+  }
+
+  return (
+    <div className="editorial-root min-h-screen bg-[var(--editorial-wash)] text-[var(--editorial-ink)]">
+      <AboutHeader light />
+      <main className="mx-auto w-full max-w-[880px] px-4 pb-24 pt-24 sm:px-8 lg:pt-32">
+        <h1 className="text-[30px] font-semibold leading-tight tracking-[-0.02em] text-[var(--editorial-strong)] sm:text-[36px]">
+          내 정보
+        </h1>
+        <p className="mt-2 text-[14px] text-[var(--editorial-muted)]">
+          한 번 저장해 두면 채용 목록이 이 조건으로 바로 맞춰져요.
+        </p>
+
+        <section
+          aria-labelledby="career-defaults"
+          className="mt-8 rounded-lg border border-[var(--editorial-line)] bg-[var(--editorial-paper)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+        >
+          <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--editorial-line)] px-5 py-5 sm:px-7">
+            <div>
+              <h2
+                id="career-defaults"
+                className="text-[17px] font-semibold text-[var(--editorial-strong)]"
+              >
+                채용 기본 조건
+              </h2>
+              <p className="mt-1 text-[13px] text-[var(--editorial-muted)]">
+                직무 · 스킬 · 경력 · 근무 · 희망 연봉
+              </p>
+            </div>
+            <Progress filled={filled} />
+          </header>
+
+          <div className="px-5 py-6 sm:px-7">
+            <CareerProfileFields
+              profile={draft}
+              currency={currency}
+              onChange={edit}
+              onCurrencyChange={changeCurrency}
+              size="md"
+            />
+          </div>
+
+          <footer className="flex flex-col-reverse gap-3 border-t border-[var(--editorial-line)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+            <p role="status" aria-live="polite" className="text-[13px]">
+              {status === 'saved' ? (
+                <span className="inline-flex items-center gap-1.5 text-[var(--editorial-secondary)]">
+                  <Check size={14} aria-hidden />
+                  저장했어요 ·{' '}
+                  <Link
+                    href="/careers"
+                    className="inline-flex items-center gap-0.5 font-medium text-[var(--editorial-accent)] hover:underline"
+                  >
+                    맞춤 공고 보기
+                    <ArrowRight size={13} aria-hidden />
+                  </Link>
+                </span>
+              ) : status === 'failed' ? (
+                <span className="text-[var(--editorial-accent)]">
+                  저장하지 못했어요. 브라우저 저장소가 막혀 있는지 확인해 주세요.
+                </span>
+              ) : dirty ? (
+                <span className="text-[var(--editorial-ink)]">저장하지 않은 변경이 있어요</span>
+              ) : (
+                <span className="text-[var(--editorial-muted)]">
+                  {countCheckedConditions(saved)
+                    ? '채용 목록에 이 조건이 기본으로 걸려요'
+                    : '아직 저장한 조건이 없어요'}
+                </span>
+              )}
+            </p>
+            <div className="flex gap-2 sm:shrink-0">
+              <button
+                type="button"
+                onClick={() => edit(saved)}
+                disabled={!dirty}
+                className="min-h-10 flex-1 rounded-md border border-[var(--editorial-line)] px-4 text-sm text-[var(--editorial-ink)] hover:border-[var(--editorial-accent)] disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none"
+              >
+                되돌리기
+              </button>
+              <button
+                type="button"
+                onClick={save}
+                disabled={!dirty}
+                className="min-h-10 flex-1 rounded-md bg-[var(--editorial-accent)] px-5 text-sm font-medium text-[var(--editorial-on-accent)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none"
+              >
+                저장
+              </button>
+            </div>
+          </footer>
+        </section>
+
+        <p className="mt-4 text-xs leading-5 text-[var(--editorial-muted)]">
+          로그인 연결 전이라 지금은 이 브라우저에만 저장돼요.
+        </p>
+      </main>
+    </div>
+  )
+}
+
+/* 다섯 항목 중 몇 개를 채웠는지 — 막대 하나와 숫자 */
+function Progress({ filled }: { filled: number }) {
+  return (
+    <div className="flex items-center gap-3" aria-label={`${SECTION_COUNT}개 중 ${filled}개 입력`}>
+      <div className="h-1.5 w-28 overflow-hidden rounded-full bg-[var(--editorial-hover)]">
+        <div
+          className="h-full rounded-full bg-[var(--editorial-accent)] transition-[width]"
+          style={{ width: `${(filled / SECTION_COUNT) * 100}%` }}
+        />
+      </div>
+      <span aria-hidden className="text-xs tabular-nums text-[var(--editorial-muted)]">
+        {filled}/{SECTION_COUNT}
+      </span>
+    </div>
+  )
+}

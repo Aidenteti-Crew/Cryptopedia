@@ -28,6 +28,8 @@ import {
   searchJobs,
   type CareerJob,
   type CareerProfile,
+  loadMyCareerProfile,
+  saveMyCareerProfile,
 } from './careers'
 
 const read = (path: string) =>
@@ -311,4 +313,21 @@ test('별표 — 저장 · 읽기 · 중복 제거 · 깨진 기록은 빈 목�
   assert.deepEqual(loadStarred(storage), [])
   saveStarred([], storage)
   assert.equal(memory.has('chainery-career-starred'), false)
+})
+
+test('마이 페이지 기본 조건 — 고른 게 있으면 저장 · 읽기, 하나도 없으면 지운다', () => {
+  const store = new Map<string, string>()
+  const storage = {
+    getItem: (key: string) => store.get(key) ?? null,
+    setItem: (key: string, value: string) => void store.set(key, value),
+    removeItem: (key: string) => void store.delete(key),
+  }
+  assert.equal(loadMyCareerProfile(storage), null)
+  const mine = { ...emptyCareerProfile(), roles: ['frontend' as const], experience: '1-3' as const }
+  assert.equal(saveMyCareerProfile(mine, storage), true)
+  assert.deepEqual(loadMyCareerProfile(storage), mine)
+  // 채용 목록 왼쪽 조건과 다른 키에 저장된다
+  assert.equal(loadCareerProfile(storage), null)
+  saveMyCareerProfile(emptyCareerProfile(), storage)
+  assert.equal(loadMyCareerProfile(storage), null)
 })

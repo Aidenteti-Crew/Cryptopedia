@@ -415,6 +415,36 @@ export function saveCareerProfile(profile: CareerProfile | null, storage = brows
   }
 }
 
+/* ── 내 정보(마이 페이지)의 기본 조건 — 채용 목록을 열 때 이 조건으로 바로 걸린다 (11/11 회의).
+   채용 목록 왼쪽에서 바꾼 조건과는 따로 둔다 — 왼쪽은 그때그때 바꿔 보는 것, 이것은 늘 쓰는 기본값.
+   로그인이 붙기 전까지는 이 브라우저에 저장하고, 붙으면 계정으로 옮긴다 ── */
+
+export const MY_CAREER_PROFILE_STORAGE_KEY = 'chainery-my-career-profile'
+
+export function loadMyCareerProfile(storage = browserStorage()): CareerProfile | null {
+  try {
+    const text = storage?.getItem(MY_CAREER_PROFILE_STORAGE_KEY)
+    if (!text) return null
+    const parsed = careerProfileSchema.safeParse(JSON.parse(text))
+    return parsed.success && countCheckedConditions(parsed.data) ? parsed.data : null
+  } catch {
+    return null
+  }
+}
+
+/** 하나도 고르지 않았으면 지운다. 저장하지 못하면 false */
+export function saveMyCareerProfile(profile: CareerProfile, storage = browserStorage()) {
+  if (!storage) return false
+  try {
+    if (countCheckedConditions(profile))
+      storage.setItem(MY_CAREER_PROFILE_STORAGE_KEY, JSON.stringify(profile))
+    else storage.removeItem(MY_CAREER_PROFILE_STORAGE_KEY)
+    return true
+  } catch {
+    return false
+  }
+}
+
 /* ── 별표(관심 공고) — 로그인 전에는 이 브라우저에 공고 id 목록으로. 지원했는지는 적지 않는다 (11/11 회의) ── */
 
 export const STARRED_STORAGE_KEY = 'chainery-career-starred'

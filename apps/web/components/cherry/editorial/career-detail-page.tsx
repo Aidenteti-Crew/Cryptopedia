@@ -28,7 +28,7 @@ import { CareerStarButton } from './career-star-button'
    수집한 원문 공고를 AI 로 한국어 정리한 것(요약 · 주요 업무 · 자격 요건 · 우대 · 근무 조건)을 보이고,
    지원은 제목 옆 버튼으로 원문에서. 아직 정리 전인 공고는 원문 요약만 보이고 그렇다고 적는다. */
 const APPLY_BUTTON =
-  'inline-flex min-h-11 items-center justify-center gap-1 bg-[var(--editorial-accent)] px-5 text-sm font-medium text-[var(--editorial-on-accent)] hover:opacity-90'
+  'inline-flex min-h-11 items-center justify-center gap-1 rounded-md bg-[var(--editorial-accent)] px-5 text-sm font-medium text-[var(--editorial-on-accent)] hover:opacity-90'
 
 const SECTIONS: { key: keyof Omit<CareerDetail, 'summary' | 'korea'>; label: string }[] = [
   { key: 'responsibilities', label: '주요 업무' },
@@ -135,7 +135,7 @@ export function CareerDetailPage({ job, detail }: { job: CareerJob; detail: Care
             </section>
           ))
         ) : (
-          <p className="mt-10 border border-[var(--editorial-line)] px-4 py-5 text-[14px] text-[var(--editorial-muted)]">
+          <p className="mt-10 rounded-lg border border-[var(--editorial-line)] px-4 py-5 text-[14px] text-[var(--editorial-muted)]">
             아직 한국어로 정리하지 못한 공고예요. 자세한 내용은 원문에서 확인해 주세요.
           </p>
         )}

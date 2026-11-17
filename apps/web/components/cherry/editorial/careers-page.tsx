@@ -5,18 +5,12 @@ import Link from 'next/link'
 import { ArrowUpRight, Check, ChevronDown, Search } from 'lucide-react'
 
 import {
-  CAREER_ROLES,
-  CAREER_SKILLS,
   EMPLOYMENT_TYPES,
-  EXPERIENCE_LEVELS,
-  SALARY_STEPS,
   nearestSalaryStep,
-  WORK_MODES,
   computeFit,
   countCheckedConditions,
   emptyCareerProfile,
   formatLocation,
-  formatMoney,
   formatPeriod,
   formatSalary,
   isListableJob,
@@ -24,6 +18,7 @@ import {
   labelOf,
   loadCareerProfile,
   loadCurrency,
+  loadMyCareerProfile,
   loadStarred,
   saveCareerProfile,
   saveCurrency,
@@ -38,10 +33,13 @@ import {
 } from '@/lib/careers'
 
 import { AboutHeader } from './about-header'
+import { CareerProfileFields, Chip } from './career-fields'
 import { CareerStarButton } from './career-star-button'
 
 /* 채용 (/careers) — 블록체인 지식과 같은 흰 바탕 화면(읽기 쉬움이 우선). 깊이 없이 한 화면:
-   왼쪽 = 내 조건(체크하는 즉시 저장 · 반영), 오른쪽 = 검색 + 공고 목록.
+   왼쪽 = 내 조건(체크하는 즉시 반영), 오른쪽 = 검색 + 공고 목록.
+   마이 페이지(/my)에 기본 조건을 저장해 두었으면 열 때 그 조건이 걸려 있다. 왼쪽에서 바꾸는 건 이번에만 —
+   기본값은 마이 페이지에서만 바꾼다. 기본 조건이 없으면 왼쪽에서 고른 것을 이 브라우저에 기억한다.
    조건을 체크하면 공고마다 적합도가 붙고 잘 맞는 순으로 정렬된다.
    공고는 펼치지 않는다 — 한국어 요약 · 이름표 붙은 정보 · 스킬(내 스킬은 초록)이 바로 보이고, 원문 지원하기 버튼.
    연봉은 원 / 달러를 바꿔 볼 수 있다 (공고에 적힌 통화로 저장, 표시만 환산).
@@ -54,10 +52,7 @@ import { CareerStarButton } from './career-star-button'
 const PANEL_TOP = 112
 
 const APPLY_BUTTON =
-  'inline-flex min-h-10 items-center justify-center gap-1 bg-[var(--editorial-accent)] px-4 text-sm font-medium text-[var(--editorial-on-accent)] hover:opacity-90'
-
-const toggle = <T,>(list: T[], value: T) =>
-  list.includes(value) ? list.filter((item) => item !== value) : [...list, value]
+  'inline-flex min-h-10 items-center justify-center gap-1 rounded-md bg-[var(--editorial-accent)] px-4 text-sm font-medium text-[var(--editorial-on-accent)] hover:opacity-90'
 
 /* 왼쪽 칸을 따로 스크롤시키지 않고 페이지 스크롤 하나로 끝까지 보이게 한다.
    칸이 화면보다 길면 붙는 위치(top)를 위로 올려서, 페이지를 내리면 칸도 함께 내려가다가
@@ -84,6 +79,7 @@ function useStickyTop<T extends HTMLElement>() {
 export function CareersPage({ data }: { data: CareersData }) {
   // 내 조건 · 통화는 이 브라우저에만 저장 — 서버 렌더와 첫 화면에서는 기본값으로 그리고, 읽은 뒤 바꾼다
   const [profile, setProfile] = useState<CareerProfile>(emptyCareerProfile)
+  const [myDefaults, setMyDefaults] = useState<CareerProfile | null>(null)
   const [currency, setCurrency] = useState<Currency>('KRW')
   const [query, setQuery] = useState('')
   const [starred, setStarred] = useState<string[]>([])
@@ -92,15 +88,18 @@ export function CareersPage({ data }: { data: CareersData }) {
   const panel = useStickyTop<HTMLElement>()
 
   useEffect(() => {
-    const saved = loadCareerProfile()
-    if (saved) setProfile(saved)
+    const mine = loadMyCareerProfile()
+    setMyDefaults(mine)
+    const start = mine ?? loadCareerProfile()
+    if (start) setProfile(start)
     setCurrency(loadCurrency())
     setStarred(loadStarred())
   }, [])
 
   const update = (next: CareerProfile) => {
     setProfile(next)
-    saveCareerProfile(countCheckedConditions(next) ? next : null)
+    // 마이 페이지 기본값이 있으면 왼쪽에서 바꾼 건 저장하지 않는다 (다음에 열면 다시 기본값)
+    if (!myDefaults) saveCareerProfile(countCheckedConditions(next) ? next : null)
   }
 
   const toggleStar = (id: string) => {
@@ -137,6 +136,7 @@ export function CareersPage({ data }: { data: CareersData }) {
   }, [listable, query, fits, ready, starredOnly, starred])
 
   const checkedCount = countCheckedConditions(profile)
+  const onDefaults = !!myDefaults && JSON.stringify(myDefaults) === JSON.stringify(profile)
 
   return (
     <div className="editorial-root min-h-screen bg-[var(--editorial-paper)] text-[var(--editorial-ink)]">
@@ -177,29 +177,42 @@ export function CareersPage({ data }: { data: CareersData }) {
                   className={`text-[var(--editorial-muted)] transition-transform lg:hidden ${panelOpen ? 'rotate-180' : ''}`}
                 />
               </button>
-              {checkedCount > 0 && (
+              {myDefaults && !onDefaults ? (
                 <button
                   type="button"
-                  onClick={() => update(emptyCareerProfile())}
+                  onClick={() => update(myDefaults)}
                   className="min-h-9 text-xs text-[var(--editorial-muted)] hover:text-[var(--editorial-ink)]"
                 >
-                  지우기
+                  기본값으로
                 </button>
+              ) : (
+                checkedCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => update(emptyCareerProfile())}
+                    className="min-h-9 text-xs text-[var(--editorial-muted)] hover:text-[var(--editorial-ink)]"
+                  >
+                    지우기
+                  </button>
+                )
               )}
             </div>
 
             <div className={`${panelOpen ? 'block' : 'hidden'} lg:block`}>
-              <ProfilePanel
-                profile={profile}
-                currency={currency}
-                onChange={update}
-                onCurrencyChange={changeCurrency}
-              />
+              <MyDefaultsNote hasDefaults={!!myDefaults} />
+              <div className="pt-4">
+                <CareerProfileFields
+                  profile={profile}
+                  currency={currency}
+                  onChange={update}
+                  onCurrencyChange={changeCurrency}
+                />
+              </div>
             </div>
           </aside>
 
           <section aria-label="채용 공고" className="min-w-0">
-            <label className="flex min-h-11 items-center gap-2.5 border border-[var(--editorial-line)] bg-[var(--editorial-wash)] px-3 focus-within:border-[var(--editorial-accent)]">
+            <label className="flex min-h-11 items-center gap-2.5 rounded-md border border-[var(--editorial-line)] bg-[var(--editorial-wash)] px-3 focus-within:border-[var(--editorial-accent)]">
               <Search size={16} className="shrink-0 text-[var(--editorial-muted)]" aria-hidden />
               <span className="sr-only">공고 검색</span>
               <input
@@ -262,172 +275,6 @@ export function CareersPage({ data }: { data: CareersData }) {
   )
 }
 
-/* ── 내 조건 — 칩을 누르는 즉시 반영 · 저장 (저장 버튼 없음) ── */
-function ProfilePanel({
-  profile,
-  currency,
-  onChange,
-  onCurrencyChange,
-}: {
-  profile: CareerProfile
-  currency: Currency
-  onChange: (profile: CareerProfile) => void
-  onCurrencyChange: (currency: Currency) => void
-}) {
-  return (
-    <div className="space-y-5 pt-4">
-      <Group label="직무">
-        {CAREER_ROLES.map((role) => (
-          <Chip
-            key={role.id}
-            on={profile.roles.includes(role.id)}
-            onClick={() => onChange({ ...profile, roles: toggle(profile.roles, role.id) })}
-          >
-            {role.label}
-          </Chip>
-        ))}
-      </Group>
-
-      <Group label="스킬">
-        {CAREER_SKILLS.map((skill) => (
-          <Chip
-            key={skill}
-            on={profile.skills.includes(skill)}
-            onClick={() => onChange({ ...profile, skills: toggle(profile.skills, skill) })}
-          >
-            {skill}
-          </Chip>
-        ))}
-      </Group>
-
-      <Group label="경력">
-        {/* 하나만 고른다 — 다시 누르면 고르지 않음 */}
-        {EXPERIENCE_LEVELS.map((level) => {
-          const on = profile.experience === level.id
-          return (
-            <Chip
-              key={level.id}
-              on={on}
-              onClick={() => onChange({ ...profile, experience: on ? null : level.id })}
-            >
-              {level.label}
-            </Chip>
-          )
-        })}
-      </Group>
-
-      <Group label="근무">
-        {WORK_MODES.map((mode) => (
-          <Chip
-            key={mode.id}
-            on={profile.workModes.includes(mode.id)}
-            onClick={() => onChange({ ...profile, workModes: toggle(profile.workModes, mode.id) })}
-          >
-            {mode.label}
-          </Chip>
-        ))}
-      </Group>
-
-      <Group
-        label="희망 연봉"
-        action={<CurrencyToggle value={currency} onChange={onCurrencyChange} />}
-      >
-        {/* 하나만 고른다 — 다시 누르면 '상관없음' */}
-        {SALARY_STEPS[currency].map((step) => {
-          const on = profile.minSalary?.currency === currency && profile.minSalary.amount === step
-          return (
-            <Chip
-              key={step}
-              on={on}
-              onClick={() =>
-                onChange({ ...profile, minSalary: on ? null : { amount: step, currency } })
-              }
-            >
-              {formatMoney(step, currency)}+
-            </Chip>
-          )
-        })}
-      </Group>
-    </div>
-  )
-}
-
-function Group({
-  label,
-  action,
-  children,
-}: {
-  label: string
-  action?: React.ReactNode
-  children: React.ReactNode
-}) {
-  return (
-    <fieldset>
-      {/* legend 는 fieldset 의 첫 자식이어야 해서 읽기용으로 두고, 보이는 이름은 토글과 한 줄에 */}
-      <legend className="sr-only">{label}</legend>
-      <div className="mb-2 flex min-h-7 items-center justify-between gap-2">
-        <span aria-hidden className="text-xs font-semibold text-[var(--editorial-ink)]">
-          {label}
-        </span>
-        {action}
-      </div>
-      <div className="flex flex-wrap gap-1">{children}</div>
-    </fieldset>
-  )
-}
-
-function Chip({
-  on,
-  onClick,
-  children,
-}: {
-  on: boolean
-  onClick: () => void
-  children: React.ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={`inline-flex min-h-8 items-center gap-1 border px-2.5 text-xs transition-colors ${on ? 'border-[var(--editorial-accent)] bg-[var(--editorial-hover)] text-[var(--editorial-strong)]' : 'border-[var(--editorial-line)] text-[var(--editorial-muted)] hover:border-[var(--editorial-accent)] hover:text-[var(--editorial-ink)]'}`}
-    >
-      {on && <Check size={12} aria-hidden />}
-      {children}
-    </button>
-  )
-}
-
-/* 원 · $ 두 칸 토글 — 목록의 연봉 표시도 함께 바뀐다 */
-function CurrencyToggle({
-  value,
-  onChange,
-}: {
-  value: Currency
-  onChange: (currency: Currency) => void
-}) {
-  return (
-    <div role="group" aria-label="연봉 통화" className="flex border border-[var(--editorial-line)]">
-      {(
-        [
-          ['KRW', '원'],
-          ['USD', '$'],
-        ] as const
-      ).map(([id, label]) => (
-        <button
-          key={id}
-          type="button"
-          aria-pressed={value === id}
-          onClick={() => onChange(id)}
-          className={`min-h-7 min-w-8 px-2 text-[11px] ${value === id ? 'bg-[var(--editorial-accent)] font-semibold text-[var(--editorial-on-accent)]' : 'text-[var(--editorial-muted)] hover:text-[var(--editorial-ink)]'}`}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  )
-}
-
 /* ── 공고 카드 — 펼치지 않는다. 누르면 한국어 상세(/careers/[id])
    회사 → 제목 → 한국어 한 줄 요약 → 이름표 붙은 정보(위치 · 고용 형태 · 연봉 · 기간) → 스킬(내 스킬은 초록 ✓)
    오른쪽(모바일은 아래): 적합도 + 원문에서 지원하기 ── */
@@ -482,7 +329,7 @@ function JobRow({
             {job.skills.map((skill) => (
               <li
                 key={skill}
-                className={`inline-flex items-center gap-1 px-2 py-0.5 text-[12px] ${matched.has(skill) ? 'bg-[var(--editorial-secondary-soft)] text-[var(--editorial-secondary)]' : 'bg-[var(--editorial-hover)] text-[var(--editorial-muted)]'}`}
+                className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[12px] ${matched.has(skill) ? 'bg-[var(--editorial-secondary-soft)] text-[var(--editorial-secondary)]' : 'bg-[var(--editorial-hover)] text-[var(--editorial-muted)]'}`}
               >
                 {matched.has(skill) && <Check size={12} aria-hidden />}
                 {skill}
@@ -534,5 +381,28 @@ function FitScore({ score }: { score: number }) {
       <span className="text-xs">%</span>
       <span className="sr-only"> 맞음</span>
     </span>
+  )
+}
+
+/* 왼쪽 칸 위 한 줄 — 마이 페이지 기본 조건이 걸려 있는지, 없으면 저장해 두라고 */
+function MyDefaultsNote({ hasDefaults }: { hasDefaults: boolean }) {
+  return (
+    <p className="mt-3 rounded-md bg-[var(--editorial-wash)] px-3 py-2.5 text-xs leading-5 text-[var(--editorial-muted)]">
+      {hasDefaults ? (
+        <>
+          내 정보의 기본 조건으로 보고 있어요. 여기서 바꾼 건 이번에만 적용돼요.{' '}
+          <Link href="/my" className="font-medium text-[var(--editorial-accent)] hover:underline">
+            기본 조건 수정
+          </Link>
+        </>
+      ) : (
+        <>
+          매번 고르기 번거롭다면{' '}
+          <Link href="/my" className="font-medium text-[var(--editorial-accent)] hover:underline">
+            내 정보에 기본 조건 저장
+          </Link>
+        </>
+      )}
+    </p>
   )
 }
