@@ -2,7 +2,11 @@
   "jobs": [],
   "details": {},
   "pinned": [],
-  "hidden": [],
-  "closed": [],
-  "updatedAt": null
+  "hidden": [
+    "cryptojobslist-rss-senior-director-of-product-p2p-remote-at-kraken"
+  ],
+  "closed": [
+    "cryptojobslist-rss-web3-core-engineer-remote-at-brave"
+  ],
+  "updatedAt": "2026-11-18T14:24:18.369Z"
 }

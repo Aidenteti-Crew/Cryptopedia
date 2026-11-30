@@ -21,6 +21,7 @@ import {
   isPastDeadline,
   jobStatus,
   newManualJobId,
+  pinRank,
   removeManualJob,
   setFlag,
   toManualJob,
@@ -30,14 +31,30 @@ import {
 } from '@/lib/careers-manual'
 
 import { AboutHeader } from './about-header'
+import { JobBadges } from './career-badges'
 import { Chip } from './career-fields'
 
-/* 채용 어드민 (/admin/careers, 로컬 전용)
-   - 직접 올린 공고: HR 의뢰 공고를 등록 · 수정 · 삭제. 등록하면 'chainery 검증' 표시, 기본으로 상단 고정
-   - 수집 공고: 지우지 않고 숨기거나, 맨 위에 고정
-   바꿀 때마다 바로 저장한다 (공고 폼만 '저장'을 눌러야 저장). */
+/* 채용 어드민 (/admin/careers, 로컬 전용) — 수집 공고 + 직접 올린 공고를 한 목록에서.
+   - 진행중 · 마감 · 고정 · 숨김 · 전체로 나눠 보고, 회사 · 제목으로 검색
+   - 모든 공고: 고정 · 숨김 · 마감 처리(다시 열기) · 보기
+   - 직접 올린 공고(HR 의뢰): 수정 · 삭제도. 등록하면 'chainery 검증' 표시, 기본으로 상단 고정
+   바꿀 때마다 바로 저장한다 (공고 폼만 '등록'을 눌러야 저장). */
 
 type CrawledRow = Pick<CareerJob, 'id' | 'title' | 'company' | 'postedAt' | 'source' | 'closesAt'>
+/** 목록 한 줄 — 직접 올린 공고면 manual 에 전체 공고가 있다 (수정용) */
+type Row = CrawledRow & { manual?: ManualJob }
+type Filter = 'open' | 'closed' | 'pinned' | 'hidden' | 'all'
+
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: 'open', label: '진행중' },
+  { id: 'closed', label: '마감' },
+  { id: 'pinned', label: '고정' },
+  { id: 'hidden', label: '숨김' },
+  { id: 'all', label: '전체' },
+]
+
+/* 한 번에 그리는 줄 수 — 500개 넘는 공고를 다 그리면 무거워서. 나머지는 검색으로 */
+const ROW_LIMIT = 100
 
 const INPUT =
   'w-full rounded-md border border-[var(--editorial-line)] bg-[var(--editorial-paper)] px-3 py-2 text-sm text-[var(--editorial-ink)] placeholder:text-[var(--editorial-faint)] focus:border-[var(--editorial-accent)] focus:outline-none'
@@ -56,9 +73,9 @@ export function CareerAdminPage({
   crawled: CrawledRow[]
 }) {
   const [doc, setDoc] = useState(initial)
-  const [tab, setTab] = useState<'manual' | 'crawled'>('manual')
   const [editing, setEditing] = useState<ManualJob | 'new' | null>(null)
-  const [statusFilter, setStatusFilter] = useState<'open' | 'closed' | 'all'>('open')
+  const [filter, setFilter] = useState<Filter>('open')
+  const [query, setQuery] = useState('')
   const [status, setStatus] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -90,8 +107,38 @@ export function CareerAdminPage({
   const flag = (id: string, name: 'pinned' | 'hidden' | 'closed', on: boolean, label: string) =>
     persist(setFlag(doc, id, name, on), label)
 
-  const visibleJobs =
-    statusFilter === 'all' ? doc.jobs : doc.jobs.filter((job) => jobStatus(doc, job) === statusFilter)
+  // 직접 올린 공고 + 수집 공고 한 목록. 고정한 공고가 맨 위(고정 순서), 그 아래 최신 순
+  const rows = useMemo<Row[]>(() => {
+    const manualIds = new Set(doc.jobs.map((job) => job.id))
+    const all: Row[] = [
+      ...doc.jobs.map((job) => ({ ...job, manual: job })),
+      ...crawled.filter((job) => !manualIds.has(job.id)),
+    ]
+    return all.sort(
+      (a, b) =>
+        (pinRank(doc.pinned, a.id) - pinRank(doc.pinned, b.id) || 0) ||
+        b.postedAt.localeCompare(a.postedAt)
+    )
+  }, [crawled, doc.jobs, doc.pinned])
+
+  const matches = (row: Row, which: Filter) => {
+    if (which === 'all') return true
+    if (which === 'pinned' || which === 'hidden') return doc[which].includes(row.id)
+    return jobStatus(doc, row as CareerJob) === which
+  }
+  const counts = Object.fromEntries(
+    FILTERS.map(({ id }) => [id, rows.filter((row) => matches(row, id)).length])
+  ) as Record<Filter, number>
+
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase()
+    return rows.filter(
+      (row) =>
+        matches(row, filter) &&
+        (!needle || `${row.title} ${row.company}`.toLowerCase().includes(needle))
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows, filter, query, doc])
 
   return (
     <div className="editorial-root min-h-screen bg-[var(--editorial-wash)] text-[var(--editorial-ink)]">
@@ -113,133 +160,112 @@ export function CareerAdminPage({
           </Link>
         </p>
 
+        <div className="mt-6">
+          {editing ? (
+            <JobForm
+              job={editing === 'new' ? null : editing}
+              pinned={editing !== 'new' && doc.pinned.includes(editing.id)}
+              detail={editing === 'new' ? undefined : doc.details[editing.id]}
+              busy={busy}
+              onCancel={() => setEditing(null)}
+              onSave={async (job, detail, pin) => {
+                const ok = await persist(
+                  upsertManualJob(doc, job, detail, pin),
+                  editing === 'new' ? '공고를 올렸어요' : '공고를 고쳤어요'
+                )
+                if (ok) setEditing(null)
+              }}
+            />
+          ) : (
+            <button type="button" onClick={() => setEditing('new')} className={PRIMARY}>
+              <Plus size={16} aria-hidden />
+              공고 등록
+            </button>
+          )}
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div role="group" aria-label="공고 나눠 보기" className="flex flex-wrap gap-1">
+            {FILTERS.map(({ id, label }) => (
+              <Chip key={id} on={filter === id} onClick={() => setFilter(id)} size="md">
+                {label}
+                <span className="tabular-nums">{counts[id]}</span>
+              </Chip>
+            ))}
+          </div>
+          <label className="flex min-h-10 flex-1 items-center gap-2 rounded-md border border-[var(--editorial-line)] bg-[var(--editorial-paper)] px-3 focus-within:border-[var(--editorial-accent)]">
+            <Search size={15} className="text-[var(--editorial-muted)]" aria-hidden />
+            <span className="sr-only">공고 검색</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="회사, 제목"
+              className="min-w-0 flex-1 bg-transparent text-sm focus:outline-none"
+            />
+          </label>
+        </div>
+
         <div
           role="status"
           aria-live="polite"
-          className={`mt-4 min-h-5 text-[13px] ${status?.kind === 'error' ? 'text-[var(--editorial-accent)]' : 'text-[var(--editorial-secondary)]'}`}
+          className={`mt-3 min-h-5 text-[13px] ${status?.kind === 'error' ? 'text-[var(--editorial-accent)]' : 'text-[var(--editorial-secondary)]'}`}
         >
           {busy ? '저장 중…' : status?.text}
         </div>
 
-        <div role="tablist" className="mt-4 flex gap-1 border-b border-[var(--editorial-line)]">
-          {(
-            [
-              ['manual', `직접 올린 공고 ${doc.jobs.length}`],
-              ['crawled', `수집 공고 ${crawled.length} · 숨김 ${doc.hidden.length}`],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              role="tab"
-              type="button"
-              aria-selected={tab === id}
-              onClick={() => setTab(id)}
-              className={`-mb-px min-h-11 border-b-2 px-3 text-sm ${tab === id ? 'border-[var(--editorial-accent)] font-semibold text-[var(--editorial-strong)]' : 'border-transparent text-[var(--editorial-muted)] hover:text-[var(--editorial-ink)]'}`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {tab === 'manual' ? (
-          <section className="mt-6">
-            {editing ? (
-              <JobForm
-                job={editing === 'new' ? null : editing}
-                pinned={editing !== 'new' && doc.pinned.includes(editing.id)}
-                detail={editing === 'new' ? undefined : doc.details[editing.id]}
-                busy={busy}
-                onCancel={() => setEditing(null)}
-                onSave={async (job, detail, pin) => {
-                  const ok = await persist(
-                    upsertManualJob(doc, job, detail, pin),
-                    editing === 'new' ? '공고를 올렸어요' : '공고를 고쳤어요'
-                  )
-                  if (ok) setEditing(null)
-                }}
-              />
-            ) : (
-              <button type="button" onClick={() => setEditing('new')} className={PRIMARY}>
-                <Plus size={16} aria-hidden />
-                공고 등록
-              </button>
-            )}
-
-            {/* 진행중 · 마감 — 마감 = 마감 처리했거나 마감일이 지난 공고 */}
-            <div role="group" aria-label="공고 상태" className="mt-6 flex flex-wrap gap-1">
-              {(
-                [
-                  ['open', '진행중'],
-                  ['closed', '마감'],
-                  ['all', '전체'],
-                ] as const
-              ).map(([id, label]) => (
-                <Chip
-                  key={id}
-                  on={statusFilter === id}
-                  onClick={() => setStatusFilter(id)}
-                  size="md"
-                >
-                  {label}
-                  <span className="tabular-nums">
-                    {id === 'all'
-                      ? doc.jobs.length
-                      : doc.jobs.filter((job) => jobStatus(doc, job) === id).length}
-                  </span>
-                </Chip>
-              ))}
-            </div>
-
-            <ul className="mt-3 space-y-2">
-              {visibleJobs.length === 0 && (
-                <li className="rounded-lg border border-dashed border-[var(--editorial-line)] bg-[var(--editorial-paper)] px-5 py-10 text-center text-sm text-[var(--editorial-muted)]">
-                  {doc.jobs.length === 0
-                    ? '아직 직접 올린 공고가 없어요. HR 의뢰를 받으면 여기서 등록해요.'
-                    : statusFilter === 'closed'
-                      ? '마감된 공고가 없어요.'
-                      : '진행중인 공고가 없어요.'}
-                </li>
-              )}
-              {visibleJobs.map((job) => {
-                const pinned = doc.pinned.includes(job.id)
-                const hidden = doc.hidden.includes(job.id)
-                const closed = jobStatus(doc, job) === 'closed'
-                const pastDeadline = isPastDeadline(job)
-                return (
-                  <li
-                    key={job.id}
-                    className={`flex flex-col gap-3 rounded-lg border border-[var(--editorial-line)] px-5 py-4 sm:flex-row sm:items-center ${closed ? 'bg-[var(--editorial-wash)]' : 'bg-[var(--editorial-paper)]'} ${hidden ? 'opacity-60' : ''}`}
-                  >
-                    <div className="min-w-0 flex-1">
+        <ul className="mt-2 divide-y divide-[var(--editorial-line)] overflow-hidden rounded-lg border border-[var(--editorial-line)] bg-[var(--editorial-paper)]">
+          {visible.slice(0, ROW_LIMIT).map((row) => {
+            const pinned = doc.pinned.includes(row.id)
+            const hidden = doc.hidden.includes(row.id)
+            const closed = jobStatus(doc, row as CareerJob) === 'closed'
+            const pastDeadline = isPastDeadline(row as CareerJob)
+            const manual = row.manual
+            return (
+              <li
+                key={row.id}
+                className={`flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 ${hidden || closed ? 'bg-[var(--editorial-wash)]' : ''}`}
+              >
+                <div className={`min-w-0 flex-1 ${hidden ? 'opacity-60' : ''}`}>
+                  {(closed || manual) && (
+                    <div className="mb-1 flex flex-wrap gap-1">
+                      {manual && <JobBadges pinned={false} verified />}
                       {closed && <ClosedBadge pastDeadline={pastDeadline} />}
-                      <p className="text-[13px] text-[var(--editorial-muted)]">
-                        {job.company} · {labelOf(CAREER_ROLES, job.role)} ·{' '}
-                        {SENIORITY_LABELS[job.seniority]} · {job.postedAt}
-                      </p>
-                      <p className="mt-0.5 truncate text-[15px] font-semibold text-[var(--editorial-strong)]">
-                        {job.title}
-                      </p>
                     </div>
-                    <RowActions
-                      pinned={pinned}
-                      hidden={hidden}
-                      closed={closed}
-                      busy={busy}
-                      href={`/careers/${job.id}`}
-                      onPin={() => flag(job.id, 'pinned', !pinned, pinned ? '고정을 풀었어요' : '맨 위에 고정했어요')}
-                      onHide={() => flag(job.id, 'hidden', !hidden, hidden ? '다시 보이게 했어요' : '목록에서 숨겼어요')}
-                    >
-                      <CloseButton
-                        title={job.title}
-                        closed={closed}
-                        pastDeadline={pastDeadline}
-                        busy={busy}
-                        onChange={(on) => flag(job.id, 'closed', on, on ? '마감 처리했어요' : '다시 진행중으로 열었어요')}
-                      />
+                  )}
+                  <p className="text-[12px] text-[var(--editorial-muted)]">
+                    {row.company} · {manual ? '직접 등록' : sourceName(row as CareerJob)} ·{' '}
+                    {row.postedAt.slice(0, 10)}
+                  </p>
+                  <p className="truncate text-sm font-medium text-[var(--editorial-strong)]">
+                    {row.title}
+                  </p>
+                </div>
+                <RowActions
+                  pinned={pinned}
+                  hidden={hidden}
+                  closed={closed}
+                  busy={busy}
+                  href={`/careers/${row.id}`}
+                  onPin={() => flag(row.id, 'pinned', !pinned, pinned ? '고정을 풀었어요' : '맨 위에 고정했어요')}
+                  onHide={() => flag(row.id, 'hidden', !hidden, hidden ? '다시 보이게 했어요' : '목록에서 숨겼어요')}
+                >
+                  <CloseButton
+                    title={row.title}
+                    closed={closed}
+                    pastDeadline={pastDeadline}
+                    busy={busy}
+                    onChange={(on) => flag(row.id, 'closed', on, on ? '마감 처리했어요' : '다시 진행중으로 열었어요')}
+                  />
+                  {manual && (
+                    <>
                       <button
                         type="button"
-                        onClick={() => setEditing(job)}
-                        aria-label={`${job.title} 수정`}
+                        onClick={() => {
+                          setEditing(manual)
+                          window.scrollTo({ top: 0, behavior: 'smooth' })
+                        }}
+                        aria-label={`${row.title} 수정`}
                         className={`${ICON_BUTTON} border-[var(--editorial-line)] text-[var(--editorial-ink)] hover:border-[var(--editorial-accent)]`}
                       >
                         <Pencil size={14} aria-hidden />
@@ -249,22 +275,30 @@ export function CareerAdminPage({
                         type="button"
                         disabled={busy}
                         onClick={() => {
-                          if (window.confirm(`'${job.title}' 공고를 지울까요? 되돌릴 수 없어요.`))
-                            persist(removeManualJob(doc, job.id), '공고를 지웠어요')
+                          if (window.confirm(`'${row.title}' 공고를 지울까요? 되돌릴 수 없어요.`))
+                            persist(removeManualJob(doc, row.id), '공고를 지웠어요')
                         }}
-                        aria-label={`${job.title} 삭제`}
+                        aria-label={`${row.title} 삭제`}
                         className={`${ICON_BUTTON} border-[var(--editorial-line)] text-[var(--editorial-muted)] hover:border-[var(--editorial-accent)] hover:text-[var(--editorial-accent)]`}
                       >
                         <Trash2 size={14} aria-hidden />
                       </button>
-                    </RowActions>
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
-        ) : (
-          <CrawledList crawled={crawled} doc={doc} busy={busy} onFlag={flag} />
+                    </>
+                  )}
+                </RowActions>
+              </li>
+            )
+          })}
+          {visible.length === 0 && (
+            <li className="px-4 py-12 text-center text-sm text-[var(--editorial-muted)]">
+              {query ? '맞는 공고가 없어요' : `${FILTERS.find(({ id }) => id === filter)?.label} 공고가 없어요`}
+            </li>
+          )}
+        </ul>
+        {visible.length > ROW_LIMIT && (
+          <p className="mt-3 text-xs text-[var(--editorial-muted)]">
+            {visible.length}개 중 {ROW_LIMIT}개만 보여요. 검색으로 좁혀 주세요.
+          </p>
         )}
       </main>
     </div>
@@ -381,121 +415,6 @@ function ClosedBadge({ pastDeadline }: { pastDeadline: boolean }) {
       <Lock size={11} aria-hidden />
       {pastDeadline ? '마감일 지남' : '마감'}
     </span>
-  )
-}
-
-/* 수집 공고 — 검색해서 고정 · 숨김 · 마감 처리. 너무 많으니 한 번에 100개까지만 */
-const CRAWLED_LIMIT = 100
-
-function CrawledList({
-  crawled,
-  doc,
-  busy,
-  onFlag,
-}: {
-  crawled: CrawledRow[]
-  doc: ManualCareers
-  busy: boolean
-  onFlag: (id: string, name: 'pinned' | 'hidden' | 'closed', on: boolean, label: string) => void
-}) {
-  const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState<'all' | 'open' | 'closed' | 'pinned' | 'hidden'>('open')
-  const rows = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-    const status = (job: CrawledRow) => jobStatus(doc, job as CareerJob)
-    return crawled.filter(
-      (job) =>
-        (filter === 'all' ||
-          (filter === 'open' || filter === 'closed'
-            ? status(job) === filter
-            : doc[filter].includes(job.id))) &&
-        (!needle || `${job.title} ${job.company}`.toLowerCase().includes(needle))
-    )
-  }, [crawled, doc, filter, query])
-
-  return (
-    <section className="mt-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <label className="flex min-h-10 flex-1 items-center gap-2 rounded-md border border-[var(--editorial-line)] bg-[var(--editorial-paper)] px-3 focus-within:border-[var(--editorial-accent)]">
-          <Search size={15} className="text-[var(--editorial-muted)]" aria-hidden />
-          <span className="sr-only">수집 공고 검색</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="회사, 제목"
-            className="min-w-0 flex-1 bg-transparent text-sm focus:outline-none"
-          />
-        </label>
-        <div className="flex flex-wrap gap-1">
-          {(
-            [
-              ['open', `진행중 ${crawled.filter((job) => jobStatus(doc, job as CareerJob) === 'open').length}`],
-              ['closed', `마감 ${crawled.filter((job) => jobStatus(doc, job as CareerJob) === 'closed').length}`],
-              ['pinned', `고정 ${crawled.filter((job) => doc.pinned.includes(job.id)).length}`],
-              ['hidden', `숨김 ${crawled.filter((job) => doc.hidden.includes(job.id)).length}`],
-              ['all', `전체 ${crawled.length}`],
-            ] as const
-          ).map(([id, label]) => (
-            <Chip key={id} on={filter === id} onClick={() => setFilter(id)} size="md">
-              {label}
-            </Chip>
-          ))}
-        </div>
-      </div>
-
-      <ul className="mt-4 divide-y divide-[var(--editorial-line)] overflow-hidden rounded-lg border border-[var(--editorial-line)] bg-[var(--editorial-paper)]">
-        {rows.slice(0, CRAWLED_LIMIT).map((job) => {
-          const pinned = doc.pinned.includes(job.id)
-          const hidden = doc.hidden.includes(job.id)
-          const closed = jobStatus(doc, job as CareerJob) === 'closed'
-          const pastDeadline = isPastDeadline(job as CareerJob)
-          return (
-            <li
-              key={job.id}
-              className={`flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 ${hidden || closed ? 'bg-[var(--editorial-wash)]' : ''}`}
-            >
-              <div className={`min-w-0 flex-1 ${hidden ? 'opacity-60' : ''}`}>
-                {closed && <ClosedBadge pastDeadline={pastDeadline} />}
-                <p className="text-[12px] text-[var(--editorial-muted)]">
-                  {job.company} · {sourceName(job as CareerJob)} · {job.postedAt.slice(0, 10)}
-                </p>
-                <p className="truncate text-sm font-medium text-[var(--editorial-strong)]">
-                  {job.title}
-                </p>
-              </div>
-              <RowActions
-                pinned={pinned}
-                hidden={hidden}
-                busy={busy}
-                href={`/careers/${job.id}`}
-                onPin={() => onFlag(job.id, 'pinned', !pinned, pinned ? '고정을 풀었어요' : '맨 위에 고정했어요')}
-                onHide={() => onFlag(job.id, 'hidden', !hidden, hidden ? '다시 보이게 했어요' : '목록에서 숨겼어요')}
-                closed={closed}
-              >
-                <CloseButton
-                  title={job.title}
-                  closed={closed}
-                  pastDeadline={pastDeadline}
-                  busy={busy}
-                  onChange={(on) => onFlag(job.id, 'closed', on, on ? '마감 처리했어요' : '다시 진행중으로 열었어요')}
-                />
-              </RowActions>
-            </li>
-          )
-        })}
-        {rows.length === 0 && (
-          <li className="px-4 py-10 text-center text-sm text-[var(--editorial-muted)]">
-            맞는 공고가 없어요
-          </li>
-        )}
-      </ul>
-      {rows.length > CRAWLED_LIMIT && (
-        <p className="mt-3 text-xs text-[var(--editorial-muted)]">
-          {rows.length}개 중 {CRAWLED_LIMIT}개만 보여요. 검색으로 좁혀 주세요.
-        </p>
-      )}
-    </section>
   )
 }
 
