@@ -1,0 +1,700 @@
+{
+  "version": 0,
+  "domain": "blockchain",
+  "status": "DRAFT",
+  "conventions": {
+    "relationDirection": "from IS a <type> OF to (Cherry 규약). SUBTOPIC은 concept.parent로 표현한다.",
+    "implicitOrder": "상위→하위(SUBTOPIC)와 기반→확장(EXTENDS)은 학습 순서로 간주한다. 같은 쌍에 PREREQUISITE를 따로 두지 않는다.",
+    "relatedStorage": "RELATED는 키 정렬상 앞선 개념을 from으로 한 번만 저장한다.",
+    "aliases": "키는 적용 범위. all = 모든 체인, 나머지는 networks의 key. 범위 안에서 lower(alias)는 유일해야 한다.",
+    "description": "온톨로지 매칭용 설명(정의 → 작동 방식 → 쓰임 → 비슷한 개념과의 차이). 학습자용 문구는 hub.json에 따로 둔다.",
+    "scope": "ALL = 모든 체인, FAMILY:x / NETWORK:x = 그 계열·네트워크 전용. 네트워크는 families로 계열에 속한다(Avalanche는 C-Chain·Subnet-EVM 때문에 evm 계열).",
+    "progress": "학습 진도는 개념 키에 한 번 기록되고 모든 경로·콜렉션에 공유된다. 체인별 차이 단계는 '개념키@네트워크키'로 따로 기록되어 그 체인 경로에서만 쓰인다.",
+    "variants": "체인별 차이 단계는 공통 개념 바로 뒤에 붙는다. 경로의 체인에 대해 네트워크 전용 단계가 있으면 그것을, 없으면 그 체인이 속한 계열의 단계를 쓴다(가장 구체적인 것 하나). hasEquivalent=false는 '이 체인에는 대응 개념 없음'을 뜻한다."
+  },
+  "networks": [
+    { "key": "evm", "type": "FAMILY", "name": "EVM 계열", "families": [] },
+    { "key": "svm", "type": "FAMILY", "name": "SVM 계열", "families": [] },
+    { "key": "move", "type": "FAMILY", "name": "Move 계열", "families": [] },
+    { "key": "ethereum", "type": "NETWORK", "name": "Ethereum", "families": ["evm"] },
+    { "key": "avalanche", "type": "NETWORK", "name": "Avalanche", "families": ["evm"] },
+    { "key": "solana", "type": "NETWORK", "name": "Solana", "families": ["svm"] },
+    { "key": "sui", "type": "NETWORK", "name": "Sui", "families": ["move"] },
+    { "key": "cosmos", "type": "NETWORK", "name": "Cosmos", "families": [] }
+  ],
+  "navigation": [
+    { "id": "network-consensus", "title": "네트워크와 합의", "root": "concept-network-consensus" },
+    { "id": "accounts-state", "title": "계정과 상태", "root": "concept-accounts-state" },
+    { "id": "transactions-execution", "title": "트랜잭션과 실행", "root": "concept-transactions-execution" },
+    { "id": "programs-development", "title": "온체인 프로그램과 개발", "root": "concept-onchain-programs" },
+    { "id": "digital-assets", "title": "디지털 자산", "root": "concept-digital-assets" },
+    { "id": "interoperability-scaling", "title": "상호운용과 확장", "root": "concept-interoperability-scaling" },
+    { "id": "data-infrastructure", "title": "데이터 접근과 인프라", "root": "concept-data-infrastructure" },
+    { "id": "security-upgrades", "title": "보안과 변경 관리", "root": "concept-security-governance" }
+  ],
+  "concepts": [
+    {
+      "key": "concept-network-consensus", "nameKo": "네트워크와 합의", "nameEn": "Network & Consensus",
+      "parent": null, "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "노드들이 하나의 원장을 함께 유지하고 변경을 확정하는 방식을 다루는 영역.",
+      "description": "블록체인 네트워크가 중앙 관리자 없이 같은 원장을 유지하는 방법을 묶는 최상위 개념이다. 노드가 블록을 전파·검증하고, 검증자가 합의 규칙에 따라 어떤 블록을 확정할지 결정하며, 확정된 결과가 되돌려질 수 있는지(최종성)가 이 영역의 핵심 질문이다. 메인넷·테스트넷 구분, 지분증명과 스테이킹, 밸리데이터 운영, Avalanche Snowman이나 Solana Tower BFT 같은 체인별 합의 방식이 여기에 속한다. 트랜잭션 실행은 '트랜잭션과 실행'에서, 체인 간 연결은 '상호운용과 확장'에서 다룬다.",
+      "aliases": { "all": ["블록체인 네트워크", "blockchain network", "합의 계층", "consensus layer"] }
+    },
+    {
+      "key": "concept-accounts-state", "nameKo": "계정과 상태", "nameEn": "Accounts & State",
+      "parent": null, "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "누가 자산과 데이터를 소유하고, 체인이 그 결과를 어떻게 기록하는지를 다루는 영역.",
+      "description": "블록체인에서 소유와 권한을 표현하는 방법과, 체인이 현재 상태를 저장하는 구조를 묶는 최상위 개념이다. 개인키로 서명해 주소의 소유를 증명하고, 체인은 계정 모델(EVM의 계정·잔액, 비트코인과 Avalanche X-Chain의 UTXO, Solana의 account, Sui의 object)에 따라 잔액과 데이터를 기록한다. 지갑, 니모닉, 계정 추상화(스마트 계정)가 이 영역의 실무 주제다. 상태를 바꾸는 행위 자체는 '트랜잭션과 실행'에서 다룬다.",
+      "aliases": { "all": ["소유와 권한", "ownership"] }
+    },
+    {
+      "key": "concept-transactions-execution", "nameKo": "트랜잭션과 실행", "nameEn": "Transactions & Execution",
+      "parent": null, "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "상태를 바꾸는 요청이 제출되고, 비용을 내고, 실행되는 과정을 다루는 영역.",
+      "description": "사용자가 서명한 트랜잭션이 멤풀을 거쳐 블록에 포함되고 가상머신에서 실행되어 상태를 바꾸는 전 과정을 묶는 최상위 개념이다. 실행 비용인 가스와 수수료 시장, 실행 결과로 남는 이벤트·로그, 트랜잭션 순서를 이용한 MEV가 포함된다. EVM, SVM, MoveVM처럼 체인마다 실행 환경이 다르므로 같은 요청이라도 비용 단위와 실패 조건이 달라진다. 실행되는 코드 자체(컨트랙트)는 '온체인 프로그램'에서 다룬다.",
+      "aliases": { "all": ["실행 계층", "execution layer", "트랜잭션 처리"] }
+    },
+    {
+      "key": "concept-onchain-programs", "nameKo": "온체인 프로그램", "nameEn": "Onchain Programs",
+      "parent": null, "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "체인 위에서 실행되는 코드를 작성·테스트·배포·업그레이드하는 영역.",
+      "description": "스마트 컨트랙트(Solana에서는 program, Sui에서는 Move module)를 설계하고 개발하는 과정을 묶는 최상위 개념이다. 컨트랙트 인터페이스(ABI·IDL), 개발 프레임워크(Foundry, Hardhat, Anchor), 로컬·포크 테스트, 배포와 소스 검증, 프록시를 이용한 업그레이드 방식이 여기에 속한다. 빌더가 실제로 손을 대는 영역이라 아카데미 실습과 에이전트 스킬이 가장 많이 연결된다. 코드의 취약점과 감사는 '보안과 변경 관리'에서 다룬다.",
+      "aliases": { "all": ["스마트 컨트랙트 개발", "smart contract development", "dApp 개발", "온체인 개발"] }
+    },
+    {
+      "key": "concept-digital-assets", "nameKo": "디지털 자산", "nameEn": "Digital Assets",
+      "parent": null, "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "체인 위에서 발행·이동·거래되는 자산의 종류와 표준을 다루는 영역.",
+      "description": "블록체인에서 가치를 표현하는 방식을 묶는 최상위 개념이다. 수수료를 내는 네이티브 토큰(AVAX, ETH, SOL), 표준 인터페이스로 발행되는 대체 가능 토큰(ERC-20, SPL)과 NFT(ERC-721, ERC-1155), 법정화폐 가치에 연동된 스테이블코인, 이런 자산을 교환하는 DEX와 AMM이 포함된다. 토큰 표준이 있어야 지갑·거래소·인덱서가 자산을 같은 방식으로 다룰 수 있다. 자산을 다른 체인으로 옮기는 방법은 '상호운용과 확장'에서 다룬다.",
+      "aliases": { "all": ["암호자산", "crypto asset", "토큰 경제", "DeFi", "디파이"] }
+    },
+    {
+      "key": "concept-interoperability-scaling", "nameKo": "상호운용과 확장", "nameEn": "Interoperability & Scaling",
+      "parent": null, "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "여러 체인이 메시지와 자산을 주고받고, 처리량을 늘리기 위해 체인을 나누거나 쌓는 영역.",
+      "description": "하나의 체인만으로 해결하기 어려운 연결과 확장 문제를 묶는 최상위 개념이다. 체인 간 메시지를 전달하는 크로스체인 메시징(Avalanche ICM, Cosmos IBC), 자산을 옮기는 브리지, 실행을 별도 계층으로 분리하는 롤업·L2와 데이터 가용성, 특정 서비스 전용으로 운영하는 앱체인(Avalanche L1 등)이 포함된다. 확장 방식마다 보안을 어디에 의존하는지가 다르므로, 비교할 때는 검증자 집합과 신뢰 가정을 함께 확인해야 한다.",
+      "aliases": { "all": ["상호운용성", "interoperability", "확장성", "scalability", "멀티체인", "multichain"] }
+    },
+    {
+      "key": "concept-data-infrastructure", "nameKo": "데이터 접근과 인프라", "nameEn": "Data & Infrastructure",
+      "parent": null, "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "체인 데이터를 읽고, 외부 데이터를 들여오고, 애플리케이션·에이전트와 연결하는 영역.",
+      "description": "온체인 데이터에 접근하고 오프체인과 연결하는 기반 요소를 묶는 최상위 개념이다. 노드가 제공하는 RPC로 상태를 조회하고 트랜잭션을 제출하며, 인덱서와 블록 탐색기로 과거 기록을 검색하고, 오라클로 가격 같은 외부 데이터를 체인에 공급한다. MCP나 x402처럼 AI 에이전트가 체인을 조회하고 결제하는 연동 방식도 이 영역에 속한다. 데이터를 만드는 실행 과정은 '트랜잭션과 실행'에서 다룬다.",
+      "aliases": { "all": ["블록체인 인프라", "blockchain infrastructure", "온체인 데이터", "onchain data"] }
+    },
+    {
+      "key": "concept-security-governance", "nameKo": "보안과 변경 관리", "nameEn": "Security & Governance",
+      "parent": null, "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "자산과 코드를 공격으로부터 보호하고, 프로토콜과 컨트랙트의 변경을 안전하게 관리하는 영역.",
+      "description": "블록체인 시스템의 위험과 변경 통제를 묶는 최상위 개념이다. 재진입이나 오라클 조작 같은 컨트랙트 취약점, 감사와 정형 검증, 멀티시그·타임락 같은 접근 제어, 개인키 보관과 수탁, 하드포크·EIP·ACP 같은 네트워크 업그레이드가 포함된다. 배포된 코드와 트랜잭션은 되돌리기 어렵기 때문에 사전 점검과 권한 설계가 다른 소프트웨어보다 중요하다.",
+      "aliases": { "all": ["블록체인 보안", "blockchain security", "거버넌스", "governance"] }
+    },
+
+    {
+      "key": "concept-node", "nameKo": "노드", "nameEn": "Node",
+      "parent": "concept-network-consensus", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "블록체인 소프트웨어를 실행해 데이터를 저장·검증·전파하는 컴퓨터.",
+      "description": "노드는 블록체인 클라이언트를 실행해 블록과 트랜잭션을 받아 검증하고 다른 노드에 전파하는 참여자다. 현재 상태를 유지하는 풀노드, 과거 모든 시점의 상태까지 보관하는 아카이브 노드, 합의에 참여하는 밸리데이터 노드 등으로 역할이 나뉜다. 애플리케이션은 노드가 제공하는 RPC로 체인을 조회하므로 노드 운영은 인프라 비용과 데이터 신뢰성에 직접 연결된다. 합의 투표권은 노드 자체가 아니라 밸리데이터 등록과 스테이킹에서 나온다는 점이 밸리데이터와의 차이다.",
+      "aliases": { "all": ["풀노드", "full node", "아카이브 노드", "archive node", "클라이언트", "node client"], "avalanche": ["AvalancheGo"] }
+    },
+    {
+      "key": "concept-block", "nameKo": "블록", "nameEn": "Block",
+      "parent": "concept-network-consensus", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "트랜잭션을 묶어 순서대로 연결한 원장의 기본 단위.",
+      "description": "블록은 일정 시점의 트랜잭션 묶음과, 이전 블록의 해시·상태 요약 등을 담은 헤더로 구성되며 이전 블록을 가리키며 사슬을 이룬다. 블록 높이는 원장에서의 위치를, 블록 생성 시간은 처리 속도를 나타내는 지표로 쓰인다. 트랜잭션이 '포함되었다'는 것은 블록에 들어갔다는 뜻이고, 그 블록이 되돌릴 수 없게 확정되었는지는 최종성 개념으로 따로 판단한다.",
+      "aliases": { "all": ["block height", "블록 높이", "block time", "블록 생성 시간", "블록 헤더", "block header"], "solana": ["slot", "슬롯"] }
+    },
+    {
+      "key": "concept-network", "nameKo": "네트워크", "nameEn": "Network",
+      "parent": "concept-network-consensus", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "같은 소프트웨어라도 메인넷·테스트넷 등 어느 네트워크에 연결했는지 구분하는 개념.",
+      "description": "네트워크는 같은 규칙과 같은 원장을 공유하는 노드들의 집합으로, 실제 가치가 오가는 메인넷과 무료 테스트 토큰을 쓰는 테스트넷·로컬 개발넷으로 나뉜다. 주소 형식이 같아도 네트워크가 다르면 잔액과 컨트랙트가 전혀 다르므로, 체인 ID와 RPC 주소로 대상 네트워크를 먼저 확인해야 한다. 개발·배포·조회 작업에서 가장 자주 발생하는 실수가 네트워크 혼동이다.",
+      "aliases": { "all": ["메인넷", "mainnet", "테스트넷", "testnet", "devnet", "로컬넷", "chain id", "체인 ID"], "avalanche": ["Fuji"], "ethereum": ["Sepolia"] }
+    },
+    {
+      "key": "concept-consensus", "nameKo": "합의", "nameEn": "Consensus",
+      "parent": "concept-network-consensus", "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "참여자들이 원장에 반영할 변경과 순서를 하나로 맞추는 방식.",
+      "description": "합의는 중앙 관리자 없이 여러 노드가 어떤 트랜잭션을 어떤 순서로 원장에 반영할지 일치시키는 프로토콜이다. 작업증명, 지분증명 기반 BFT 계열, Avalanche의 반복 무작위 표본 투표(Snowman), Solana의 Tower BFT처럼 방식에 따라 처리 속도, 참여 비용, 최종 확정까지 걸리는 시간이 달라진다. 합의 규칙은 누가 블록을 제안하고 투표할 수 있는지를 정하므로 검증자, 스테이킹, 최종성과 함께 이해해야 한다.",
+      "aliases": { "all": ["합의 알고리즘", "consensus algorithm", "consensus protocol", "BFT", "작업증명", "proof of work", "PoW"], "avalanche": ["Snowman", "Avalanche consensus", "Snow 합의"], "solana": ["Tower BFT", "Proof of History", "PoH"] }
+    },
+    {
+      "key": "concept-proof-of-stake", "nameKo": "지분증명", "nameEn": "Proof of Stake",
+      "parent": "concept-consensus", "kind": "MECHANISM", "scope": "ALL",
+      "summary": "자산을 예치한 만큼 합의 참여 권한과 보상을 받는 방식.",
+      "description": "지분증명(PoS)은 검증자가 네이티브 토큰을 예치(스테이킹)하고, 예치량에 비례한 가중치로 블록 제안과 투표에 참여하는 합의 참여 방식이다. 토큰 보유자는 직접 검증자를 운영하지 않고 위임(delegation)으로 보상을 나눠 받을 수 있으며, 체인에 따라 부정행위 시 예치금을 삭감(슬래싱)하기도 한다. 전력 소비로 참여 자격을 얻는 작업증명과 달리 경제적 예치금이 보안의 근거가 된다.",
+      "aliases": { "all": ["PoS", "스테이킹", "staking", "위임", "delegation", "슬래싱", "slashing", "스테이킹 보상"] }
+    },
+    {
+      "key": "concept-finality", "nameKo": "최종성", "nameEn": "Finality",
+      "parent": "concept-consensus", "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "확정된 트랜잭션이 더 이상 되돌려지지 않는 상태와 그때까지 걸리는 시간.",
+      "description": "최종성은 블록에 포함된 트랜잭션이 재구성(reorg)으로 취소될 가능성이 없어진 상태를 말한다. 작업증명 체인처럼 블록이 쌓일수록 확률적으로 안전해지는 확률적 최종성과, BFT 계열·Avalanche처럼 투표가 끝나면 즉시 확정되는 결정적 최종성이 있다. 거래소 입금 확인, 브리지 전송, 롤업 출금 대기 시간이 모두 최종성에 따라 정해지므로 체인 비교에서 처리량(TPS)보다 실무에 큰 영향을 준다.",
+      "aliases": { "all": ["파이널리티", "완결성", "확정성", "time to finality", "TTF", "reorg", "재구성", "블록 확정"] }
+    },
+    {
+      "key": "concept-validator", "nameKo": "밸리데이터", "nameEn": "Validator",
+      "parent": "concept-consensus", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "자산을 예치하고 합의에 참여해 블록을 검증하는 노드 운영자.",
+      "description": "밸리데이터는 지분증명 계열 체인에서 스테이킹으로 합의 참여 자격을 얻고, 블록을 제안하거나 투표해 원장을 확정하는 노드다. 예치량은 합의에서의 영향력과 보상에 연결되며, 가동률 같은 운영 조건을 지키지 못하면 보상을 받지 못하거나 체인에 따라 예치금을 잃는다. Avalanche에서는 Primary Network 검증자와 특정 L1만 검증하는 L1 밸리데이터가 구분된다. 데이터를 동기화하기만 하는 일반 노드와 달리 합의 투표권을 가진다는 점이 핵심 차이다.",
+      "aliases": { "all": ["검증자", "validator node", "staker", "블록 생산자", "block producer"] }
+    },
+
+    {
+      "key": "concept-key-pair", "nameKo": "키와 서명", "nameEn": "Keys & Signatures",
+      "parent": "concept-accounts-state", "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "개인키로 서명하고 공개키로 검증해 소유와 승인을 증명하는 암호 원리.",
+      "description": "블록체인의 소유권은 공개키 암호에 기반한다. 개인키로 트랜잭션에 서명하면 누구나 공개키로 그 서명이 진짜인지 검증할 수 있고, 주소는 공개키에서 파생된다. 서명 알고리즘은 체인마다 다르며 EVM 계열과 비트코인은 secp256k1 ECDSA, Solana 등은 Ed25519를 주로 쓴다. 개인키를 잃으면 자산을 복구할 방법이 없고 유출되면 즉시 탈취되므로, 키 관리와 지갑 설계의 출발점이 되는 개념이다.",
+      "aliases": { "all": ["개인키", "private key", "공개키", "public key", "전자서명", "digital signature", "ECDSA", "Ed25519", "secp256k1", "공개키 암호"] }
+    },
+    {
+      "key": "concept-address", "nameKo": "주소", "nameEn": "Address",
+      "parent": "concept-accounts-state", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "공개키에서 파생되어 자산을 받고 계정을 식별하는 식별자.",
+      "description": "주소는 공개키나 컨트랙트 생성 정보를 해시해 만든 짧은 식별자로, 자산을 받는 위치이자 계정을 가리키는 이름이다. EVM 계열은 0x로 시작하는 20바이트 16진수, Avalanche X·P-Chain은 bech32 형식, Solana는 base58로 표기한 공개키를 쓰는 등 체인마다 형식이 다르다. EVM 계열 체인끼리는 같은 주소가 여러 체인에 존재할 수 있어, 주소만으로는 어느 네트워크의 자산인지 알 수 없다는 점에 주의해야 한다.",
+      "aliases": { "all": ["지갑 주소", "wallet address", "수신 주소", "bech32", "base58"], "evm": ["0x 주소", "체크섬 주소", "checksum address"] }
+    },
+    {
+      "key": "concept-account-model", "nameKo": "계정 모델", "nameEn": "Account Model",
+      "parent": "concept-accounts-state", "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "체인이 잔액과 데이터를 누구 소유로 기록하는지 정하는 구조.",
+      "description": "계정 모델은 체인이 소유와 상태를 기록하는 단위를 정한다. EVM 계열은 계정마다 잔액과 논스를 두는 계정 기반 모델(외부소유계정 EOA와 컨트랙트 계정), 비트코인과 Avalanche X-Chain은 사용되지 않은 출력을 소비하는 UTXO 모델, Solana는 코드와 데이터를 분리해 account에 데이터를 저장하는 모델, Sui는 소유자가 있는 object 단위 모델을 쓴다. 같은 '전송'이라도 계정 모델에 따라 병렬 처리 가능성, 수수료 계산, 컨트랙트 작성 방식이 달라지므로 체인 비교의 핵심 축이다.",
+      "aliases": { "all": ["UTXO", "계정 기반 모델", "account-based model", "account model"], "evm": ["EOA", "외부소유계정", "externally owned account", "컨트랙트 계정"], "solana": ["account", "Solana account", "rent"], "sui": ["object", "object model", "오브젝트"] }
+    },
+    {
+      "key": "concept-state", "nameKo": "상태", "nameEn": "State",
+      "parent": "concept-accounts-state", "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "특정 시점에 체인이 기록하고 있는 모든 잔액·코드·저장 데이터.",
+      "description": "상태는 원장의 모든 트랜잭션을 실행한 결과로 남는 현재 값의 집합으로, 계정 잔액, 컨트랙트 코드, 컨트랙트 저장소 변수 등이 포함된다. EVM 계열은 상태를 머클 패트리샤 트라이로 요약해 블록 헤더에 상태 루트를 기록하므로 노드들이 같은 상태인지 검증할 수 있다. 상태가 커질수록 노드 운영 비용이 늘어나는 상태 증가 문제가 있고, 과거 시점의 상태 조회에는 아카이브 노드가 필요하다. 원장이 '무엇이 일어났는지'라면 상태는 '그 결과 지금 어떤지'다.",
+      "aliases": { "all": ["world state", "월드 스테이트", "storage", "스토리지", "state root", "상태 루트", "state growth"], "evm": ["state trie", "머클 패트리샤 트라이", "storage slot"] }
+    },
+    {
+      "key": "concept-wallet", "nameKo": "지갑", "nameEn": "Wallet",
+      "parent": "concept-accounts-state", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "키를 보관하고 트랜잭션에 서명해 사용자와 체인을 연결하는 도구.",
+      "description": "지갑은 개인키를 보관하고, 사용자가 확인한 트랜잭션에 서명해 네트워크로 보내는 소프트웨어나 장치다. 대부분 니모닉(시드 문구)에서 여러 키를 파생해 관리하며, 브라우저 확장·모바일 앱·하드웨어 지갑·스마트 계정 지갑 등 형태가 다양하다. 자산은 지갑이 아니라 체인의 상태에 기록되어 있고, 지갑은 그것을 움직일 권한(키)을 가진다는 점을 구분해야 한다. 조회만 하는 작업은 지갑 없이 RPC로도 가능하다.",
+      "aliases": { "all": ["wallet", "니모닉", "mnemonic", "seed phrase", "시드 문구", "복구 문구", "HD wallet", "지갑 연결", "connect wallet"] }
+    },
+    {
+      "key": "concept-account-abstraction", "nameKo": "계정 추상화", "nameEn": "Account Abstraction",
+      "parent": "concept-account-model", "kind": "STANDARD", "scope": "ALL",
+      "summary": "계정의 서명·수수료·권한 규칙을 코드로 바꿀 수 있게 하는 방식.",
+      "description": "계정 추상화는 개인키 하나의 서명으로만 동작하던 계정을 컨트랙트 로직으로 대체해, 다중 서명, 소셜 복구, 세션 키, 수수료 대납 같은 규칙을 계정 자체에 넣는 방식이다. EVM 계열에서는 ERC-4337이 UserOperation, 번들러, paymaster(수수료 대납자)로 구성된 표준을 정의했고, EIP-7702는 기존 EOA가 컨트랙트 코드를 위임받아 쓰게 한다. 키 분실이나 가스 토큰 보유 같은 사용성 문제를 줄이는 데 쓰이며, 계정 자체가 컨트랙트이므로 컨트랙트 취약점이 곧 계정 위험이 된다.",
+      "aliases": { "all": ["AA", "스마트 계정", "smart account", "smart wallet", "스마트 지갑", "소셜 복구", "social recovery", "세션 키", "session key", "가스 대납"], "evm": ["ERC-4337", "EIP-7702", "paymaster", "bundler", "번들러", "UserOperation"] }
+    },
+
+    {
+      "key": "concept-transaction", "nameKo": "트랜잭션", "nameEn": "Transaction",
+      "parent": "concept-transactions-execution", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "서명된 상태 변경 요청으로, 체인에 제출되어 블록에 포함되는 단위.",
+      "description": "트랜잭션은 송신자가 서명한 요청으로, 자산 전송, 컨트랙트 호출, 컨트랙트 배포 등 상태를 바꾸는 모든 행위의 단위다. 일반적으로 송신자, 대상, 값, 데이터, 수수료 한도, 재전송 방지 값(논스 등)을 포함하며, 제출 후 해시로 추적한다. 블록에 포함되어도 실행이 실패(revert)할 수 있고 이 경우에도 수수료는 소모될 수 있으므로, 제출·포함·성공·확정을 구분해 확인해야 한다.",
+      "aliases": { "all": ["tx", "거래", "트랜잭션 해시", "tx hash", "transaction hash", "nonce", "논스", "revert", "서명된 트랜잭션"] }
+    },
+    {
+      "key": "concept-mempool", "nameKo": "멤풀", "nameEn": "Mempool",
+      "parent": "concept-transactions-execution", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "블록에 포함되기 전 대기 중인 트랜잭션이 모이는 공간.",
+      "description": "멤풀은 노드가 받은 트랜잭션 중 아직 블록에 포함되지 않은 것을 임시로 보관하는 대기열이다. 블록 생성자는 보통 수수료가 높은 순서로 트랜잭션을 골라 블록을 채우므로, 수수료를 낮게 설정한 트랜잭션은 오래 대기하거나 교체될 수 있다. 공개 멤풀은 누구나 대기 중인 거래를 볼 수 있어 프론트러닝 같은 MEV의 원인이 되며, 이를 피하려고 비공개 전송 경로를 쓰기도 한다. Solana처럼 공개 멤풀 없이 다음 리더에게 직접 전달하는 구조의 체인도 있다.",
+      "aliases": { "all": ["mempool", "멤풀", "pending transaction", "대기 트랜잭션", "트랜잭션 풀", "txpool", "private mempool", "비공개 멤풀"] }
+    },
+    {
+      "key": "concept-gas", "nameKo": "가스와 수수료", "nameEn": "Gas & Fees",
+      "parent": "concept-transactions-execution", "kind": "MECHANISM", "scope": "ALL",
+      "summary": "트랜잭션 실행에 드는 계산·저장 비용과 그 비용을 내는 방식.",
+      "description": "가스는 트랜잭션이 사용하는 계산과 저장 자원을 측정하는 단위이며, 사용자는 사용량에 단가를 곱한 수수료를 네이티브 토큰으로 지불한다. EVM에서는 가스 한도(gas limit)와 가스 가격으로, Solana에서는 compute unit과 우선순위 수수료로 표현된다. 수수료는 스팸을 막고 자원을 배분하는 장치이며, 추정 비용과 실제 소모량이 다를 수 있어 실행 전 추정과 실행 후 영수증을 구분해 확인해야 한다.",
+      "aliases": { "all": ["gas", "가스", "수수료", "fee", "transaction fee", "트랜잭션 수수료", "가스비", "gas fee", "가스 추정", "gas estimation"], "evm": ["gas limit", "가스 한도", "gas price", "가스 가격", "gwei"], "solana": ["compute unit", "CU", "lamports"] }
+    },
+    {
+      "key": "concept-fee-market", "nameKo": "수수료 시장", "nameEn": "Fee Market",
+      "parent": "concept-gas", "kind": "MECHANISM", "scope": "ALL",
+      "summary": "블록 공간 수요에 따라 수수료가 정해지는 규칙.",
+      "description": "수수료 시장은 한정된 블록 공간을 두고 트랜잭션들이 경쟁할 때 가격이 결정되는 메커니즘이다. 이더리움의 EIP-1559는 블록 사용량에 따라 자동 조정되어 소각되는 기본 수수료(base fee)와 블록 생성자에게 주는 우선순위 수수료(priority fee)로 나누었고, Avalanche C-Chain 등 많은 EVM 체인이 유사한 동적 수수료를 쓴다. Solana는 같은 계정을 두고 경합하는 트랜잭션끼리 우선순위 수수료로 경쟁하는 지역 수수료 시장을 둔다. 수수료가 왜 갑자기 오르는지, 트랜잭션이 왜 멈추는지를 설명하는 개념이다.",
+      "aliases": { "all": ["동적 수수료", "dynamic fee", "base fee", "기본 수수료", "priority fee", "우선순위 수수료", "팁", "tip", "블록 공간", "blockspace"], "evm": ["EIP-1559", "maxFeePerGas", "maxPriorityFeePerGas"], "solana": ["local fee market", "지역 수수료 시장"] }
+    },
+    {
+      "key": "concept-execution-environment", "nameKo": "실행 환경", "nameEn": "Virtual Machine",
+      "parent": "concept-transactions-execution", "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "트랜잭션의 코드를 실제로 실행하는 가상머신과 규칙.",
+      "description": "실행 환경은 트랜잭션에 담긴 명령과 컨트랙트 코드를 결정적으로 실행해 새로운 상태를 계산하는 가상머신이다. EVM은 스택 기반 바이트코드를 순차 실행하고, Solana의 SVM(Sealevel)은 트랜잭션이 접근할 계정을 미리 선언받아 병렬 실행하며, Sui의 MoveVM은 객체와 리소스 타입으로 자산 복제를 언어 수준에서 막는다. 실행 환경이 개발 언어, 도구, 수수료 단위, 병렬성을 결정하므로 체인 선택에서 합의 방식만큼 중요한 기준이다.",
+      "aliases": { "all": ["VM", "가상머신", "virtual machine", "runtime", "런타임", "병렬 실행", "parallel execution", "바이트코드", "bytecode"], "solana": ["SVM", "Sealevel"], "sui": ["MoveVM", "Move VM"] }
+    },
+    {
+      "key": "concept-evm", "nameKo": "EVM", "nameEn": "EVM",
+      "parent": "concept-execution-environment", "kind": "COMPONENT", "scope": "FAMILY:evm", "alsoIn": ["programs-development"],
+      "summary": "이더리움에서 시작되어 여러 체인이 공유하는 컨트랙트 가상머신.",
+      "description": "EVM(Ethereum Virtual Machine)은 Solidity·Vyper로 작성된 컨트랙트를 바이트코드로 실행하는 스택 기반 가상머신으로, 이더리움뿐 아니라 Avalanche C-Chain, 여러 L2와 EVM 호환 L1에서 사용된다. 같은 EVM이라도 체인마다 지원하는 하드포크 버전, 프리컴파일, 가스 비용, 체인 ID가 다를 수 있다. 공통 도구(Foundry, Hardhat, ethers, viem)와 지식을 여러 체인에서 재사용할 수 있다는 것이 가장 큰 장점이며, 체인별 차이는 적용 범위를 나누어 확인해야 한다.",
+      "aliases": { "all": ["Ethereum Virtual Machine", "이더리움 가상머신", "EVM 호환", "EVM-compatible", "EVM 체인"], "evm": ["opcode", "옵코드", "precompile", "프리컴파일"], "avalanche": ["Subnet-EVM", "Coreth"] }
+    },
+    {
+      "key": "concept-event-log", "nameKo": "이벤트와 로그", "nameEn": "Events & Logs",
+      "parent": "concept-transactions-execution", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "실행 결과를 외부에서 쉽게 조회하도록 남기는 기록.",
+      "description": "이벤트와 로그는 컨트랙트가 실행 중 내보낸(emit) 데이터를 트랜잭션 영수증에 남기는 기록으로, 상태보다 저렴하게 저장되지만 컨트랙트 자신은 다시 읽을 수 없다. 토큰 전송(Transfer) 같은 이벤트는 지갑, 탐색기, 인덱서가 활동 내역을 추적하는 주요 근거이며, 인덱싱된 필드로 필터링해 조회한다. 상태가 현재 값을 보여준다면 로그는 변경 이력을 보여주며, 오프체인 서비스와 연결하는 다리 역할을 한다.",
+      "aliases": { "all": ["event", "이벤트", "log", "로그", "emit", "트랜잭션 영수증"], "evm": ["receipt", "transaction receipt", "topic", "eth_getLogs"] }
+    },
+    {
+      "key": "concept-mev", "nameKo": "MEV", "nameEn": "MEV",
+      "parent": "concept-transactions-execution", "kind": "MECHANISM", "scope": "ALL",
+      "summary": "트랜잭션 순서를 조정해 블록 생성자나 탐색자가 얻는 추가 이익.",
+      "description": "MEV(Maximal Extractable Value)는 블록에 넣을 트랜잭션의 포함·제외·순서를 조정해 얻을 수 있는 이익이다. 대기 중인 대형 스왑 앞뒤로 거래를 끼워 넣는 샌드위치 공격, 앞질러 거래하는 프론트러닝, DEX 간 차익거래, 청산 경쟁 등이 대표적이며, 일반 사용자에게는 불리한 체결 가격이나 실패한 트랜잭션으로 나타난다. 비공개 주문 전송, 슬리피지 제한, 제안자-빌더 분리(PBS) 같은 완화책이 있으며 멤풀과 DEX 구조를 이해해야 설명할 수 있다.",
+      "aliases": { "all": ["maximal extractable value", "miner extractable value", "프론트러닝", "front-running", "샌드위치 공격", "sandwich attack", "searcher", "서처", "차익거래", "arbitrage", "PBS"] }
+    },
+
+    {
+      "key": "concept-contract", "nameKo": "스마트 컨트랙트", "nameEn": "Smart Contract",
+      "parent": "concept-onchain-programs", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "체인 위에 배포되어 정해진 규칙대로 상태를 바꾸는 프로그램.",
+      "description": "스마트 컨트랙트는 체인에 배포된 코드와 그 코드가 관리하는 상태로, 트랜잭션으로 호출되면 누구에게나 같은 규칙으로 실행된다. EVM 계열에서는 Solidity 컨트랙트, Solana에서는 상태를 별도 account에 두는 program, Sui에서는 Move module이 이 역할을 한다. 토큰, 거래소, 대출, 다중 서명 지갑 등 대부분의 온체인 서비스가 컨트랙트로 구현되며, 배포 후 수정이 어렵고 코드가 공개되므로 테스트와 감사가 필수다.",
+      "aliases": { "all": ["smart contract", "컨트랙트", "contract", "dApp"], "evm": ["Solidity", "솔리디티", "Vyper"], "solana": ["program", "Solana program", "Rust program"], "sui": ["Move module", "Move 모듈", "Move"] }
+    },
+    {
+      "key": "concept-contract-interface", "nameKo": "컨트랙트 인터페이스", "nameEn": "Contract Interface (ABI)",
+      "parent": "concept-contract", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "외부에서 컨트랙트를 호출하는 함수·이벤트 형식의 명세.",
+      "description": "컨트랙트 인터페이스는 컨트랙트에 어떤 함수와 이벤트가 있고 인자를 어떤 형식으로 인코딩하는지 정의한 명세다. EVM 계열은 ABI(JSON)와 함수 시그니처를 해시한 4바이트 선택자(selector)로 호출 대상을 지정하고, Solana의 Anchor는 IDL로 같은 역할을 한다. 지갑, 프론트엔드, 인덱서, 에이전트 도구가 컨트랙트와 상호작용하려면 인터페이스가 필요하며, 소스 검증된 컨트랙트는 탐색기에서 인터페이스를 공개적으로 확인할 수 있다.",
+      "aliases": { "all": ["인터페이스", "contract interface", "함수 시그니처", "function signature", "인코딩", "calldata"], "evm": ["ABI", "selector", "함수 선택자", "abi.encode"], "solana": ["IDL", "Anchor IDL"] }
+    },
+    {
+      "key": "concept-contract-deployment", "nameKo": "배포", "nameEn": "Deployment",
+      "parent": "concept-onchain-programs", "kind": "PRACTICE", "scope": "ALL",
+      "summary": "작성한 컨트랙트를 네트워크에 올리고 공개 검증하는 과정.",
+      "description": "배포는 컴파일된 컨트랙트 코드를 생성 트랜잭션으로 네트워크에 등록해 주소를 얻는 과정이다. 대상 네트워크와 배포 계정, 생성자 인자, 가스 비용을 확인한 뒤 배포하고, 탐색기에 소스 코드를 검증(verify)해 누구나 코드를 확인할 수 있게 한다. CREATE2를 쓰면 여러 EVM 체인에 같은 주소로 배포할 수 있다. 배포는 되돌릴 수 없으므로 테스트넷 배포와 스크립트로 재현 가능한 절차를 먼저 거치는 것이 일반적이다.",
+      "aliases": { "all": ["deploy", "deployment", "컨트랙트 배포", "contract deployment", "소스 검증", "verify contract", "contract verification", "배포 스크립트"], "evm": ["CREATE2", "deterministic deployment", "forge script"] }
+    },
+    {
+      "key": "concept-testing", "nameKo": "테스트", "nameEn": "Testing",
+      "parent": "concept-contract", "kind": "PRACTICE", "scope": "ALL",
+      "summary": "배포 전에 컨트랙트의 정상 동작과 실패 조건을 검증하는 과정.",
+      "description": "컨트랙트 테스트는 로컬 체인이나 메인넷 상태를 복제한 포크 환경에서 함수 호출 결과, 이벤트, 권한 검사, 실패해야 하는 입력을 확인하는 작업이다. 단위 테스트, 메인넷 포크 테스트, 무작위 입력으로 경계 조건을 찾는 퍼징, 항상 지켜져야 하는 규칙을 검사하는 불변식(invariant) 테스트가 쓰인다. 배포 후 수정이 어려운 컨트랙트 특성상 테스트는 감사 전에 개발자가 스스로 수행하는 첫 번째 방어선이다.",
+      "aliases": { "all": ["로컬 테스트", "단위 테스트", "unit test", "포크 테스트", "fork test", "mainnet fork", "퍼징", "fuzzing", "fuzz test", "invariant test", "불변식 테스트"], "evm": ["forge test", "anvil"] }
+    },
+    {
+      "key": "concept-dev-framework", "nameKo": "개발 프레임워크", "nameEn": "Dev Framework",
+      "parent": "concept-onchain-programs", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "컨트랙트 컴파일·테스트·배포를 묶어 제공하는 개발 도구.",
+      "description": "개발 프레임워크는 컴파일러, 로컬 체인, 테스트 러너, 배포 스크립트, 의존성 관리를 하나로 묶은 도구다. EVM 계열에서는 Solidity로 테스트를 쓰는 Foundry와 JavaScript·TypeScript 기반 Hardhat이 대표적이고, Solana에서는 Anchor가 계정 검증과 IDL 생성을 자동화한다. 프레임워크 선택은 테스트 작성 언어, 포크 테스트 속도, 플러그인 생태계에 영향을 주며, 같은 개념을 배워도 도구별 명령이 달라 실습 자료와 스킬이 연결되는 지점이다.",
+      "aliases": { "all": ["개발 도구", "developer tooling", "dev tool", "툴체인", "toolchain", "SDK", "로컬 체인", "local chain"], "evm": ["Foundry", "Hardhat", "Remix", "ethers", "viem"], "solana": ["Anchor", "Solana CLI"], "sui": ["Sui CLI"], "avalanche": ["Avalanche CLI", "AvaCloud"] }
+    },
+    {
+      "key": "concept-upgradeable-contract", "nameKo": "업그레이드 가능 컨트랙트", "nameEn": "Upgradeable Contract",
+      "parent": "concept-contract", "kind": "MECHANISM", "scope": "ALL",
+      "summary": "배포 후에도 로직을 교체할 수 있도록 설계한 컨트랙트.",
+      "description": "업그레이드 가능 컨트랙트는 상태를 보관하는 프록시 컨트랙트가 실제 로직 컨트랙트로 호출을 위임하게 만들어, 주소와 상태를 유지한 채 로직만 교체하는 패턴이다. EVM 계열에서는 Transparent Proxy, UUPS, Beacon 같은 방식이 쓰이고, Solana program은 upgrade authority가 있으면 코드를 교체할 수 있다. 버그를 고칠 수 있는 대신 업그레이드 권한을 가진 주체가 코드를 임의로 바꿀 수 있으므로 접근 제어와 타임락을 함께 검토해야 하며, 저장소 배치 충돌도 대표적인 위험이다.",
+      "aliases": { "all": ["upgradeability", "업그레이드", "contract upgrade", "proxy", "프록시", "프록시 패턴", "proxy pattern"], "evm": ["UUPS", "Transparent Proxy", "Beacon Proxy", "delegatecall", "storage collision"], "solana": ["upgrade authority"] }
+    },
+
+    {
+      "key": "concept-native-token", "nameKo": "네이티브 토큰", "nameEn": "Native Token",
+      "parent": "concept-digital-assets", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "체인 수수료와 스테이킹에 쓰이는 체인 고유의 기본 자산.",
+      "description": "네이티브 토큰은 프로토콜 자체에 내장된 기본 자산으로, 트랜잭션 수수료 지불과 검증자 스테이킹에 쓰인다. 컨트랙트로 발행되는 토큰과 달리 별도의 토큰 컨트랙트 없이 계정 잔액으로 관리되므로, 컨트랙트에서 다룰 때 ERC-20 토큰과 처리 방식이 다르다(예: WETH·WAVAX 같은 래핑 토큰 사용). Avalanche L1처럼 체인마다 자체 네이티브 토큰을 정할 수 있어, 어떤 토큰으로 수수료를 내는지 체인별로 확인해야 한다.",
+      "aliases": { "all": ["기축 코인", "기본 코인", "gas token", "가스 토큰", "native coin", "native asset", "래핑 토큰", "wrapped native"], "avalanche": ["AVAX", "WAVAX"], "ethereum": ["ETH", "Ether", "이더", "WETH"], "solana": ["SOL", "wSOL"], "sui": ["SUI"] }
+    },
+    {
+      "key": "concept-token-standard", "nameKo": "토큰 표준", "nameEn": "Token Standard",
+      "parent": "concept-digital-assets", "kind": "STANDARD", "scope": "ALL",
+      "summary": "지갑과 서비스가 토큰을 같은 방식으로 다루도록 정한 인터페이스 규격.",
+      "description": "토큰 표준은 잔액 조회, 전송, 승인 같은 함수와 이벤트의 형식을 정해, 지갑·거래소·인덱서가 모든 토큰을 같은 방식으로 다루게 하는 규격이다. EVM 계열은 ERC 제안으로 ERC-20(대체 가능), ERC-721과 ERC-1155(NFT·멀티 토큰)를 정의했고, Solana는 컨트랙트를 새로 쓰지 않고 공용 SPL Token program으로 토큰을 발행한다. 표준을 따르지 않거나 변형된 토큰(전송 수수료 차감형, 리베이스형)은 연동 서비스에서 오류의 원인이 된다.",
+      "aliases": { "all": ["토큰 규격", "token standard", "토큰 발행", "token issuance", "minting", "민팅"], "evm": ["ERC", "ERC 표준", "EIP 표준"], "solana": ["SPL", "SPL Token program", "Token-2022"] }
+    },
+    {
+      "key": "concept-fungible-token", "nameKo": "대체 가능 토큰", "nameEn": "Fungible Token",
+      "parent": "concept-digital-assets", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "같은 단위끼리 서로 바꿀 수 있는 토큰.",
+      "description": "대체 가능 토큰은 각 단위가 동일한 가치를 가져 서로 교환 가능한 토큰으로, 거버넌스 토큰, 스테이블코인, 래핑 토큰 등이 해당한다. EVM 계열에서는 ERC-20의 transfer, approve, transferFrom으로 전송과 위임 지출을 처리하며, approve로 준 무제한 승인은 대표적인 보안 위험이다. Solana의 SPL 토큰은 사용자별 토큰 계정(associated token account)에 잔액을 기록한다. 소수점 자릿수(decimals)를 잘못 해석하는 것이 연동 시 흔한 실수다.",
+      "aliases": { "all": ["fungible token", "토큰", "token", "거버넌스 토큰", "governance token", "decimals", "토큰 승인", "token approval", "allowance"], "evm": ["ERC-20", "ERC20", "approve", "transferFrom", "permit"], "solana": ["SPL token", "SPL 토큰", "associated token account", "ATA"] }
+    },
+    {
+      "key": "concept-nft", "nameKo": "NFT", "nameEn": "Non-Fungible Token",
+      "parent": "concept-digital-assets", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "각각 고유한 식별자를 가져 서로 대체할 수 없는 토큰.",
+      "description": "NFT는 토큰마다 고유 ID를 가지며 소유권이 개별적으로 추적되는 토큰으로, 디지털 아트, 게임 아이템, 멤버십, 도메인 이름, 실물 자산 증명 등에 쓰인다. EVM 계열에서는 단일 토큰 표준 ERC-721과 여러 토큰을 한 컨트랙트에서 관리하는 ERC-1155가 있고, 이미지와 속성 같은 메타데이터는 보통 오프체인(IPFS 등)에 두고 URI로 연결한다. 메타데이터 저장 위치가 NFT의 영속성을 좌우한다는 점이 대체 가능 토큰과의 실무적 차이다.",
+      "aliases": { "all": ["NFT", "대체 불가능 토큰", "non-fungible token", "디지털 수집품", "collectible", "메타데이터", "token metadata", "tokenURI", "IPFS"], "evm": ["ERC-721", "ERC721", "ERC-1155", "ERC1155"], "solana": ["Metaplex", "compressed NFT"] }
+    },
+    {
+      "key": "concept-stablecoin", "nameKo": "스테이블코인", "nameEn": "Stablecoin",
+      "parent": "concept-fungible-token", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "법정화폐 등 기준 자산의 가치에 가격을 연동한 토큰.",
+      "description": "스테이블코인은 달러 같은 기준 자산과 1:1 가치를 유지하도록 설계된 토큰으로, 결제, 송금, DeFi 담보와 거래 기준 통화로 가장 많이 쓰인다. 발행사가 현금·국채 준비금을 보유하는 법정화폐 담보형, 초과 담보한 암호자산으로 유지하는 암호자산 담보형, 알고리즘으로 공급을 조절하는 방식이 있다. 대부분 ERC-20·SPL 같은 표준 토큰으로 여러 체인에 발행되며, 발행사의 동결 권한, 준비금 투명성, 디페깅 위험을 함께 확인해야 한다.",
+      "aliases": { "all": ["stablecoin", "스테이블", "달러 코인", "USDC", "USDT", "테더", "Tether", "DAI", "디페깅", "depeg", "페깅", "peg", "법정화폐 담보"] }
+    },
+    {
+      "key": "concept-dex-amm", "nameKo": "탈중앙 거래소", "nameEn": "DEX & AMM",
+      "parent": "concept-digital-assets", "kind": "MECHANISM", "scope": "ALL",
+      "summary": "중개자 없이 컨트랙트로 토큰을 교환하는 거래소와 그 가격 결정 방식.",
+      "description": "탈중앙 거래소(DEX)는 컨트랙트로 토큰 교환을 처리하는 거래소이며, 그중 AMM(자동화된 마켓 메이커)은 주문장 대신 유동성 풀에 예치된 두 자산의 비율과 공식(예: x·y=k)으로 가격을 정한다. 유동성 공급자는 자산을 풀에 예치하고 거래 수수료를 받지만 비영구적 손실 위험을 진다. 대형 거래일수록 가격 영향(슬리피지)이 커지고 MEV의 표적이 되기 쉬우며, 풀 가격을 그대로 가격 기준으로 쓰는 프로토콜은 가격 조작 공격에 노출된다.",
+      "aliases": { "all": ["DEX", "탈중앙화 거래소", "decentralized exchange", "AMM", "자동화된 마켓 메이커", "automated market maker", "유동성 풀", "liquidity pool", "LP", "유동성 공급", "swap", "스왑", "슬리피지", "slippage", "비영구적 손실", "impermanent loss"] }
+    },
+
+    {
+      "key": "concept-bridge", "nameKo": "브리지", "nameEn": "Bridge",
+      "parent": "concept-interoperability-scaling", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "한 체인의 자산이나 데이터를 다른 체인에서 쓸 수 있게 옮기는 시스템.",
+      "description": "브리지는 원래 체인에서 자산을 잠그거나 소각하고, 대상 체인에서 대응하는 자산을 발행하거나 해제해 체인 간 이동을 구현한다. 외부 검증자 집합(멀티시그·MPC)을 신뢰하는 방식, 라이트 클라이언트나 증명으로 검증하는 방식 등으로 나뉘며, 신뢰 가정이 곧 보안 수준이다. 한곳에 큰 자산이 잠기는 구조 때문에 역사적으로 가장 큰 해킹 피해가 발생한 영역이며, 같은 토큰이라도 어느 브리지를 거쳤는지에 따라 서로 다른 래핑 자산이 된다.",
+      "aliases": { "all": ["bridge", "크로스체인 브리지", "cross-chain bridge", "토큰 브리지", "token bridge", "lock and mint", "burn and mint", "브리지 자산", "bridged token"], "avalanche": ["ICTT", "Interchain Token Transfer", "Avalanche Bridge"] }
+    },
+    {
+      "key": "concept-cross-chain-messaging", "nameKo": "크로스체인 메시징", "nameEn": "Cross-chain Messaging",
+      "parent": "concept-interoperability-scaling", "kind": "MECHANISM", "scope": "ALL",
+      "summary": "체인 사이에 검증 가능한 메시지를 주고받는 프로토콜.",
+      "description": "크로스체인 메시징은 한 체인의 컨트랙트가 보낸 메시지를 다른 체인에서 진위를 검증해 받아 처리하게 하는 프로토콜이다. Avalanche는 검증자 집합의 BLS 다중 서명으로 메시지를 검증하는 ICM(Interchain Messaging, 이전 이름 Avalanche Warp Messaging·Teleporter)을, Cosmos는 라이트 클라이언트 기반 IBC를 제공한다. 자산 이동(브리지), 체인 간 컨트랙트 호출, L1 검증자 등록 같은 기능이 메시징 위에서 구현되므로 브리지보다 더 일반적인 기반 개념이다.",
+      "aliases": { "all": ["cross-chain messaging", "interchain messaging", "체인 간 메시지", "general message passing", "GMP", "인터체인", "interop protocol"], "avalanche": ["ICM", "Avalanche Interchain Messaging", "AWM", "Avalanche Warp Messaging", "Warp", "Teleporter", "ICM contracts"], "cosmos": ["IBC", "Inter-Blockchain Communication"] }
+    },
+    {
+      "key": "concept-rollup", "nameKo": "롤업", "nameEn": "Rollup (L2)",
+      "parent": "concept-interoperability-scaling", "kind": "MECHANISM", "scope": "ALL",
+      "summary": "실행은 별도 계층에서 하고 데이터와 검증은 기반 체인에 맡기는 확장 방식.",
+      "description": "롤업(L2)은 트랜잭션을 기반 체인(L1) 밖에서 실행해 묶은 뒤, 거래 데이터와 상태 결과를 L1에 게시해 L1의 보안을 빌려 쓰는 확장 방식이다. 이의 제기 기간 동안 사기 증명을 받는 옵티미스틱 롤업과, 유효성 증명(ZK 증명)으로 검증하는 ZK 롤업이 있으며, 트랜잭션 순서는 시퀀서가 정한다. 옵티미스틱 롤업은 L1로 출금할 때 대기 기간이 생기고, 시퀀서 중앙화가 주요 쟁점이다. 자체 검증자 집합을 갖는 앱체인과 달리 보안을 기반 체인에 의존한다는 점이 핵심 차이다.",
+      "aliases": { "all": ["rollup", "L2", "layer 2", "레이어 2", "레이어2", "optimistic rollup", "옵티미스틱 롤업", "zk rollup", "ZK 롤업", "zkEVM", "sequencer", "시퀀서", "fraud proof", "사기 증명", "validity proof", "유효성 증명"] }
+    },
+    {
+      "key": "concept-data-availability", "nameKo": "데이터 가용성", "nameEn": "Data Availability",
+      "parent": "concept-rollup", "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "블록 데이터를 누구나 받아 검증할 수 있도록 공개되어 있음을 보장하는 문제.",
+      "description": "데이터 가용성은 블록 생성자가 블록의 트랜잭션 데이터를 실제로 공개해, 누구나 상태를 재구성하고 잘못을 증명할 수 있음을 보장하는 성질이다. 롤업은 L1에 데이터를 게시해야 사용자가 시퀀서 없이도 자산을 인출할 수 있으며, 이더리움의 EIP-4844는 롤업 데이터용 저렴한 blob 공간을 도입했다. 별도의 DA 계층을 쓰는 롤업도 있으며, DA를 어디에 두느냐가 롤업 비용과 보안 가정을 결정한다.",
+      "aliases": { "all": ["DA", "data availability", "DA layer", "DA 계층", "data availability sampling", "DAS"], "ethereum": ["EIP-4844", "blob", "proto-danksharding", "danksharding"] }
+    },
+    {
+      "key": "concept-appchain", "nameKo": "앱체인", "nameEn": "Appchain",
+      "parent": "concept-interoperability-scaling", "kind": "PRINCIPLE", "scope": "ALL",
+      "summary": "특정 서비스 전용으로 규칙·수수료·검증자를 직접 정해 운영하는 체인.",
+      "description": "앱체인은 하나의 애플리케이션이나 생태계를 위해 운영하는 전용 블록체인으로, 수수료 토큰, 실행 환경, 허가형 참여 여부, 처리량을 서비스에 맞게 정할 수 있다. 다른 서비스와 블록 공간을 두고 경쟁하지 않는 대신 자체 검증자 집합과 보안을 확보해야 하며, 생태계와의 연결은 크로스체인 메시징에 의존한다. Avalanche L1(이전 Subnet), Cosmos SDK 기반 체인이 대표적이며, 보안을 기반 체인에 맡기는 롤업과 대비된다.",
+      "aliases": { "all": ["appchain", "앱 체인", "application-specific blockchain", "app-specific chain", "전용 체인", "sovereign chain", "허가형 체인", "permissioned chain"], "cosmos": ["Cosmos SDK chain", "zone"] }
+    },
+    {
+      "key": "concept-avalanche-l1", "nameKo": "Avalanche L1", "nameEn": "Avalanche L1",
+      "parent": "concept-appchain", "kind": "COMPONENT", "scope": "NETWORK:avalanche", "alsoIn": ["network-consensus"],
+      "summary": "자체 검증자 집합과 규칙으로 운영되는 Avalanche의 앱체인.",
+      "description": "Avalanche L1은 자체 검증자 집합이 하나 이상의 블록체인을 검증하는 Avalanche 네트워크로, 2024년 Avalanche9000(Etna, ACP-77) 업그레이드 이전에는 Subnet이라고 불렸다. 실행 환경(주로 Subnet-EVM), 네이티브 토큰, 허가형 참여 여부를 직접 정할 수 있고, 검증자 정보는 P-Chain에 기록된다. Etna 이후 L1 검증자는 Primary Network를 함께 검증할 필요 없이 P-Chain에 지속 수수료를 내는 방식으로 바뀌었다. 다른 L1·C-Chain과는 ICM으로 통신한다.",
+      "aliases": { "avalanche": ["L1", "Subnet", "서브넷", "Avalanche Subnet", "sovereign L1", "Avalanche9000", "Etna"] }
+    },
+    {
+      "key": "concept-l1-validator", "nameKo": "L1 밸리데이터", "nameEn": "L1 Validator",
+      "parent": "concept-avalanche-l1", "kind": "COMPONENT", "scope": "NETWORK:avalanche", "alsoIn": ["network-consensus"],
+      "summary": "특정 Avalanche L1의 체인을 검증하는 노드.",
+      "description": "L1 밸리데이터는 특정 Avalanche L1의 블록체인을 검증하는 노드로, 일반 밸리데이터 개념을 L1 단위로 확장한 것이다. ACP-77(Etna) 이후 P-Chain에 등록되어 잔액에서 지속 수수료가 차감되며, Primary Network 전체를 검증하지 않고 P-Chain만 동기화하면 된다. 검증자 추가·제거와 가중치는 L1의 Validator Manager 컨트랙트가 결정해 P-Chain에 반영한다. 요구 조건과 수수료는 업그레이드로 바뀔 수 있으므로 최신 공식 문서와 ACP를 기준으로 확인해야 한다.",
+      "aliases": { "avalanche": ["L1 validator", "L1 검증자", "Subnet validator", "서브넷 검증자", "continuous fee", "지속 수수료"] }
+    },
+
+    {
+      "key": "concept-rpc", "nameKo": "RPC", "nameEn": "RPC",
+      "parent": "concept-data-infrastructure", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "노드에 요청을 보내 체인 상태를 읽고 트랜잭션을 제출하는 인터페이스.",
+      "description": "RPC는 애플리케이션이 노드에 표준화된 요청을 보내 잔액, 블록, 컨트랙트 상태를 조회하고 서명된 트랜잭션을 제출하는 인터페이스다. EVM 계열은 eth_call, eth_getBalance, eth_sendRawTransaction 같은 JSON-RPC 메서드를 공유하고, Solana와 Avalanche P-Chain은 각자의 RPC 메서드를 제공한다. 직접 운영한 노드나 RPC 제공업체를 쓰며, 응답 속도·요청 한도·과거 상태 지원 여부가 서비스 품질을 좌우한다. 조회 시점(블록 번호)과 대상 네트워크를 함께 기록해야 결과를 재현할 수 있다.",
+      "aliases": { "all": ["JSON-RPC", "RPC endpoint", "RPC 엔드포인트", "노드 API", "node API", "RPC provider", "RPC 제공업체", "체인 조회", "websocket"], "evm": ["eth_call", "eth_getBalance", "eth_sendRawTransaction", "eth_blockNumber"], "solana": ["getAccountInfo", "Solana RPC"] }
+    },
+    {
+      "key": "concept-indexing", "nameKo": "인덱싱", "nameEn": "Indexing",
+      "parent": "concept-data-infrastructure", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "온체인 기록을 검색하기 쉬운 데이터베이스로 가공하는 작업.",
+      "description": "인덱싱은 블록, 트랜잭션, 이벤트 로그를 순서대로 읽어 '특정 주소의 모든 거래'처럼 RPC로는 비효율적인 질의에 답할 수 있도록 데이터베이스로 정리하는 작업이다. subgraph 같은 인덱싱 프로토콜, 자체 인덱서, 데이터 플랫폼 등이 쓰이며, 컨트랙트 이벤트 설계가 인덱싱 난이도를 결정한다. 체인 재구성(reorg) 시 이미 처리한 데이터를 되돌리는 처리와, 최종성 이후의 데이터만 확정하는 정책이 필요하다.",
+      "aliases": { "all": ["indexer", "인덱서", "indexing", "subgraph", "서브그래프", "The Graph", "온체인 데이터 조회", "onchain analytics", "온체인 분석", "데이터 파이프라인"] }
+    },
+    {
+      "key": "concept-block-explorer", "nameKo": "블록 탐색기", "nameEn": "Block Explorer",
+      "parent": "concept-data-infrastructure", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "블록·트랜잭션·주소·컨트랙트를 웹에서 조회하는 서비스.",
+      "description": "블록 탐색기는 인덱싱된 체인 데이터를 웹 화면으로 보여주는 서비스로, 트랜잭션 성공 여부, 수수료, 이벤트 로그, 토큰 이동, 컨트랙트 소스와 인터페이스를 확인할 수 있다. 컨트랙트 소스 검증과 읽기·쓰기 기능도 함께 제공하는 경우가 많다. 개발자와 사용자가 트랜잭션 결과를 확인하는 가장 일반적인 방법이지만, 탐색기의 라벨과 표시는 해석일 뿐이므로 원본 데이터와 구분해야 한다.",
+      "aliases": { "all": ["block explorer", "explorer", "익스플로러", "탐색기", "scan"], "ethereum": ["Etherscan"], "avalanche": ["Snowtrace", "Avalanche Explorer", "Snowscan"], "solana": ["Solscan", "Solana Explorer"], "sui": ["Suiscan", "SuiVision"] }
+    },
+    {
+      "key": "concept-oracle", "nameKo": "오라클", "nameEn": "Oracle",
+      "parent": "concept-data-infrastructure", "kind": "COMPONENT", "scope": "ALL",
+      "summary": "외부 세계의 데이터를 체인 위 컨트랙트에 공급하는 시스템.",
+      "description": "오라클은 가격, 환율, 난수처럼 체인 밖에 있는 데이터를 여러 데이터 소스와 노드의 합의를 거쳐 컨트랙트가 읽을 수 있게 게시하는 시스템이다. 대출 프로토콜의 청산, 파생상품 정산, 스테이블코인 유지가 오라클 가격에 의존하며, 검증 가능한 난수(VRF)도 오라클 서비스의 한 형태다. 컨트랙트는 외부 데이터를 스스로 가져올 수 없으므로 오라클의 갱신 주기와 조작 가능성이 곧 프로토콜의 위험이 되며, DEX 풀 가격을 그대로 오라클로 쓰는 경우 가격 조작 공격의 대상이 된다.",
+      "aliases": { "all": ["oracle", "가격 피드", "price feed", "data feed", "데이터 피드", "VRF", "검증 가능한 난수", "off-chain data", "오프체인 데이터", "Chainlink", "Pyth"] }
+    },
+    {
+      "key": "concept-agent-integration", "nameKo": "에이전트 연동", "nameEn": "Agent Integration",
+      "parent": "concept-data-infrastructure", "kind": "PRACTICE", "scope": "ALL",
+      "summary": "AI 에이전트가 체인을 조회하고 거래·결제하도록 연결하는 방식.",
+      "description": "에이전트 연동은 AI 에이전트가 도구 호출을 통해 체인 데이터를 조회하고, 트랜잭션을 준비·서명하며, 서비스 이용료를 온체인으로 결제하도록 연결하는 방법이다. MCP(Model Context Protocol) 서버로 RPC·탐색기·문서 조회 도구를 제공하거나, HTTP 402 응답을 이용해 요청마다 스테이블코인으로 결제하는 x402 같은 방식이 쓰인다. 에이전트가 키를 다루므로 서명 권한 범위 제한, 사람 승인, 지출 한도 설계가 핵심이며, 조회 전용 도구와 서명 도구를 분리하는 것이 기본 원칙이다.",
+      "aliases": { "all": ["AI 에이전트", "AI agent", "onchain agent", "온체인 에이전트", "MCP", "MCP server", "MCP 서버", "x402", "에이전트 결제", "agent payment", "agentic payment", "에이전트 지갑", "agent wallet"] }
+    },
+
+    {
+      "key": "concept-contract-vulnerability", "nameKo": "컨트랙트 취약점", "nameEn": "Contract Vulnerability",
+      "parent": "concept-security-governance", "kind": "RISK", "scope": "ALL",
+      "summary": "컨트랙트 코드나 설계 결함으로 자산을 잃을 수 있는 약점.",
+      "description": "컨트랙트 취약점은 공격자가 의도하지 않은 방식으로 컨트랙트를 호출해 자산을 빼내거나 상태를 조작할 수 있는 결함이다. 외부 호출 중 재호출로 상태를 꼬는 재진입(reentrancy), 접근 제어 누락, 정수 오버·언더플로, 오라클·풀 가격 조작, 플래시론을 결합한 공격, 서명 재사용 등이 대표적이다. 배포된 코드는 공개되어 누구나 분석할 수 있고 피해가 즉시 발생하므로, Checks-Effects-Interactions 같은 알려진 패턴을 따르고 테스트·감사로 사전에 막아야 한다.",
+      "aliases": { "all": ["취약점", "vulnerability", "exploit", "익스플로잇", "해킹", "hack", "재진입", "reentrancy", "오버플로", "overflow", "가격 조작", "price manipulation", "oracle manipulation", "플래시론", "flash loan", "flash loan attack", "서명 재사용", "signature replay"] }
+    },
+    {
+      "key": "concept-audit", "nameKo": "보안 감사", "nameEn": "Security Audit",
+      "parent": "concept-security-governance", "kind": "PRACTICE", "scope": "ALL",
+      "summary": "배포 전후에 외부 전문가나 도구로 코드의 결함을 찾는 검토.",
+      "description": "보안 감사는 독립된 검토자가 컨트랙트 코드와 설계를 분석해 취약점, 권한 문제, 경제적 공격 가능성을 찾고 보고서로 정리하는 과정이다. 수동 코드 리뷰, 정적 분석 도구, 퍼징, 수학적으로 성질을 증명하는 정형 검증이 함께 쓰이며, 공개 경쟁형 감사와 버그 바운티도 보완 수단이다. 감사 보고서는 특정 커밋에 대한 검토이므로 이후 변경된 코드나 업그레이드에는 적용되지 않으며, 감사를 받았다는 사실이 안전을 보장하지 않는다.",
+      "aliases": { "all": ["audit", "감사", "security audit", "코드 감사", "감사 보고서", "audit report", "정형 검증", "formal verification", "정적 분석", "static analysis", "버그 바운티", "bug bounty", "Slither"] }
+    },
+    {
+      "key": "concept-access-control", "nameKo": "접근 제어", "nameEn": "Access Control",
+      "parent": "concept-security-governance", "kind": "MECHANISM", "scope": "ALL",
+      "summary": "누가 컨트랙트의 어떤 기능을 실행할 수 있는지 제한하는 장치.",
+      "description": "접근 제어는 관리자 함수, 자금 인출, 업그레이드, 파라미터 변경 같은 민감한 기능을 특정 주소나 역할만 실행하도록 제한하는 설계다. 단일 소유자(owner), 역할 기반 권한(role), 여러 서명이 모여야 실행되는 멀티시그, 변경을 일정 시간 지연시키는 타임락, 토큰 투표로 결정하는 온체인 거버넌스가 쓰인다. 권한을 가진 키 하나가 탈취되면 프로토콜 전체가 위험해지므로, 권한 분리와 지연·공개 절차가 사용자 신뢰의 기준이 된다.",
+      "aliases": { "all": ["access control", "권한 관리", "owner", "소유자 권한", "onlyOwner", "role-based access", "RBAC", "멀티시그", "multisig", "다중 서명", "타임락", "timelock", "온체인 거버넌스", "on-chain governance", "DAO", "admin key", "관리자 키"], "evm": ["Safe", "Gnosis Safe", "AccessControl"] }
+    },
+    {
+      "key": "concept-key-management", "nameKo": "키 관리", "nameEn": "Key Management",
+      "parent": "concept-security-governance", "kind": "PRACTICE", "scope": "ALL",
+      "summary": "개인키를 생성·보관·사용하는 방식과 그 보안 운영.",
+      "description": "키 관리는 개인키를 안전하게 생성하고, 유출·분실 없이 보관하며, 필요한 서명만 수행하도록 운영하는 체계다. 개인 사용자는 하드웨어 지갑과 니모닉 오프라인 보관을, 기관과 서비스는 수탁(custody), 키를 여러 조각으로 나눠 서명하는 MPC, HSM, 멀티시그를 쓴다. 서버나 AI 에이전트가 서명할 때는 권한 범위와 지출 한도를 제한한 별도 키를 쓰는 것이 원칙이다. 키 관리 실패는 코드 취약점과 함께 자산 손실의 가장 큰 원인이다.",
+      "aliases": { "all": ["key management", "키 보관", "custody", "수탁", "커스터디", "self-custody", "자기 수탁", "MPC", "HSM", "하드웨어 지갑", "hardware wallet", "cold wallet", "콜드 월렛", "키 유출", "private key leak"] }
+    },
+    {
+      "key": "concept-network-upgrade", "nameKo": "네트워크 업그레이드", "nameEn": "Network Upgrade",
+      "parent": "concept-security-governance", "kind": "MECHANISM", "scope": "ALL",
+      "summary": "프로토콜 규칙을 바꾸기 위해 모든 노드가 새 버전으로 전환하는 과정.",
+      "description": "네트워크 업그레이드는 합의 규칙, 수수료 구조, 실행 환경 기능을 바꾸기 위해 정해진 블록이나 시각에 노드 소프트웨어를 일제히 전환하는 과정이며, 기존 규칙과 호환되지 않으면 하드포크라고 한다. 변경은 이더리움의 EIP, Avalanche의 ACP, Solana의 SIMD 같은 공개 제안 절차로 논의된다. 노드 운영자는 기한 내에 업그레이드해야 하고, 개발자는 바뀐 수수료·옵코드·API가 기존 코드에 영향을 주는지 확인해야 한다. 예를 들어 Avalanche의 Etna(ACP-77)는 Subnet을 L1으로 바꾸었다.",
+      "aliases": { "all": ["network upgrade", "프로토콜 업그레이드", "protocol upgrade", "하드포크", "hard fork", "소프트포크", "soft fork", "포크", "fork", "개선 제안", "improvement proposal"], "ethereum": ["EIP", "Pectra", "Dencun"], "avalanche": ["ACP", "Avalanche Community Proposal"], "solana": ["SIMD"] }
+    },
+    {
+      "key": "concept-validator-manager", "nameKo": "밸리데이터 매니저", "nameEn": "Validator Manager",
+      "parent": "concept-l1-validator", "kind": "COMPONENT", "scope": "NETWORK:avalanche", "alsoIn": ["network-consensus", "security-upgrades"],
+      "summary": "Avalanche L1의 검증자 집합 변경을 관리하고 P-Chain에 반영하는 컨트랙트.",
+      "description": "Validator Manager는 Avalanche L1에 배포된 컨트랙트로, 어떤 노드를 검증자로 추가·제거하고 가중치를 얼마로 할지 결정한 뒤 ICM 메시지로 P-Chain에 반영한다. 관리자가 승인하는 PoA 방식과 토큰 스테이킹으로 참여하는 PoS 방식으로 구성할 수 있으며, ACP-77이 P-Chain 연동의 프로토콜 기반을, ACP-99가 EVM 컨트랙트 공통 표준을 정의한다. L1의 보안이 이 컨트랙트의 권한 설정에 달려 있으므로 접근 제어 설계와 함께 검토해야 한다.",
+      "aliases": { "avalanche": ["Validator Manager", "ValidatorManager", "PoA Validator Manager", "PoS Validator Manager", "Staking Manager", "ACP-99"] }
+    },
+
+    {
+      "key": "concept-primary-network", "nameKo": "Primary Network", "nameEn": "Primary Network",
+      "parent": "concept-network", "kind": "COMPONENT", "scope": "NETWORK:avalanche",
+      "summary": "P-Chain, X-Chain, C-Chain으로 구성된 Avalanche의 기본 네트워크.",
+      "description": "Primary Network는 Avalanche의 기본 네트워크로, 검증자와 L1을 관리하는 P-Chain, UTXO 기반 자산 전송을 담당하는 X-Chain, EVM 컨트랙트를 실행하는 C-Chain 세 체인으로 구성된다. Primary Network 검증자는 AVAX를 스테이킹하고 세 체인을 모두 검증한다. 하나의 네트워크 안에서 역할별로 체인을 나눈 구조라는 점이 단일 체인과 다르며, Avalanche L1과는 검증자 집합과 요구 조건이 다르다는 것을 구분해야 한다.",
+      "aliases": { "avalanche": ["프라이머리 네트워크", "Avalanche Primary Network", "Avalanche 메인넷"] }
+    },
+    {
+      "key": "concept-p-chain", "nameKo": "P-Chain", "nameEn": "P-Chain",
+      "parent": "concept-primary-network", "kind": "COMPONENT", "scope": "NETWORK:avalanche",
+      "summary": "검증자, 스테이킹, L1 등록을 관리하는 Avalanche의 플랫폼 체인.",
+      "description": "P-Chain(Platform Chain)은 Avalanche의 메타데이터 체인으로, Primary Network 검증자의 스테이킹과 위임, Avalanche L1의 생성과 L1 검증자 등록·잔액을 관리한다. EVM이 아닌 자체 실행 환경과 UTXO 기반 트랜잭션을 쓰므로 C-Chain 도구로 직접 다룰 수 없고, 주소도 bech32 형식이다. L1의 Validator Manager가 보낸 ICM 메시지를 받아 검증자 집합 변경을 반영하는, L1 운영의 기준점이다.",
+      "aliases": { "avalanche": ["Platform Chain", "플랫폼 체인", "P체인", "PlatformVM"] }
+    },
+    {
+      "key": "concept-x-chain", "nameKo": "X-Chain", "nameEn": "X-Chain",
+      "parent": "concept-primary-network", "kind": "COMPONENT", "scope": "NETWORK:avalanche", "alsoIn": ["digital-assets"],
+      "summary": "UTXO 모델로 AVAX 등 자산을 주고받는 Avalanche의 거래 체인.",
+      "description": "X-Chain(Exchange Chain)은 Avalanche Primary Network에서 자산 생성과 전송을 담당하는 체인으로, UTXO 모델과 bech32 주소를 사용한다. 초기에는 DAG 기반 합의를 썼으나 Cortina 업그레이드에서 선형 체인(Snowman)으로 전환되었다. 스마트 컨트랙트를 실행하지 않으며, C-Chain·P-Chain과 AVAX를 주고받을 때는 체인 간 내보내기·가져오기(export/import) 트랜잭션을 쓴다. 세부 기능은 업그레이드로 바뀔 수 있어 공식 문서를 기준으로 확인한다.",
+      "aliases": { "avalanche": ["Exchange Chain", "익스체인지 체인", "X체인", "AVM", "Cortina", "export/import"] }
+    },
+    {
+      "key": "concept-c-chain", "nameKo": "C-Chain", "nameEn": "C-Chain",
+      "parent": "concept-primary-network", "kind": "COMPONENT", "scope": "NETWORK:avalanche", "alsoIn": ["programs-development"],
+      "summary": "EVM 컨트랙트를 실행하는 Avalanche의 컨트랙트 체인.",
+      "description": "C-Chain(Contract Chain)은 Avalanche Primary Network에서 EVM 호환 스마트 컨트랙트를 실행하는 체인으로, 이더리움과 같은 JSON-RPC, 0x 주소, Solidity 도구를 그대로 쓸 수 있다. 수수료는 AVAX로 내며 동적 수수료 방식을 쓴다. 대부분의 Avalanche DeFi와 토큰이 이곳에 배포되며, 메인넷 체인 ID는 43114, Fuji 테스트넷은 43113이다. P-Chain의 플랫폼 관리 기능이나 L1의 자체 EVM과 구분해서 이해해야 한다.",
+      "aliases": { "avalanche": ["Contract Chain", "컨트랙트 체인", "C체인", "Avalanche C-Chain", "43114", "43113"] }
+    }
+  ],
+  "relations": [
+    { "from": "concept-key-pair", "to": "concept-address", "type": "PREREQUISITE" },
+    { "from": "concept-address", "to": "concept-account-model", "type": "PREREQUISITE" },
+    { "from": "concept-account-model", "to": "concept-transaction", "type": "PREREQUISITE" },
+    { "from": "concept-key-pair", "to": "concept-wallet", "type": "PREREQUISITE" },
+    { "from": "concept-key-pair", "to": "concept-key-management", "type": "PREREQUISITE" },
+    { "from": "concept-transaction", "to": "concept-gas", "type": "PREREQUISITE" },
+    { "from": "concept-transaction", "to": "concept-mempool", "type": "PREREQUISITE" },
+    { "from": "concept-mempool", "to": "concept-mev", "type": "PREREQUISITE" },
+    { "from": "concept-transaction", "to": "concept-execution-environment", "type": "PREREQUISITE" },
+    { "from": "concept-transaction", "to": "concept-block-explorer", "type": "PREREQUISITE" },
+    { "from": "concept-native-token", "to": "concept-gas", "type": "PREREQUISITE" },
+    { "from": "concept-execution-environment", "to": "concept-contract", "type": "PREREQUISITE" },
+    { "from": "concept-contract", "to": "concept-contract-deployment", "type": "PREREQUISITE" },
+    { "from": "concept-testing", "to": "concept-contract-deployment", "type": "PREREQUISITE" },
+    { "from": "concept-contract", "to": "concept-contract-vulnerability", "type": "PREREQUISITE" },
+    { "from": "concept-contract-vulnerability", "to": "concept-audit", "type": "PREREQUISITE" },
+    { "from": "concept-testing", "to": "concept-audit", "type": "PREREQUISITE" },
+    { "from": "concept-contract", "to": "concept-account-abstraction", "type": "PREREQUISITE" },
+    { "from": "concept-contract", "to": "concept-event-log", "type": "PREREQUISITE" },
+    { "from": "concept-event-log", "to": "concept-indexing", "type": "PREREQUISITE" },
+    { "from": "concept-rpc", "to": "concept-indexing", "type": "PREREQUISITE" },
+    { "from": "concept-node", "to": "concept-rpc", "type": "PREREQUISITE" },
+    { "from": "concept-node", "to": "concept-network-upgrade", "type": "PREREQUISITE" },
+    { "from": "concept-rpc", "to": "concept-agent-integration", "type": "PREREQUISITE" },
+    { "from": "concept-contract", "to": "concept-oracle", "type": "PREREQUISITE" },
+    { "from": "concept-access-control", "to": "concept-upgradeable-contract", "type": "PREREQUISITE" },
+    { "from": "concept-proof-of-stake", "to": "concept-validator", "type": "PREREQUISITE" },
+    { "from": "concept-token-standard", "to": "concept-fungible-token", "type": "PREREQUISITE" },
+    { "from": "concept-token-standard", "to": "concept-nft", "type": "PREREQUISITE" },
+    { "from": "concept-fungible-token", "to": "concept-dex-amm", "type": "PREREQUISITE" },
+    { "from": "concept-cross-chain-messaging", "to": "concept-bridge", "type": "PREREQUISITE" },
+    { "from": "concept-primary-network", "to": "concept-avalanche-l1", "type": "PREREQUISITE" },
+
+    { "from": "concept-l1-validator", "to": "concept-validator", "type": "EXTENDS" },
+
+    { "from": "concept-c-chain", "to": "concept-evm", "type": "RELATED" },
+    { "from": "concept-account-model", "to": "concept-x-chain", "type": "RELATED" },
+    { "from": "concept-p-chain", "to": "concept-proof-of-stake", "type": "RELATED" },
+    { "from": "concept-appchain", "to": "concept-rollup", "type": "RELATED" },
+    { "from": "concept-bridge", "to": "concept-contract-vulnerability", "type": "RELATED" },
+    { "from": "concept-access-control", "to": "concept-key-management", "type": "RELATED" },
+    { "from": "concept-access-control", "to": "concept-validator-manager", "type": "RELATED" },
+    { "from": "concept-dex-amm", "to": "concept-mev", "type": "RELATED" },
+    { "from": "concept-dex-amm", "to": "concept-oracle", "type": "RELATED" },
+    { "from": "concept-agent-integration", "to": "concept-key-management", "type": "RELATED" },
+
+    { "from": "concept-avalanche-l1", "to": "concept-p-chain", "type": "RELATED", "origin": "hub-v1" },
+    { "from": "concept-consensus", "to": "concept-primary-network", "type": "RELATED", "origin": "hub-v1" },
+    { "from": "concept-contract", "to": "concept-gas", "type": "RELATED", "origin": "hub-v1" },
+    { "from": "concept-evm", "to": "concept-rpc", "type": "RELATED", "origin": "hub-v1" },
+    { "from": "concept-l1-validator", "to": "concept-p-chain", "type": "RELATED", "origin": "hub-v1" },
+    { "from": "concept-network", "to": "concept-rpc", "type": "RELATED", "origin": "hub-v1" },
+    { "from": "concept-network", "to": "concept-wallet", "type": "RELATED", "origin": "hub-v1" },
+    { "from": "concept-p-chain", "to": "concept-validator-manager", "type": "RELATED", "origin": "hub-v1" }
+  ],
+  "variants": [
+    {
+      "concept": "concept-account-model", "network": "evm", "hasEquivalent": true, "localName": "EOA와 컨트랙트 계정",
+      "summary": "개인키로 움직이는 계정과 코드를 가진 계정, 두 종류.",
+      "description": "EVM 계열은 개인키로 제어하는 외부소유계정(EOA)과 코드를 가진 컨트랙트 계정 두 종류를 둔다. 각 계정은 잔액과 논스를 가지며, 컨트랙트 계정은 자신의 저장소에 상태를 보관한다. 트랜잭션은 EOA가 시작하고, 같은 주소가 여러 EVM 체인에 따로 존재할 수 있다."
+    },
+    {
+      "concept": "concept-account-model", "network": "avalanche", "hasEquivalent": true, "localName": "C-Chain 계정과 X·P-Chain UTXO",
+      "summary": "같은 Avalanche 안에서도 체인마다 계정 모델이 다르다.",
+      "description": "Avalanche Primary Network는 체인마다 계정 모델이 다르다. C-Chain은 EVM과 같은 계정 모델(0x 주소, EOA·컨트랙트 계정)을 쓰고, X-Chain과 P-Chain은 UTXO 모델과 bech32 주소(X-avax1…, P-avax1…)를 쓴다. 같은 키에서 나온 주소라도 체인마다 형식이 다르고, 체인 사이 AVAX 이동은 내보내기·가져오기(export/import) 트랜잭션으로 한다."
+    },
+    {
+      "concept": "concept-account-model", "network": "solana", "hasEquivalent": true, "localName": "Account와 rent",
+      "summary": "모든 데이터가 account에 있고, program은 상태를 갖지 않는다.",
+      "description": "Solana에서는 모든 데이터가 account에 저장되고, program은 상태를 갖지 않고 account를 읽고 쓴다. account마다 소유 program이 있어 그 program만 데이터를 바꿀 수 있고, 데이터 크기에 비례한 최소 잔액(rent-exempt)을 넣어 두어야 유지된다. 트랜잭션은 접근할 account 목록을 미리 선언하며, 이것이 병렬 실행의 기반이다."
+    },
+    {
+      "concept": "concept-account-model", "network": "sui", "hasEquivalent": true, "localName": "Object 모델",
+      "summary": "잔액 대신 고유 ID를 가진 object 단위로 기록한다.",
+      "description": "Sui는 계정 잔액 대신 고유 ID를 가진 object 단위로 자산과 데이터를 기록한다. object는 한 주소가 소유하거나(owned), 여러 사용자가 함께 쓰거나(shared), 바꿀 수 없게(immutable) 둘 수 있다. 소유 object만 다루는 트랜잭션은 전체 순서 합의를 거치지 않는 빠른 경로로 처리될 수 있어, 계정 모델이 성능 특성까지 결정한다."
+    },
+    {
+      "concept": "concept-account-abstraction", "network": "solana", "hasEquivalent": true, "localName": "기본 기능으로 일부 제공",
+      "summary": "수수료 대납과 다중 서명이 별도 표준 없이 가능하다.",
+      "description": "Solana는 트랜잭션의 수수료 지불자를 서명자와 다르게 지정할 수 있고, 여러 서명자를 한 트랜잭션에 넣을 수 있어 수수료 대납과 다중 서명의 일부가 기본 기능으로 가능하다. ERC-4337 같은 별도 표준 대신 program과 PDA로 스마트 계정을 구현한다."
+    },
+    {
+      "concept": "concept-account-abstraction", "network": "sui", "hasEquivalent": true, "localName": "Sponsored transaction과 zkLogin",
+      "summary": "가스 대납과 소셜 로그인 주소를 프로토콜이 지원한다.",
+      "description": "Sui는 다른 주소가 가스를 대신 내는 sponsored transaction을 프로토콜 수준에서 지원하고, zkLogin으로 OAuth 로그인 정보에서 주소를 만들 수 있다. 계정 추상화로 얻으려는 사용성 일부를 별도 컨트랙트 없이 제공한다는 점이 EVM과 다르다."
+    },
+    {
+      "concept": "concept-execution-environment", "network": "avalanche", "hasEquivalent": true, "localName": "체인마다 다른 VM",
+      "summary": "C-Chain은 EVM, P·X-Chain은 전용 VM, L1은 VM을 고른다.",
+      "description": "Avalanche에서는 C-Chain이 EVM을 실행하고, P-Chain과 X-Chain은 각자 전용 VM을 쓴다. Avalanche L1은 EVM 기반 Subnet-EVM을 주로 쓰지만 직접 만든 VM도 실행할 수 있어, 같은 Avalanche라도 체인마다 실행 환경이 다를 수 있다는 점을 먼저 확인해야 한다."
+    },
+    {
+      "concept": "concept-execution-environment", "network": "solana", "hasEquivalent": true, "localName": "SVM (Sealevel)",
+      "summary": "account 목록을 미리 선언받아 트랜잭션을 병렬 실행한다.",
+      "description": "Solana의 실행 환경은 BPF 계열 바이트코드로 컴파일된 program을 실행하며, 트랜잭션이 미리 선언한 account 목록을 보고 서로 겹치지 않는 트랜잭션을 병렬로 실행한다. program은 주로 Rust로 작성하고 Anchor 프레임워크를 많이 쓴다. 트랜잭션 하나가 여러 instruction을 순서대로 담을 수 있다."
+    },
+    {
+      "concept": "concept-execution-environment", "network": "sui", "hasEquivalent": true, "localName": "MoveVM",
+      "summary": "자산을 복사·폐기할 수 없는 타입으로 다루는 Move를 실행한다.",
+      "description": "Sui는 Move 언어로 작성한 package를 실행한다. Move는 자산을 복사하거나 버릴 수 없는 리소스 타입으로 다뤄, 토큰 중복 생성 같은 실수를 언어 수준에서 막는다. 여러 호출을 한 트랜잭션에 묶는 PTB(Programmable Transaction Block)를 지원한다."
+    },
+    {
+      "concept": "concept-fee-market", "network": "ethereum", "hasEquivalent": true, "localName": "EIP-1559",
+      "summary": "기본 수수료는 사용량에 따라 자동 조정되고 소각된다.",
+      "description": "이더리움은 블록 사용량에 따라 다음 블록의 기본 수수료(base fee)가 자동으로 오르내리고, 기본 수수료는 소각되며 블록 제안자는 우선순위 수수료만 받는다. 사용자는 최대 수수료(maxFeePerGas)와 우선순위 수수료(maxPriorityFeePerGas)를 지정한다. 롤업 데이터용 blob에는 별도의 수수료 시장이 있다."
+    },
+    {
+      "concept": "concept-fee-market", "network": "avalanche", "hasEquivalent": true, "localName": "C-Chain 동적 수수료와 L1 설정",
+      "summary": "C-Chain은 AVAX 동적 수수료, L1은 수수료 구조를 직접 정한다.",
+      "description": "Avalanche C-Chain은 EVM과 같은 방식으로 가스를 계산하고, 네트워크 사용량에 따라 기본 수수료가 조정되는 동적 수수료를 AVAX로 받는다. Avalanche L1은 수수료 토큰과 수수료 파라미터를 직접 설정할 수 있어, 같은 Avalanche라도 체인마다 수수료 구조가 다르다. 수수료 산정 방식은 네트워크 업그레이드(ACP)로 바뀔 수 있으므로 최신 문서를 확인한다."
+    },
+    {
+      "concept": "concept-fee-market", "network": "solana", "hasEquivalent": true, "localName": "Compute unit과 지역 수수료 시장",
+      "summary": "붐비는 account를 쓰는 트랜잭션끼리만 수수료로 경쟁한다.",
+      "description": "Solana 수수료는 서명 수에 따른 기본 수수료와, 사용자가 compute unit 가격을 지정해 내는 우선순위 수수료로 구성된다. 수요가 같은 account에 몰리면 그 account를 쓰는 트랜잭션끼리만 경쟁하는 지역 수수료 시장 구조라, 한 프로그램이 붐벼도 다른 트랜잭션의 수수료는 덜 오른다."
+    },
+    {
+      "concept": "concept-fee-market", "network": "sui", "hasEquivalent": true, "localName": "기준 가스 가격과 저장 비용",
+      "summary": "에포크마다 기준 가스 가격을 정하고 저장 비용을 따로 받는다.",
+      "description": "Sui는 에포크마다 검증자들이 제출한 값으로 기준 가스 가격(reference gas price)을 정하고, 계산 비용과 저장 비용을 나누어 받는다. 저장 비용은 storage fund에 적립되고, object를 삭제하면 저장 비용 일부를 돌려받는다."
+    },
+    {
+      "concept": "concept-mempool", "network": "solana", "hasEquivalent": false, "localName": "공개 멤풀 없음",
+      "summary": "트랜잭션을 예정된 다음 리더에게 바로 전달한다.",
+      "description": "Solana에는 이더리움 같은 공개 멤풀이 없고, 트랜잭션을 예정된 다음 리더들에게 바로 전달한다. 대기 중인 트랜잭션이 공개되지 않는 대신, 리더 근처에서 순서를 조정하는 형태의 MEV와 별도의 번들 경매 시스템이 존재한다."
+    },
+    {
+      "concept": "concept-consensus", "network": "avalanche", "hasEquivalent": true, "localName": "Snowman 합의",
+      "summary": "무작위 표본 투표를 반복해 수 초 안에 되돌릴 수 없게 확정한다.",
+      "description": "Avalanche는 검증자가 무작위로 고른 일부 검증자에게 반복해서 선호를 묻고, 같은 답이 연속으로 충분히 나오면 확정하는 Snow 계열 합의를 쓴다. Primary Network의 체인들은 선형 체인용 Snowman을 쓰며, 확정된 결과는 되돌릴 수 없다(결정적 최종성)."
+    },
+    {
+      "concept": "concept-consensus", "network": "ethereum", "hasEquivalent": true, "localName": "Gasper",
+      "summary": "12초 슬롯마다 블록을 쌓고 약 2 에포크 뒤에 최종 확정한다.",
+      "description": "이더리움은 지분증명 검증자가 12초 슬롯마다 블록을 제안·증명하고, 포크 선택 규칙(LMD-GHOST)과 최종성 장치(Casper FFG)를 결합한 Gasper로 합의한다. 블록은 곧바로 체인에 들어가지만 최종 확정은 약 2 에포크(약 13분) 뒤에 이뤄진다."
+    },
+    {
+      "concept": "concept-consensus", "network": "solana", "hasEquivalent": true, "localName": "Tower BFT와 Proof of History",
+      "summary": "정해진 리더가 블록을 만들고 투표가 쌓일수록 확정된다.",
+      "description": "Solana는 리더 일정에 따라 정해진 리더가 블록을 만들고, Proof of History로 이벤트 순서를 시간처럼 기록해 검증자 간 통신을 줄인다. 검증자는 Tower BFT로 투표하며, 투표가 쌓일수록 해당 블록을 되돌리기 어려워진다. 합의 개선 제안이 진행 중이므로 최신 내용을 확인한다."
+    },
+    {
+      "concept": "concept-consensus", "network": "sui", "hasEquivalent": true, "localName": "Mysticeti",
+      "summary": "DAG 기반 합의로 공유 object 트랜잭션의 순서를 정한다.",
+      "description": "Sui는 DAG 기반 합의 프로토콜 Mysticeti로 공유 object를 다루는 트랜잭션의 순서를 정한다. 한 주소가 소유한 object만 다루는 트랜잭션은 전체 순서 합의 없이 처리되는 경로가 있어, 어떤 object를 쓰느냐에 따라 확정 경로가 달라진다."
+    },
+    {
+      "concept": "concept-proof-of-stake", "network": "avalanche", "hasEquivalent": true, "localName": "AVAX 스테이킹과 L1 검증자 집합",
+      "summary": "슬래싱 없이 가동률 조건으로 보상을 정하고, L1은 자체 방식을 고른다.",
+      "description": "Avalanche Primary Network 검증자는 AVAX를 예치하고 정해진 기간 동안 검증하며, 예치금 삭감(슬래싱)이 없는 대신 가동률 조건을 채우지 못하면 보상을 받지 못한다. AVAX 보유자는 검증자에게 위임해 보상을 나눠 받을 수 있다. L1은 Validator Manager 설정에 따라 PoA나 PoS로 자체 검증자 집합을 운영한다."
+    },
+    {
+      "concept": "concept-proof-of-stake", "network": "ethereum", "hasEquivalent": true, "localName": "32 ETH 검증자와 슬래싱",
+      "summary": "검증자 활성화에 32 ETH가 필요하고 부정행위는 슬래싱된다.",
+      "description": "이더리움 검증자는 32 ETH 이상을 예치해 활성화되며, 이중 서명 같은 부정행위에는 예치금이 삭감되는 슬래싱이 적용된다. 개인이 직접 운영하지 않고 스테이킹 풀이나 유동성 스테이킹 토큰으로 참여하는 경우가 많다."
+    },
+    {
+      "concept": "concept-contract", "network": "evm", "hasEquivalent": true, "localName": "Solidity 컨트랙트",
+      "summary": "코드와 상태가 한 주소에 함께 있고, 배포 후 코드는 바뀌지 않는다.",
+      "description": "EVM 계열 컨트랙트는 코드와 상태(저장소 변수)를 한 주소에 함께 가진다. 주로 Solidity로 작성해 바이트코드로 컴파일하고, 배포 후 코드는 바꿀 수 없어 수정이 필요하면 프록시 패턴을 쓴다. 다른 컨트랙트 호출과 이벤트 발생이 같은 실행 흐름 안에서 일어난다."
+    },
+    {
+      "concept": "concept-contract", "network": "solana", "hasEquivalent": true, "localName": "Program과 PDA",
+      "summary": "program은 코드만 갖고, 상태는 별도 account에 둔다.",
+      "description": "Solana의 program은 코드만 가지고 상태는 별도 account에 둔다. program은 호출 때 전달된 account만 읽고 쓸 수 있고, program이 서명할 수 있는 주소(PDA)를 만들어 자신이 관리하는 account를 둔다. upgrade authority가 있으면 코드를 교체할 수 있어, EVM보다 업그레이드가 기본 동작에 가깝다."
+    },
+    {
+      "concept": "concept-contract", "network": "sui", "hasEquivalent": true, "localName": "Move package",
+      "summary": "module을 묶은 package로 배포하고, 상태는 object에 둔다.",
+      "description": "Sui의 컨트랙트는 Move module을 묶은 package로 배포되며, 상태는 package가 아니라 object에 저장된다. 함수가 object를 인자로 받아 소유권을 옮기거나 수정하며, package는 UpgradeCap을 가진 주체가 정해진 호환성 규칙 안에서 업그레이드할 수 있다."
+    },
+    {
+      "concept": "concept-upgradeable-contract", "network": "evm", "hasEquivalent": true, "localName": "프록시 패턴",
+      "summary": "프록시가 로직 컨트랙트로 위임하고, 로직 주소만 바꾼다.",
+      "description": "EVM 컨트랙트 코드는 배포 후 바뀌지 않으므로, 상태를 가진 프록시가 delegatecall로 로직 컨트랙트를 호출하게 하고 로직 주소만 바꾸는 방식으로 업그레이드한다. Transparent, UUPS, Beacon 방식이 있으며 저장소 배치 충돌과 초기화 함수 보호가 대표적인 주의점이다."
+    },
+    {
+      "concept": "concept-upgradeable-contract", "network": "solana", "hasEquivalent": true, "localName": "Upgrade authority",
+      "summary": "지정된 authority가 program 코드를 직접 교체한다.",
+      "description": "Solana program은 배포 때 지정한 upgrade authority가 새 바이트코드로 교체할 수 있고, authority를 없애면 더 이상 바꿀 수 없다. 프록시 없이 프로그램 자체가 교체되므로, 사용자는 해당 program의 authority가 누구인지 확인해야 한다."
+    },
+    {
+      "concept": "concept-upgradeable-contract", "network": "sui", "hasEquivalent": true, "localName": "UpgradeCap",
+      "summary": "UpgradeCap을 가진 주체가 호환 규칙 안에서 새 버전을 낸다.",
+      "description": "Sui package는 배포 때 받은 UpgradeCap object를 가진 주체가 업그레이드할 수 있으며, 업그레이드하면 새 package ID가 생기고 정책에 따라 호환 가능한 변경만 허용된다. UpgradeCap을 없애면 package는 바꿀 수 없게 된다."
+    },
+    {
+      "concept": "concept-token-standard", "network": "solana", "hasEquivalent": true, "localName": "SPL Token program",
+      "summary": "토큰마다 컨트랙트를 만들지 않고 공용 program에 mint를 만든다.",
+      "description": "Solana는 토큰마다 컨트랙트를 새로 배포하지 않고, 공용 Token program(또는 확장 기능이 있는 Token-2022)에 mint account를 만들어 토큰을 발행한다. 사용자 잔액은 토큰별 토큰 account(보통 associated token account)에 기록되므로, 새 토큰을 받으려면 그 account가 있어야 한다."
+    },
+    {
+      "concept": "concept-token-standard", "network": "sui", "hasEquivalent": true, "localName": "Coin<T>",
+      "summary": "토큰을 제네릭 타입 Coin<T> object로 표현한다.",
+      "description": "Sui의 대체 가능 토큰은 Move의 제네릭 타입 Coin<T> object로 표현되며, 표준 coin 모듈로 발행한다. 잔액이 계정의 숫자 하나가 아니라 여러 Coin object로 나뉘어 있을 수 있어, 전송 전에 합치거나 쪼개는 작업이 필요할 수 있다."
+    },
+    {
+      "concept": "concept-cross-chain-messaging", "network": "avalanche", "hasEquivalent": true, "localName": "ICM (Warp)",
+      "summary": "보내는 체인 검증자의 BLS 서명을 P-Chain 기준으로 검증한다.",
+      "description": "Avalanche의 ICM은 보내는 체인의 검증자들이 메시지에 BLS 서명을 하고, 받는 체인이 P-Chain에 기록된 검증자 집합과 가중치로 서명을 검증하는 방식이다. 외부 검증자 없이 체인 자신의 검증자 집합을 신뢰하며, 컨트랙트 수준에서는 ICM 컨트랙트(이전 Teleporter)와 토큰 이동용 ICTT를 쓴다. 메시지 전달은 relayer가 맡는다."
+    },
+    {
+      "concept": "concept-cross-chain-messaging", "network": "cosmos", "hasEquivalent": true, "localName": "IBC",
+      "summary": "상대 체인의 라이트 클라이언트로 메시지를 검증한다.",
+      "description": "Cosmos의 IBC는 각 체인이 상대 체인의 라이트 클라이언트를 실행해 블록 헤더와 증명으로 메시지를 검증하는 방식이다. 연결(connection)과 채널(channel)을 맺은 뒤 패킷을 주고받으며, relayer가 패킷을 전달하지만 신뢰는 라이트 클라이언트 검증에 둔다."
+    },
+    {
+      "concept": "concept-data-availability", "network": "avalanche", "hasEquivalent": false, "localName": "대응 개념 없음",
+      "summary": "롤업 대신 L1으로 확장해서 별도 DA 계층이 없다.",
+      "description": "Avalanche는 롤업 대신 각자 검증자 집합을 가진 L1으로 확장하므로, 롤업용 데이터 가용성 계층에 직접 대응하는 개념이 없다. 각 L1의 데이터는 그 L1의 검증자들이 보관하고 검증한다."
+    }
+  ]
+}
