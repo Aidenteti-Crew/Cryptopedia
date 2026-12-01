@@ -13,13 +13,12 @@ import {
   formatSalary,
   labelOf,
   loadCurrency,
-  loadStarred,
-  saveStarred,
   sourceName,
   type CareerJob,
   type Currency,
 } from '@/lib/careers'
 import type { CareerDetail } from '@/lib/careers'
+import { useCareerPrefs } from '@/lib/career-account'
 
 import { AboutHeader } from './about-header'
 import { CareerStarButton } from './career-star-button'
@@ -50,16 +49,14 @@ export function CareerDetailPage({
 }) {
   // 연봉 통화는 목록에서 고른 것과 같게 (이 브라우저에 저장된 값)
   const [currency, setCurrency] = useState<Currency>('KRW')
-  const [starred, setStarred] = useState(false)
-  useEffect(() => {
-    setCurrency(loadCurrency())
-    setStarred(loadStarred().includes(job.id))
-  }, [job.id])
+  useEffect(() => setCurrency(loadCurrency()), [])
 
+  // 별표는 로그인하면 계정에, 아니면 이 브라우저에 (lib/career-account.ts)
+  const { prefs, update } = useCareerPrefs()
+  const starred = prefs.starredJobIds.includes(job.id)
   const toggleStar = () => {
-    const rest = loadStarred().filter((id) => id !== job.id)
-    saveStarred(starred ? rest : [...rest, job.id])
-    setStarred(!starred)
+    const rest = prefs.starredJobIds.filter((id) => id !== job.id)
+    void update({ starredJobIds: starred ? rest : [...rest, job.id] })
   }
 
   // 한국 지원 여부는 적지 않는다 — 지원 불가 공고는 수집 단계에서 이미 걸렀다 (11/11 회의)

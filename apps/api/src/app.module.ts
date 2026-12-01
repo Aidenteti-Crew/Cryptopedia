@@ -16,6 +16,7 @@ import { SourceSubmissionModule } from './modules/source_submission/source-submi
 import { SourceRegistryModule } from './modules/source_registry/source-registry.module';
 import { ConceptModule } from './modules/concept/concept.module';
 import { ChainFeedModule } from './modules/chain_feed/chain-feed.module';
+import { CareerPrefModule } from './modules/career_pref/career-pref.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { ChainFeedModule } from './modules/chain_feed/chain-feed.module';
     SourceSubmissionModule,
     SourceRegistryModule,
     ChainFeedModule,
+    CareerPrefModule,
   ],
   controllers: [],
   providers: [],

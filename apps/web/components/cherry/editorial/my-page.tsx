@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 
@@ -8,13 +8,12 @@ import {
   countCheckedConditions,
   emptyCareerProfile,
   loadCurrency,
-  loadMyCareerProfile,
   nearestSalaryStep,
   saveCurrency,
-  saveMyCareerProfile,
   type CareerProfile,
   type Currency,
 } from '@/lib/careers'
+import { useCareerPrefs } from '@/lib/career-account'
 
 import { AboutHeader } from './about-header'
 import { CareerProfileFields } from './career-fields'
@@ -22,7 +21,7 @@ import { CareerProfileFields } from './career-fields'
 /* 내 정보 (/my) — 채용 기본 조건을 한 번 저장해 두면, 채용 목록을 열 때 그 조건으로 바로 맞춤 정렬된다
    (11/11 회의: 데브폴리오 마이 페이지처럼 스킬 · 경력을 넣어 두고, 채용 목록의 왼쪽 조건은 그대로 둔다).
    채용 목록 왼쪽과 달리 누르는 즉시 저장하지 않는다 — 기본값이라 '저장'을 눌러야 바뀐다.
-   로그인이 붙기 전까지는 이 브라우저에 저장한다. */
+   로그인하면 계정에, 로그인 전에는 이 브라우저에 저장한다 (lib/career-account.ts). */
 
 const SECTION_COUNT = 5
 
@@ -39,14 +38,20 @@ export function MyPage() {
   const [saved, setSaved] = useState<CareerProfile>(emptyCareerProfile)
   const [draft, setDraft] = useState<CareerProfile>(emptyCareerProfile)
   const [currency, setCurrency] = useState<Currency>('KRW')
-  const [status, setStatus] = useState<'idle' | 'saved' | 'failed'>('idle')
+  const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle')
+  const { prefs, place, update } = useCareerPrefs()
 
+  useEffect(() => setCurrency(loadCurrency()), [])
+
+  // 계정(또는 이 브라우저)을 다 읽으면 한 번만 채운다 — 그 뒤로는 고치는 중인 값을 덮지 않는다
+  const started = useRef(false)
   useEffect(() => {
-    const mine = loadMyCareerProfile() ?? emptyCareerProfile()
+    if (place === 'loading' || started.current) return
+    started.current = true
+    const mine = prefs.defaultProfile ?? emptyCareerProfile()
     setSaved(mine)
     setDraft(mine)
-    setCurrency(loadCurrency())
-  }, [])
+  }, [place, prefs.defaultProfile])
 
   const dirty = JSON.stringify(saved) !== JSON.stringify(draft)
   const filled = filledSections(draft)
@@ -63,9 +68,12 @@ export function MyPage() {
       edit({ ...draft, minSalary: nearestSalaryStep(draft.minSalary, next) })
   }
 
-  const save = () => {
-    if (saveMyCareerProfile(draft)) {
-      setSaved(draft)
+  const save = async () => {
+    const snapshot = draft
+    setStatus('saving')
+    const ok = await update({ defaultProfile: countCheckedConditions(snapshot) ? snapshot : null })
+    if (ok) {
+      setSaved(snapshot)
       setStatus('saved')
     } else setStatus('failed')
   }
@@ -126,8 +134,12 @@ export function MyPage() {
                 </span>
               ) : status === 'failed' ? (
                 <span className="text-[var(--editorial-accent)]">
-                  저장하지 못했어요. 브라우저 저장소가 막혀 있는지 확인해 주세요.
+                  {place === 'account'
+                    ? '저장하지 못했어요. 잠시 뒤 다시 저장해 주세요.'
+                    : '저장하지 못했어요. 브라우저 저장소가 막혀 있는지 확인해 주세요.'}
                 </span>
+              ) : status === 'saving' ? (
+                <span className="text-[var(--editorial-muted)]">저장하는 중…</span>
               ) : dirty ? (
                 <span className="text-[var(--editorial-ink)]">저장하지 않은 변경이 있어요</span>
               ) : (
@@ -149,8 +161,8 @@ export function MyPage() {
               </button>
               <button
                 type="button"
-                onClick={save}
-                disabled={!dirty}
+                onClick={() => void save()}
+                disabled={!dirty || status === 'saving' || place === 'loading'}
                 className="min-h-10 flex-1 rounded-md bg-[var(--editorial-accent)] px-5 text-sm font-medium text-[var(--editorial-on-accent)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none"
               >
                 저장
@@ -160,7 +172,11 @@ export function MyPage() {
         </section>
 
         <p className="mt-4 text-xs leading-5 text-[var(--editorial-muted)]">
-          로그인 연결 전이라 지금은 이 브라우저에만 저장돼요.
+          {place === 'account'
+            ? '로그인한 계정에 저장돼요. 다른 기기에서 로그인해도 그대로예요.'
+            : place === 'browser'
+              ? '로그인하지 않아서 이 브라우저에만 저장돼요. 로그인하면 계정으로 옮겨져요.'
+              : '\u00a0'}
         </p>
       </main>
     </div>

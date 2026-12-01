@@ -16,13 +16,8 @@ import {
   isListableJob,
   isProfileReady,
   labelOf,
-  loadCareerProfile,
   loadCurrency,
-  loadMyCareerProfile,
-  loadStarred,
-  saveCareerProfile,
   saveCurrency,
-  saveStarred,
   searchJobs,
   sourceName,
   type CareerFit,
@@ -31,6 +26,7 @@ import {
   type CareersData,
   type Currency,
 } from '@/lib/careers'
+import { useCareerPrefs } from '@/lib/career-account'
 import { isVerifiedJob, pinRank } from '@/lib/careers-manual'
 
 import { AboutHeader } from './about-header'
@@ -41,7 +37,8 @@ import { CareerStarButton } from './career-star-button'
 /* 채용 (/careers) — 블록체인 지식과 같은 흰 바탕 화면(읽기 쉬움이 우선). 깊이 없이 한 화면:
    왼쪽 = 내 조건(체크하는 즉시 반영), 오른쪽 = 검색 + 공고 목록.
    마이 페이지(/my)에 기본 조건을 저장해 두었으면 열 때 그 조건이 걸려 있다. 왼쪽에서 바꾸는 건 이번에만 —
-   기본값은 마이 페이지에서만 바꾼다. 기본 조건이 없으면 왼쪽에서 고른 것을 이 브라우저에 기억한다.
+   기본값은 마이 페이지에서만 바꾼다. 기본 조건이 없으면 왼쪽에서 고른 것을 기억한다.
+   기본 조건 · 왼쪽 조건 · 별표는 로그인하면 계정에, 로그인 전에는 이 브라우저에 저장한다 (lib/career-account.ts).
    조건을 체크하면 공고마다 적합도가 붙고 잘 맞는 순으로 정렬된다.
    공고는 펼치지 않는다 — 한국어 요약 · 이름표 붙은 정보 · 스킬(내 스킬은 초록)이 바로 보이고, 원문 지원하기 버튼.
    연봉은 원 / 달러를 바꿔 볼 수 있다 (공고에 적힌 통화로 저장, 표시만 환산).
@@ -79,35 +76,37 @@ function useStickyTop<T extends HTMLElement>() {
 }
 
 export function CareersPage({ data, pinned = [] }: { data: CareersData; pinned?: string[] }) {
-  // 내 조건 · 통화는 이 브라우저에만 저장 — 서버 렌더와 첫 화면에서는 기본값으로 그리고, 읽은 뒤 바꾼다
+  // 서버 렌더와 첫 화면에서는 기본값으로 그리고, 계정(또는 이 브라우저)을 읽은 뒤 바꾼다. 통화는 늘 이 브라우저에
+  const { prefs, place, update: savePrefs } = useCareerPrefs()
+  const myDefaults = prefs.defaultProfile
+  const starred = prefs.starredJobIds
   const [profile, setProfile] = useState<CareerProfile>(emptyCareerProfile)
-  const [myDefaults, setMyDefaults] = useState<CareerProfile | null>(null)
   const [currency, setCurrency] = useState<Currency>('KRW')
   const [query, setQuery] = useState('')
-  const [starred, setStarred] = useState<string[]>([])
   const [starredOnly, setStarredOnly] = useState(false)
   const [panelOpen, setPanelOpen] = useState(false) // 모바일에서만 접고 편다
   const panel = useStickyTop<HTMLElement>()
 
+  useEffect(() => setCurrency(loadCurrency()), [])
+
+  // 저장값을 다 읽으면 한 번만 조건을 건다 — 기본 조건이 있으면 그것, 없으면 마지막으로 고른 조건
+  const started = useRef(false)
   useEffect(() => {
-    const mine = loadMyCareerProfile()
-    setMyDefaults(mine)
-    const start = mine ?? loadCareerProfile()
+    if (place === 'loading' || started.current) return
+    started.current = true
+    const start = prefs.defaultProfile ?? prefs.searchProfile
     if (start) setProfile(start)
-    setCurrency(loadCurrency())
-    setStarred(loadStarred())
-  }, [])
+  }, [place, prefs.defaultProfile, prefs.searchProfile])
 
   const update = (next: CareerProfile) => {
     setProfile(next)
     // 마이 페이지 기본값이 있으면 왼쪽에서 바꾼 건 저장하지 않는다 (다음에 열면 다시 기본값)
-    if (!myDefaults) saveCareerProfile(countCheckedConditions(next) ? next : null)
+    if (!myDefaults) void savePrefs({ searchProfile: countCheckedConditions(next) ? next : null })
   }
 
   const toggleStar = (id: string) => {
     const next = starred.includes(id) ? starred.filter((item) => item !== id) : [...starred, id]
-    setStarred(next)
-    saveStarred(next)
+    void savePrefs({ starredJobIds: next })
   }
 
   const changeCurrency = (next: Currency) => {
