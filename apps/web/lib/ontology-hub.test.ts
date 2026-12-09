@@ -24,6 +24,9 @@ test('the ontology becomes a valid hub with every ontology concept', () => {
   assert.equal(hub.skills.length, legacy.skills.length)
   assert.equal(hub.resources.length, legacy.resources.length)
   assert.deepEqual(hub.projects, legacy.projects)
+  // 예시 업데이트 시나리오(isDemo)는 베타 화면에 넘기지 않는다
+  assert.ok(legacy.updates.length > 0)
+  assert.deepEqual(hub.updates, [])
 })
 
 test('concepts already in hub.json keep their learner text, sources and relation reasons', () => {

@@ -8,7 +8,7 @@ import { hubSchema, type ContentScope, type HubData } from './cryptopedia-hub'
    · 개념 · 관계 · 체인별 차이 · 케이스 · 자료 · 스킬 · 출처 = ontology.json
    · 학습자용 문구(제목 · 요약 · 리드 · 포인트 · 대상 · 출처 · 관계 설명)는 hub.json 에 있는 개념이면 hub.json 것
      — 골격 규약 "학습자용 문구는 hub.json 에 따로 둔다" (scripts/ontology/blockchain-skeleton.json conventions)
-   · 프로젝트 · 업데이트 · 카테고리 = hub.json (ontology 에 없음)
+   · 프로젝트 · 카테고리 = hub.json (ontology 에 없음). hub.json 의 예시 업데이트 시나리오는 넘기지 않는다
 
    관계 방향 (Cherry 규약): ontology 는 "from 이 to 의 <type>" — PREREQUISITE 면 from 이 to 의 선행.
    hub 는 개념 X 에 {id: Y, type} 를 달고, PREREQUISITE 면 "Y 가 X 의 선행"이다.
@@ -189,7 +189,9 @@ export function hubFromOntology(
     concepts,
     skills: payloads('SKILL'),
     cases: payloads('CASE'),
-    updates: legacy.updates,
+    // hub.json 의 updates 는 실제 소식이 아닌 예시 시나리오(isDemo) — 베타에서는 보이지 않는다 (12/09 결정 B).
+    // 실제 개발 업데이트는 LIVE '개발 업데이트' 화면(수집 파이프라인)에 있다
+    updates: [],
     variants: onto.variants.map(withoutNulls),
   })
 }
