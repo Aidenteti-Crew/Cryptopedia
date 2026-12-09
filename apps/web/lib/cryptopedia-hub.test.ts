@@ -15,23 +15,26 @@ import {
   findHubItem,
   hubSchema,
 } from './cryptopedia-hub'
+import { fullHub } from './hub-test-data'
 
 const raw = JSON.parse(
   readFileSync(new URL('../public/cryptopedia/hub.json', import.meta.url), 'utf8')
 )
-const data = hubSchema.parse(raw)
+// 화면이 받는 학습 데이터 (hub.json + ontology.json, 체인 거르기 전)
+const data = fullHub()
 
-test('validates the complete connected demo and rejects missing references and duplicate identities', () => {
-  assert.equal(data.cases.length, 4)
+test('validates the complete connected data and rejects missing references and duplicate identities', () => {
+  assert.equal(data.cases.length, raw.cases.length)
   assert.equal(data.demo, true)
+  // hub.json 의 업데이트는 예시 시나리오뿐이다 — 화면으로 넘기지 않는다
   assert.equal(
-    data.updates.every((update) => update.isDemo),
+    raw.updates.every((update: { isDemo: boolean }) => update.isDemo),
     true
   )
-  const broken = structuredClone(raw)
+  const broken = structuredClone(data)
   broken.cases[0].steps[0].conceptIds.push('concept-missing')
   assert.equal(hubSchema.safeParse(broken).success, false)
-  const duplicate = structuredClone(raw)
+  const duplicate = structuredClone(data)
   duplicate.skills[0].id = duplicate.projects[0].id
   assert.equal(hubSchema.safeParse(duplicate).success, false)
 })

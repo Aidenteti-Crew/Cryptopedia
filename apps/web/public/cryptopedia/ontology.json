@@ -262,6 +262,59 @@
       }
     },
     {
+      "id": "concept-blob",
+      "title": "Blob",
+      "nameEn": "Blob (EIP-4844)",
+      "kind": "MECHANISM",
+      "summary": "롤업이 데이터를 싸게 올리도록 이더리움에 추가된 임시 데이터 공간.",
+      "description": "Blob은 EIP-4844(proto-danksharding)로 이더리움에 추가된 트랜잭션 데이터 공간이다. 롤업이 L2 거래 데이터를 컨트랙트 호출 데이터(calldata) 대신 blob에 실어 보내면, 이 데이터는 실행 계층(EVM)에서 읽을 수 없고 합의 계층(Beacon Chain)에 약 18일 동안만 보관된 뒤 지워질 수 있다. blob에는 일반 가스와 별도인 blob 수수료 시장이 있어 롤업 데이터 비용이 크게 낮아졌다. 데이터를 영구 저장하는 calldata, 별도 DA 체인과 구분해서 이해해야 한다.",
+      "contentStatus": "DRAFT",
+      "scope": [
+        "ethereum"
+      ],
+      "learner": {
+        "audience": [
+          {
+            "level": "HIGH",
+            "note": "L2 비용 구조와 이더리움 로드맵을 분석할 때 핵심이에요.",
+            "role": "research"
+          },
+          {
+            "level": "MEDIUM",
+            "note": "롤업 기반 아키텍처를 고를 때 데이터 비용을 판단해요.",
+            "role": "senior"
+          },
+          {
+            "level": "LOW",
+            "note": "L2 수수료가 왜 낮아졌는지 설명할 때 써요.",
+            "role": "bd"
+          }
+        ],
+        "body": "Blob은 롤업이 거래 데이터를 싣는 이더리움의 임시 데이터 공간이에요. 약 18일 보관되고 별도 수수료로 가격이 정해져요.",
+        "lede": "롤업(L2)이 거래 데이터를 이더리움에 싸게 올리도록 EIP-4844로 추가된 공간이에요. 영구 저장 대신 일정 기간만 보관해서 비용이 낮아요.",
+        "points": [
+          {
+            "sourceIds": [
+              "source-ethereum-danksharding"
+            ],
+            "text": "Blob 데이터는 합의 계층(Beacon Chain)에 약 18일 동안 보관된 뒤 지워질 수 있어요."
+          },
+          {
+            "sourceIds": [
+              "source-eip-4844"
+            ],
+            "text": "EVM에서는 blob 내용을 읽을 수 없고, 데이터가 올라왔다는 약속(commitment)만 확인할 수 있어요."
+          },
+          {
+            "sourceIds": [
+              "source-eip-4844"
+            ],
+            "text": "일반 가스와 별개인 blob 수수료 시장이 있어서 롤업 데이터 비용이 따로 정해져요."
+          }
+        ]
+      }
+    },
+    {
       "id": "concept-block",
       "title": "블록",
       "nameEn": "Block",
@@ -343,6 +396,59 @@
               "source-primary-network-docs"
             ],
             "text": "EVM 공통 개발 도구와 Avalanche 전용 기능은 적용 범위를 나눠서 확인해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "concept-compute-unit",
+      "title": "컴퓨트 유닛",
+      "nameEn": "Compute Unit",
+      "kind": "MECHANISM",
+      "summary": "Solana 트랜잭션이 쓸 수 있는 계산량을 세는 단위와 그 한도.",
+      "description": "컴퓨트 유닛(CU)은 Solana 프로그램이 실행 중에 쓰는 계산량을 세는 단위다. 명령(instruction)마다 기본 한도가 200,000 CU이고 트랜잭션 전체 최대 한도는 1,400,000 CU이며, Compute Budget 프로그램 명령으로 한도와 CU당 가격을 정할 수 있다. 우선순위 수수료는 CU 가격(마이크로 램포트) × CU 한도로 계산되므로, 필요한 만큼만 한도를 잡아야 수수료를 아끼고 블록에 들어갈 가능성도 높아진다. EVM의 가스와 비슷하지만 기본 수수료는 서명 수로 정해지고 CU는 한도·우선순위에 쓰인다는 점이 다르다.",
+      "contentStatus": "DRAFT",
+      "scope": [
+        "solana"
+      ],
+      "learner": {
+        "audience": [
+          {
+            "level": "MEDIUM",
+            "note": "트랜잭션이 실패하거나 늦게 처리될 때 먼저 확인해요.",
+            "role": "junior"
+          },
+          {
+            "level": "HIGH",
+            "note": "서비스 수수료 전략을 정할 때 필요해요.",
+            "role": "middle"
+          },
+          {
+            "level": "LOW",
+            "note": "네트워크 혼잡과 수수료 흐름을 볼 때 참고해요.",
+            "role": "research"
+          }
+        ],
+        "body": "컴퓨트 유닛(CU)은 Solana 프로그램이 쓰는 계산량의 단위예요. 한도와 CU당 가격으로 우선순위 수수료가 정해져요.",
+        "lede": "Solana에서 트랜잭션이 얼마나 많은 계산을 쓸 수 있는지 정하는 단위예요. 기본 수수료는 서명 수로 정해지고, 컴퓨트 유닛은 한도와 우선순위 수수료에 쓰여요.",
+        "points": [
+          {
+            "sourceIds": [
+              "source-solana-compute-budget"
+            ],
+            "text": "명령(instruction)마다 기본 한도는 200,000 CU, 트랜잭션 전체 최대 한도는 1,400,000 CU예요."
+          },
+          {
+            "sourceIds": [
+              "source-solana-fees"
+            ],
+            "text": "우선순위 수수료는 CU 가격(마이크로 램포트) × CU 한도로 계산돼요."
+          },
+          {
+            "sourceIds": [
+              "source-solana-compute-budget"
+            ],
+            "text": "필요한 만큼만 한도를 잡으면 수수료를 아끼고 블록에 들어갈 가능성이 높아져요."
           }
         ]
       }
@@ -987,6 +1093,59 @@
       }
     },
     {
+      "id": "concept-pda",
+      "title": "PDA",
+      "nameEn": "Program Derived Address",
+      "kind": "COMPONENT",
+      "summary": "프로그램 ID와 시드로 만들어 개인 키 없이 프로그램만 서명할 수 있는 Solana 주소.",
+      "description": "PDA(Program Derived Address)는 프로그램 ID와 시드(seed) 값들로부터 결정적으로 계산되는 32바이트 주소다. Ed25519 곡선 밖의 점이 되도록 범프(bump) 값을 더해 만들기 때문에 대응하는 개인 키가 없고, 그 주소를 만든 프로그램만 서명할 수 있다. 같은 시드와 프로그램 ID면 언제나 같은 주소가 나오므로, 프로그램이 사용자별 상태 계정이나 금고 계정을 찾고 소유하는 표준 방법으로 쓰인다. 사람이 키로 관리하는 일반 주소, EVM에서 컨트랙트 주소가 배포 시점에 정해지는 방식과 구분해서 이해해야 한다.",
+      "contentStatus": "DRAFT",
+      "scope": [
+        "solana"
+      ],
+      "learner": {
+        "audience": [
+          {
+            "level": "HIGH",
+            "note": "Solana 프로그램에서 상태 계정을 만들 때 거의 항상 써요.",
+            "role": "junior"
+          },
+          {
+            "level": "HIGH",
+            "note": "시드 설계가 보안·업그레이드와 직결돼요.",
+            "role": "middle"
+          },
+          {
+            "level": "LOW",
+            "note": "사용자 데이터가 어디에 저장되는지 이해할 때 도움이 돼요.",
+            "role": "pm"
+          }
+        ],
+        "body": "PDA는 프로그램 ID와 시드로 계산한 주소예요. 개인 키가 없어서 그 프로그램만 서명할 수 있어요.",
+        "lede": "프로그램이 자기 데이터를 보관할 계정 주소를 스스로 정하는 방법이에요. 같은 시드를 넣으면 언제나 같은 주소가 나와서, 사용자별 상태 계정을 쉽게 찾을 수 있어요.",
+        "points": [
+          {
+            "sourceIds": [
+              "source-solana-pda"
+            ],
+            "text": "PDA는 프로그램 ID와 시드(seed) 값들로 계산한 32바이트 주소예요."
+          },
+          {
+            "sourceIds": [
+              "source-solana-pda"
+            ],
+            "text": "Ed25519 곡선 밖의 주소라 개인 키가 없고, 그 주소를 만든 프로그램만 서명할 수 있어요."
+          },
+          {
+            "sourceIds": [
+              "source-solana-pda"
+            ],
+            "text": "같은 시드와 프로그램 ID면 언제나 같은 주소가 나와서 계정을 따로 저장해 둘 필요가 없어요."
+          }
+        ]
+      }
+    },
+    {
       "id": "concept-primary-network",
       "title": "Primary Network",
       "nameEn": "Primary Network",
@@ -1547,6 +1706,20 @@
       "note": null
     },
     {
+      "fromId": "concept-blob",
+      "toId": "concept-data-availability",
+      "type": "SUBTOPIC",
+      "origin": "skeleton-v0",
+      "note": null
+    },
+    {
+      "fromId": "concept-blob",
+      "toId": "concept-rollup",
+      "type": "RELATED",
+      "origin": "skeleton-v0",
+      "note": null
+    },
+    {
       "fromId": "concept-block",
       "toId": "concept-network-consensus",
       "type": "SUBTOPIC",
@@ -1584,6 +1757,20 @@
     {
       "fromId": "concept-c-chain",
       "toId": "concept-primary-network",
+      "type": "SUBTOPIC",
+      "origin": "skeleton-v0",
+      "note": null
+    },
+    {
+      "fromId": "concept-compute-unit",
+      "toId": "concept-fee-market",
+      "type": "RELATED",
+      "origin": "skeleton-v0",
+      "note": null
+    },
+    {
+      "fromId": "concept-compute-unit",
+      "toId": "concept-gas",
       "type": "SUBTOPIC",
       "origin": "skeleton-v0",
       "note": null
@@ -1647,6 +1834,13 @@
     {
       "fromId": "concept-contract",
       "toId": "concept-oracle",
+      "type": "PREREQUISITE",
+      "origin": "skeleton-v0",
+      "note": null
+    },
+    {
+      "fromId": "concept-contract",
+      "toId": "concept-pda",
       "type": "PREREQUISITE",
       "origin": "skeleton-v0",
       "note": null
@@ -1985,6 +2179,13 @@
       "toId": "concept-validator-manager",
       "type": "RELATED",
       "origin": "hub-v1",
+      "note": null
+    },
+    {
+      "fromId": "concept-pda",
+      "toId": "concept-address",
+      "type": "SUBTOPIC",
+      "origin": "skeleton-v0",
       "note": null
     },
     {
@@ -2687,6 +2888,51 @@
       "scope": "avalanche"
     },
     {
+      "conceptId": "concept-blob",
+      "text": "EIP-4844",
+      "scope": "ethereum"
+    },
+    {
+      "conceptId": "concept-blob",
+      "text": "blob",
+      "scope": "ethereum"
+    },
+    {
+      "conceptId": "concept-blob",
+      "text": "blob gas",
+      "scope": "ethereum"
+    },
+    {
+      "conceptId": "concept-blob",
+      "text": "blob transaction",
+      "scope": "ethereum"
+    },
+    {
+      "conceptId": "concept-blob",
+      "text": "blob 트랜잭션",
+      "scope": "ethereum"
+    },
+    {
+      "conceptId": "concept-blob",
+      "text": "blobGasPrice",
+      "scope": "ethereum"
+    },
+    {
+      "conceptId": "concept-blob",
+      "text": "blobs",
+      "scope": "ethereum"
+    },
+    {
+      "conceptId": "concept-blob",
+      "text": "proto-danksharding",
+      "scope": "ethereum"
+    },
+    {
+      "conceptId": "concept-blob",
+      "text": "프로토 댕크샤딩",
+      "scope": "ethereum"
+    },
+    {
       "conceptId": "concept-block",
       "text": "block header",
       "scope": null
@@ -2880,6 +3126,41 @@
       "conceptId": "concept-c-chain",
       "text": "컨트랙트 체인",
       "scope": "avalanche"
+    },
+    {
+      "conceptId": "concept-compute-unit",
+      "text": "CU",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-compute-unit",
+      "text": "SetComputeUnitLimit",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-compute-unit",
+      "text": "SetComputeUnitPrice",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-compute-unit",
+      "text": "compute budget",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-compute-unit",
+      "text": "compute unit",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-compute-unit",
+      "text": "micro-lamports",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-compute-unit",
+      "text": "컴퓨트 예산",
+      "scope": "solana"
     },
     {
       "conceptId": "concept-consensus",
@@ -3328,22 +3609,7 @@
     },
     {
       "conceptId": "concept-data-availability",
-      "text": "EIP-4844",
-      "scope": "ethereum"
-    },
-    {
-      "conceptId": "concept-data-availability",
-      "text": "blob",
-      "scope": "ethereum"
-    },
-    {
-      "conceptId": "concept-data-availability",
       "text": "danksharding",
-      "scope": "ethereum"
-    },
-    {
-      "conceptId": "concept-data-availability",
-      "text": "proto-danksharding",
       "scope": "ethereum"
     },
     {
@@ -4010,16 +4276,6 @@
       "conceptId": "concept-gas",
       "text": "가스 한도",
       "scope": "evm"
-    },
-    {
-      "conceptId": "concept-gas",
-      "text": "CU",
-      "scope": "solana"
-    },
-    {
-      "conceptId": "concept-gas",
-      "text": "compute unit",
-      "scope": "solana"
     },
     {
       "conceptId": "concept-gas",
@@ -4802,6 +5058,41 @@
       "scope": "avalanche"
     },
     {
+      "conceptId": "concept-pda",
+      "text": "PDA",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-pda",
+      "text": "Program Derived Address",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-pda",
+      "text": "bump",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-pda",
+      "text": "findProgramAddress",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-pda",
+      "text": "program-derived address",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-pda",
+      "text": "seeds",
+      "scope": "solana"
+    },
+    {
+      "conceptId": "concept-pda",
+      "text": "프로그램 파생 주소",
+      "scope": "solana"
+    },
+    {
       "conceptId": "concept-primary-network",
       "text": "Avalanche Primary Network",
       "scope": "avalanche"
@@ -5529,6 +5820,16 @@
   ],
   "variants": [
     {
+      "id": "concept-account-abstraction@ethereum",
+      "conceptId": "concept-account-abstraction",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "ERC-4337 · EIP-7702",
+      "summary": "스마트 계정은 ERC-4337로, 기존 EOA는 EIP-7702로 코드를 위임해 쓴다.",
+      "description": "이더리움에서는 ERC-4337이 별도 멤풀과 EntryPoint 컨트랙트로 스마트 계정을 지원하고, Pectra 업그레이드의 EIP-7702는 기존 EOA가 서명으로 특정 컨트랙트 코드를 위임해 일괄 실행·가스 대납 같은 기능을 쓰게 한다. 프로토콜 자체가 계정 추상화를 기본 제공하는 체인과 달리 표준과 업그레이드를 조합하는 방식이다.",
+      "contentStatus": "DRAFT"
+    },
+    {
       "id": "concept-account-abstraction@solana",
       "conceptId": "concept-account-abstraction",
       "network": "solana",
@@ -5589,6 +5890,26 @@
       "contentStatus": "DRAFT"
     },
     {
+      "id": "concept-address@solana",
+      "conceptId": "concept-address",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "Ed25519 공개 키 (base58)",
+      "summary": "주소는 32바이트 Ed25519 공개 키를 base58로 쓴 문자열이다.",
+      "description": "Solana 주소는 Ed25519 키 쌍의 32바이트 공개 키를 base58로 인코딩한 것이다. 사람이 키로 관리하는 주소와 달리, 프로그램이 시드로 만드는 PDA는 곡선 밖의 주소라 개인 키가 없다. 0x로 시작하는 EVM 주소와 형식이 달라 같은 키를 그대로 공유할 수 없다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-block-explorer@ethereum",
+      "conceptId": "concept-block-explorer",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "Etherscan 등",
+      "summary": "네트워크마다 익스플로러 주소가 다르니 메인넷과 테스트넷을 구분한다.",
+      "description": "이더리움은 Etherscan, Blockscout 등 여러 익스플로러가 있고 Sepolia처럼 테스트넷용 주소가 따로 있다. 컨트랙트 소스 검증(verify) 여부, 내부 트랜잭션, 이벤트 로그를 확인할 때 쓰며, 익스플로러의 해석은 노드 응답을 가공한 것이라 중요한 값은 RPC로 교차 확인한다.",
+      "contentStatus": "DRAFT"
+    },
+    {
       "id": "concept-consensus@avalanche",
       "conceptId": "concept-consensus",
       "network": "avalanche",
@@ -5626,6 +5947,16 @@
       "localName": "Mysticeti",
       "summary": "DAG 기반 합의로 공유 object 트랜잭션의 순서를 정한다.",
       "description": "Sui는 DAG 기반 합의 프로토콜 Mysticeti로 공유 object를 다루는 트랜잭션의 순서를 정한다. 한 주소가 소유한 object만 다루는 트랜잭션은 전체 순서 합의 없이 처리되는 경로가 있어, 어떤 object를 쓰느냐에 따라 확정 경로가 달라진다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-contract-deployment@solana",
+      "conceptId": "concept-contract-deployment",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "프로그램 배포 (loader-v3)",
+      "summary": "프로그램 바이너리를 배포하고, 업그레이드 권한으로 이후 교체를 통제한다.",
+      "description": "Solana 프로그램은 빌드한 바이너리를 로더 프로그램을 통해 배포한다. loader-v3로 배포한 프로그램은 업그레이드 권한(upgrade authority)이 있는 계정이 새 버전으로 교체할 수 있고, 권한을 None으로 바꾸면 더 이상 바꿀 수 없다. Anchor 프로젝트는 anchor program deploy로 배포한다.",
       "contentStatus": "DRAFT"
     },
     {
@@ -5686,6 +6017,46 @@
       "localName": "대응 개념 없음",
       "summary": "롤업 대신 L1으로 확장해서 별도 DA 계층이 없다.",
       "description": "Avalanche는 롤업 대신 각자 검증자 집합을 가진 L1으로 확장하므로, 롤업용 데이터 가용성 계층에 직접 대응하는 개념이 없다. 각 L1의 데이터는 그 L1의 검증자들이 보관하고 검증한다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-data-availability@ethereum",
+      "conceptId": "concept-data-availability",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "Blob (EIP-4844)",
+      "summary": "롤업 데이터는 약 18일 보관되는 blob으로 올린다.",
+      "description": "이더리움은 EIP-4844로 롤업 전용 데이터 공간인 blob을 도입했다. blob은 EVM에서 읽을 수 없고 합의 계층에 약 18일 보관된 뒤 지워질 수 있으며, 일반 가스와 별개인 blob 수수료로 가격이 정해진다. 이후 업그레이드는 노드가 데이터 일부만 샘플링해 blob 용량을 늘리는 방향으로 진행된다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-dev-framework@solana",
+      "conceptId": "concept-dev-framework",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "Anchor · Solana CLI",
+      "summary": "Rust 프로그램은 주로 Anchor로 만들고 Solana CLI로 배포한다.",
+      "description": "Solana 온체인 프로그램은 주로 Rust로 작성하며, Anchor 프레임워크가 계정 검증·직렬화·IDL 생성을 맡아 반복 코드를 줄인다. Solana CLI는 키 관리, 클러스터 설정, 프로그램 배포에 쓰고, 로컬에서는 테스트 검증자로 시험한다. Anchor 없이 순수 Rust(native)로 작성할 수도 있다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-event-log@evm",
+      "conceptId": "concept-event-log",
+      "network": "evm",
+      "hasEquivalent": true,
+      "localName": "이벤트 로그 (topics · data)",
+      "summary": "컨트랙트가 emit한 이벤트가 영수증에 topics와 data로 남는다.",
+      "description": "EVM 컨트랙트는 Solidity의 event를 emit해 트랜잭션 영수증에 로그를 남긴다. 첫 번째 topic은 이벤트 시그니처의 해시, indexed 인자는 나머지 topic, 나머지 값은 data에 들어가며, eth_getLogs로 주소·topic 조건을 걸어 검색한다. 로그는 컨트랙트가 다시 읽을 수 없고 외부 조회용이다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-event-log@solana",
+      "conceptId": "concept-event-log",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "프로그램 로그",
+      "summary": "EVM 이벤트 대신 프로그램이 남긴 로그 문자열을 읽는다.",
+      "description": "Solana 프로그램은 EVM처럼 구조화된 이벤트 로그와 topic 검색이 기본으로 없고, 실행 중에 남긴 로그 메시지가 트랜잭션 메타데이터에 기록된다. Anchor 같은 프레임워크는 이벤트를 직렬화해 로그에 싣는 방식을 제공하며, 과거 이벤트 검색은 인덱서에 의존하는 경우가 많다.",
       "contentStatus": "DRAFT"
     },
     {
@@ -5759,6 +6130,26 @@
       "contentStatus": "DRAFT"
     },
     {
+      "id": "concept-finality@ethereum",
+      "conceptId": "concept-finality",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "Casper FFG 체크포인트",
+      "summary": "지분 2/3 투표로 justified를 거쳐 finalized가 된다.",
+      "description": "이더리움은 32슬롯(약 6.4분) 단위 에포크의 첫 블록을 체크포인트로 삼는다. 전체 예치 ETH의 2/3가 체크포인트에 투표하면 justified가 되고, 그 위의 다음 체크포인트가 justified되면 앞 체크포인트가 finalized된다. 보통 두 에포크 정도 걸리며, finalized 블록을 되돌리려면 막대한 ETH가 소각되어야 한다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-finality@solana",
+      "conceptId": "concept-finality",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "processed · confirmed · finalized",
+      "summary": "RPC에 확인 수준(commitment)을 지정해 얼마나 확정된 상태를 읽을지 고른다.",
+      "description": "Solana RPC는 확인 수준을 지정해 상태를 읽는다. processed는 RPC 노드가 최근 블록에서 본 상태로 아직 건너뛰어질 수 있고, finalized는 지분의 80%(한 라운드) 또는 60%(두 라운드)를 가진 검증자들이 블록을 인증한 상태다. 현재 문서 기준으로 블록은 생성 후 1초 안에 finalized되며, confirmed는 finalized와 같은 의미로 취급된다.",
+      "contentStatus": "DRAFT"
+    },
+    {
       "id": "concept-mempool@solana",
       "conceptId": "concept-mempool",
       "network": "solana",
@@ -5766,6 +6157,66 @@
       "localName": "공개 멤풀 없음",
       "summary": "트랜잭션을 예정된 다음 리더에게 바로 전달한다.",
       "description": "Solana에는 이더리움 같은 공개 멤풀이 없고, 트랜잭션을 예정된 다음 리더들에게 바로 전달한다. 대기 중인 트랜잭션이 공개되지 않는 대신, 리더 근처에서 순서를 조정하는 형태의 MEV와 별도의 번들 경매 시스템이 존재한다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-native-token@ethereum",
+      "conceptId": "concept-native-token",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "ETH (wei · gwei)",
+      "summary": "ETH로 가스비를 내고, 가장 작은 단위는 wei다.",
+      "description": "ETH는 이더리움의 기본 자산으로 가스비 지불과 검증자 예치에 쓰인다. 1 ETH = 10^18 wei이고, 가스 가격은 보통 gwei(10^9 wei)로 표기한다. 기본 수수료는 소각되므로 네트워크 사용량에 따라 공급량이 줄어들 수도 있다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-native-token@solana",
+      "conceptId": "concept-native-token",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "SOL (lamport)",
+      "summary": "SOL로 수수료와 계정 보관 잔액을 내고, 가장 작은 단위는 lamport다.",
+      "description": "SOL은 Solana의 기본 자산으로 트랜잭션 수수료, 계정을 체인에 유지하기 위한 최소 보관 잔액, 스테이킹에 쓰인다. 1 SOL = 10^9 lamport이며, 기본 수수료는 서명당 5,000 lamport로 절반은 소각되고 절반은 검증자에게 간다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-network-upgrade@ethereum",
+      "conceptId": "concept-network-upgrade",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "EIP와 하드포크",
+      "summary": "EIP로 제안하고 클라이언트 팀 합의로 하드포크에 묶어 적용한다.",
+      "description": "이더리움 프로토콜 변경은 EIP(Ethereum Improvement Proposal)로 제안되고, 클라이언트 개발자 회의에서 다음 하드포크에 넣을지 정한 뒤 모든 클라이언트가 같은 블록·에포크에 적용한다. 업그레이드 이름은 실행 계층과 합의 계층 이름을 합쳐 부른다(예: Dencun, Pectra).",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-network@ethereum",
+      "conceptId": "concept-network",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "메인넷 · Sepolia · Hoodi",
+      "summary": "앱 개발은 Sepolia, 검증자·스테이킹 시험은 Hoodi 테스트넷을 쓴다.",
+      "description": "이더리움 메인넷 외에 클라이언트 개발자들이 유지하는 공개 테스트넷은 Sepolia와 Hoodi 두 개다. 컨트랙트와 애플리케이션 시험은 Sepolia, 검증자 운영과 스테이킹·업그레이드 시험은 Hoodi를 쓴다. 테스트넷 ETH는 faucet에서 받으며 실제 가치가 없다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-network@solana",
+      "conceptId": "concept-network",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "Mainnet · Devnet · Testnet 클러스터",
+      "summary": "개발은 Devnet, 검증자·부하 시험은 Testnet을 쓴다.",
+      "description": "Solana는 네트워크를 클러스터라고 부른다. Mainnet은 실제 운영 환경, Devnet은 무료 테스트 SOL(faucet)로 앱을 시험하는 개발용, Testnet은 검증자와 부하 시험용이다. 공개 RPC 주소(api.devnet.solana.com 등)는 속도 제한이 있어 서비스에는 별도 RPC 제공자를 쓴다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-node@ethereum",
+      "conceptId": "concept-node",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "실행 클라이언트 + 합의 클라이언트",
+      "summary": "노드 하나가 실행 클라이언트와 합의 클라이언트 두 프로그램으로 돌아간다.",
+      "description": "머지 이후 이더리움 노드는 트랜잭션을 실행하고 상태를 관리하는 실행 클라이언트(Geth, Nethermind, Besu, Erigon, Reth 등)와 지분증명 합의를 처리하는 합의 클라이언트(Prysm, Lighthouse, Teku, Nimbus, Lodestar 등)를 함께 돌린다. 여러 팀이 만든 클라이언트를 섞어 쓰는 것을 클라이언트 다양성이라 하며, 한 클라이언트의 버그가 네트워크 전체를 멈추지 않게 한다.",
       "contentStatus": "DRAFT"
     },
     {
@@ -5789,6 +6240,56 @@
       "contentStatus": "DRAFT"
     },
     {
+      "id": "concept-proof-of-stake@solana",
+      "conceptId": "concept-proof-of-stake",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "스테이크 계정 위임",
+      "summary": "SOL을 스테이크 계정에 넣고 검증자에게 위임한다.",
+      "description": "Solana의 지분증명은 스테이크 계정 단위로 이뤄진다. 사용자는 스테이크 계정에 SOL을 넣고 검증자의 투표 계정에 위임하며, 활성화와 해제는 에포크 경계에서 적용된다. 위임자는 출금 권한을 그대로 가지므로 검증자가 위임된 SOL을 가져갈 수는 없다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-rollup@ethereum",
+      "conceptId": "concept-rollup",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "L2 롤업",
+      "summary": "이더리움을 정산·데이터 계층으로 쓰는 L2가 확장의 중심이다.",
+      "description": "이더리움은 기본 체인의 처리량을 직접 늘리기보다 롤업(L2)이 거래를 모아 실행하고 결과와 데이터를 이더리움에 올리는 방식으로 확장한다. 옵티미스틱 롤업은 사기 증명 기간을, ZK 롤업은 유효성 증명을 쓰며, 데이터는 blob으로 올려 비용을 줄인다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-rpc@evm",
+      "conceptId": "concept-rpc",
+      "network": "evm",
+      "hasEquivalent": true,
+      "localName": "Ethereum JSON-RPC (eth_*)",
+      "summary": "eth_call · eth_getBalance 같은 같은 메서드 이름을 EVM 체인들이 공유한다.",
+      "description": "EVM 체인 노드는 이더리움 JSON-RPC 사양을 따르므로 eth_blockNumber, eth_getBalance, eth_call, eth_sendRawTransaction 같은 메서드를 체인과 상관없이 같은 이름으로 부른다. 그래서 viem·ethers 같은 클라이언트를 RPC 주소와 체인 ID만 바꿔 여러 EVM 체인에 쓸 수 있다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-rpc@solana",
+      "conceptId": "concept-rpc",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "Solana JSON-RPC (getAccountInfo 등)",
+      "summary": "getAccountInfo · getBalance 같은 Solana 전용 메서드를 쓴다.",
+      "description": "Solana 노드도 JSON-RPC를 제공하지만 메서드는 EVM과 다르다. getAccountInfo, getBalance, getProgramAccounts, getLatestBlockhash, sendTransaction 같은 메서드에 확인 수준(commitment)을 함께 지정하며, 계정 변경 구독은 WebSocket(accountSubscribe 등)으로 한다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-token-standard@evm",
+      "conceptId": "concept-token-standard",
+      "network": "evm",
+      "hasEquivalent": true,
+      "localName": "ERC 표준 (ERC-20 · ERC-721)",
+      "summary": "토큰마다 컨트랙트를 배포하고 정해진 함수 인터페이스를 지킨다.",
+      "description": "EVM 체인에서는 토큰 하나가 컨트랙트 하나다. 대체 가능 토큰은 ERC-20(transfer, approve, transferFrom, balanceOf 등), NFT는 ERC-721 인터페이스를 구현하고, 지갑·거래소는 이 인터페이스로 어떤 토큰이든 같은 방식으로 다룬다. 같은 이름의 토큰이라도 컨트랙트 주소가 다르면 다른 토큰이다.",
+      "contentStatus": "DRAFT"
+    },
+    {
       "id": "concept-token-standard@solana",
       "conceptId": "concept-token-standard",
       "network": "solana",
@@ -5806,6 +6307,26 @@
       "localName": "Coin<T>",
       "summary": "토큰을 제네릭 타입 Coin<T> object로 표현한다.",
       "description": "Sui의 대체 가능 토큰은 Move의 제네릭 타입 Coin<T> object로 표현되며, 표준 coin 모듈로 발행한다. 잔액이 계정의 숫자 하나가 아니라 여러 Coin object로 나뉘어 있을 수 있어, 전송 전에 합치거나 쪼개는 작업이 필요할 수 있다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-transaction@ethereum",
+      "conceptId": "concept-transaction",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "타입이 있는 트랜잭션 (EIP-1559 · blob · EIP-7702)",
+      "summary": "논스로 순서를 정하고, 수수료 방식에 따라 트랜잭션 타입이 나뉜다.",
+      "description": "이더리움 트랜잭션은 보내는 계정의 논스로 순서가 정해지고 같은 논스는 한 번만 처리된다. 기본 수수료·우선순위 수수료를 쓰는 EIP-1559 트랜잭션이 표준이며, 롤업 데이터를 싣는 blob 트랜잭션(EIP-4844), EOA에 코드를 위임하는 set code 트랜잭션(EIP-7702) 등 타입별로 필드가 다르다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-transaction@solana",
+      "conceptId": "concept-transaction",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "명령 묶음 + 최근 블록해시",
+      "summary": "명령(instruction)들을 한 번에 실행하고, 최근 블록해시로 유효 기간을 정한다.",
+      "description": "Solana 트랜잭션은 서명들과 메시지로 이뤄지고, 메시지 안의 명령들은 모두 성공하거나 모두 실패한다. 최대 크기는 1,232바이트이며, 메시지에 넣은 최근 블록해시는 150블록(200ms 슬롯 기준 약 30초) 동안만 유효해서 그 안에 처리되지 않으면 다시 만들어 보내야 한다. 명령마다 읽고 쓸 계정을 미리 적어 병렬 실행이 가능하다.",
       "contentStatus": "DRAFT"
     },
     {
@@ -5836,6 +6357,26 @@
       "localName": "UpgradeCap",
       "summary": "UpgradeCap을 가진 주체가 호환 규칙 안에서 새 버전을 낸다.",
       "description": "Sui package는 배포 때 받은 UpgradeCap object를 가진 주체가 업그레이드할 수 있으며, 업그레이드하면 새 package ID가 생기고 정책에 따라 호환 가능한 변경만 허용된다. UpgradeCap을 없애면 package는 바꿀 수 없게 된다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-validator@ethereum",
+      "conceptId": "concept-validator",
+      "network": "ethereum",
+      "hasEquivalent": true,
+      "localName": "32 ETH 검증자",
+      "summary": "32 ETH를 예치하면 검증자 키 하나가 활성화된다.",
+      "description": "이더리움 검증자는 32 ETH를 예치해 활성화하고, 12초 슬롯마다 무작위로 뽑힌 검증자가 블록을 제안하며 위원회로 나뉜 검증자들이 증명(attestation)으로 투표한다. 정해진 역할을 놓치면 보상을 잃고, 이중 서명 같은 위반은 슬래싱으로 예치금이 깎인다. 32 ETH가 없으면 스테이킹 풀이나 리퀴드 스테이킹을 통해 참여한다.",
+      "contentStatus": "DRAFT"
+    },
+    {
+      "id": "concept-validator@solana",
+      "conceptId": "concept-validator",
+      "network": "solana",
+      "hasEquivalent": true,
+      "localName": "투표 계정 + 위임 지분",
+      "summary": "검증자는 투표 계정을 두고, 스테이크 계정의 SOL을 위임받는다.",
+      "description": "Solana 검증자는 투표 계정(vote account)으로 합의에 참여하고, SOL 보유자는 스테이크 계정(stake account)을 만들어 검증자에게 위임한다. 위임받은 지분이 많을수록 블록 생성 순번(leader schedule)과 투표 비중이 커지며, 보상은 에포크 단위로 정산된다. 최소 예치량이 정해진 체인과 달리 위임 지분 규모가 영향력을 정한다.",
       "contentStatus": "DRAFT"
     }
   ],
@@ -5874,6 +6415,11 @@
       "navigationId": "accounts-state",
       "conceptId": "concept-account-abstraction",
       "sortOrder": 20
+    },
+    {
+      "navigationId": "accounts-state",
+      "conceptId": "concept-pda",
+      "sortOrder": 63
     },
     {
       "navigationId": "data-infrastructure",
@@ -5989,6 +6535,11 @@
       "navigationId": "interoperability-scaling",
       "conceptId": "concept-validator-manager",
       "sortOrder": 58
+    },
+    {
+      "navigationId": "interoperability-scaling",
+      "conceptId": "concept-blob",
+      "sortOrder": 65
     },
     {
       "navigationId": "network-consensus",
@@ -6111,6 +6662,11 @@
       "sortOrder": 62
     },
     {
+      "navigationId": "programs-development",
+      "conceptId": "concept-pda",
+      "sortOrder": 63
+    },
+    {
       "navigationId": "security-upgrades",
       "conceptId": "concept-security-governance",
       "sortOrder": 7
@@ -6189,6 +6745,11 @@
       "navigationId": "transactions-execution",
       "conceptId": "concept-mev",
       "sortOrder": 28
+    },
+    {
+      "navigationId": "transactions-execution",
+      "conceptId": "concept-compute-unit",
+      "sortOrder": 64
     }
   ],
   "sources": [
@@ -6210,6 +6771,16 @@
       "reviewStatus": "CHECKED",
       "checkedAt": "2026-10-17",
       "materialType": "ACP",
+      "reviewNote": null
+    },
+    {
+      "id": "source-anchor",
+      "name": "Anchor Docs",
+      "url": "https://www.anchor-lang.com/docs",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "TOOL",
       "reviewNote": null
     },
     {
@@ -6313,6 +6884,46 @@
       "reviewNote": null
     },
     {
+      "id": "source-eip-1559",
+      "name": "EIP-1559: Fee market change",
+      "url": "https://eips.ethereum.org/EIPS/eip-1559",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "STANDARD",
+      "reviewNote": null
+    },
+    {
+      "id": "source-eip-4844",
+      "name": "EIP-4844: Shard Blob Transactions",
+      "url": "https://eips.ethereum.org/EIPS/eip-4844",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "STANDARD",
+      "reviewNote": null
+    },
+    {
+      "id": "source-eip-7702",
+      "name": "EIP-7702: Set Code for EOAs",
+      "url": "https://eips.ethereum.org/EIPS/eip-7702",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "STANDARD",
+      "reviewNote": null
+    },
+    {
+      "id": "source-erc-20",
+      "name": "ERC-20: Token Standard",
+      "url": "https://eips.ethereum.org/EIPS/eip-20",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "STANDARD",
+      "reviewNote": null
+    },
+    {
       "id": "source-ethereum",
       "name": "Ethereum Developer Documentation",
       "url": "https://ethereum.org/en/developers/docs/",
@@ -6320,6 +6931,16 @@
       "reviewStatus": null,
       "checkedAt": null,
       "materialType": null,
+      "reviewNote": null
+    },
+    {
+      "id": "source-ethereum-accounts",
+      "name": "Ethereum Accounts — ethereum.org",
+      "url": "https://ethereum.org/developers/docs/accounts/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
       "reviewNote": null
     },
     {
@@ -6333,6 +6954,76 @@
       "reviewNote": null
     },
     {
+      "id": "source-ethereum-danksharding",
+      "name": "Danksharding — ethereum.org",
+      "url": "https://ethereum.org/roadmap/danksharding/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": null
+    },
+    {
+      "id": "source-ethereum-docs-home",
+      "name": "Ethereum Developer Docs — ethereum.org",
+      "url": "https://ethereum.org/developers/docs/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": null
+    },
+    {
+      "id": "source-ethereum-gas",
+      "name": "Gas and Fees — ethereum.org",
+      "url": "https://ethereum.org/developers/docs/gas/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": null
+    },
+    {
+      "id": "source-ethereum-gasper",
+      "name": "Gasper — ethereum.org",
+      "url": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": null
+    },
+    {
+      "id": "source-ethereum-json-rpc",
+      "name": "JSON-RPC API — ethereum.org",
+      "url": "https://ethereum.org/developers/docs/apis/json-rpc/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": null
+    },
+    {
+      "id": "source-ethereum-networks",
+      "name": "Networks — ethereum.org",
+      "url": "https://ethereum.org/developers/docs/networks/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": null
+    },
+    {
+      "id": "source-ethereum-nodes",
+      "name": "Nodes and Clients — ethereum.org",
+      "url": "https://ethereum.org/developers/docs/nodes-and-clients/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": null
+    },
+    {
       "id": "source-ethereum-pos",
       "name": "Proof-of-Stake — ethereum.org",
       "url": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/",
@@ -6340,6 +7031,36 @@
       "reviewStatus": null,
       "checkedAt": "2026-10-17",
       "materialType": "STANDARD",
+      "reviewNote": null
+    },
+    {
+      "id": "source-ethereum-scaling",
+      "name": "Scaling — ethereum.org",
+      "url": "https://ethereum.org/developers/docs/scaling/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": null
+    },
+    {
+      "id": "source-ethereum-smart-contracts",
+      "name": "Smart Contracts — ethereum.org",
+      "url": "https://ethereum.org/developers/docs/smart-contracts/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": null
+    },
+    {
+      "id": "source-ethereum-transactions",
+      "name": "Transactions — ethereum.org",
+      "url": "https://ethereum.org/developers/docs/transactions/",
+      "origin": "STANDARD",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
       "reviewNote": null
     },
     {
@@ -6381,6 +7102,146 @@
       "checkedAt": "2026-10-17",
       "materialType": "DOCS",
       "reviewNote": null
+    },
+    {
+      "id": "source-solana-accounts",
+      "name": "Accounts — Solana Docs",
+      "url": "https://solana.com/developers/docs/core/accounts",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-agent-setup",
+      "name": "Agent Setup — Solana Docs",
+      "url": "https://solana.com/developers/docs/intro/agent-setup",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-clusters",
+      "name": "Clusters & Public RPC Endpoints — Solana Docs",
+      "url": "https://solana.com/developers/docs/references/clusters",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-compute-budget",
+      "name": "Compute Budget — Solana Docs",
+      "url": "https://solana.com/developers/docs/core/fees/compute-budget",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-confirmation",
+      "name": "Transaction Confirmation — Solana Docs",
+      "url": "https://solana.com/developers/docs/core/transactions/confirmation",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-dev-skill",
+      "name": "solana-dev-skill — Solana Foundation",
+      "url": "https://github.com/solana-foundation/solana-dev-skill",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "TOOL",
+      "reviewNote": null
+    },
+    {
+      "id": "source-solana-docs-home",
+      "name": "Solana Developer Docs",
+      "url": "https://solana.com/developers/docs",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-fees",
+      "name": "Fees — Solana Docs",
+      "url": "https://solana.com/developers/docs/core/fees",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-pda",
+      "name": "Program Derived Address — Solana Docs",
+      "url": "https://solana.com/developers/docs/core/pda",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-program-deployment",
+      "name": "Program Deployment — Solana Docs",
+      "url": "https://solana.com/developers/docs/core/programs/program-deployment",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-programs",
+      "name": "Programs — Solana Docs",
+      "url": "https://solana.com/developers/docs/core/programs",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-rpc",
+      "name": "Solana RPC Methods",
+      "url": "https://solana.com/developers/docs/rpc",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-tokens",
+      "name": "Tokens — Solana Docs",
+      "url": "https://solana.com/developers/docs/tokens",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
+    },
+    {
+      "id": "source-solana-transactions",
+      "name": "Transactions — Solana Docs",
+      "url": "https://solana.com/developers/docs/core/transactions",
+      "origin": "OFFICIAL",
+      "reviewStatus": "CHECKED",
+      "checkedAt": "2026-12-09",
+      "materialType": "DOCS",
+      "reviewNote": "solana.com 이 자동 요청을 막아 같은 문서의 공식 원본 저장소(solana-foundation/solana-com)로 내용을 확인했어요."
     },
     {
       "id": "source-solidity",
@@ -6427,8 +7288,24 @@
       "sourceId": "source-avalanche-l1s-course"
     },
     {
+      "conceptId": "concept-blob",
+      "sourceId": "source-eip-4844"
+    },
+    {
+      "conceptId": "concept-blob",
+      "sourceId": "source-ethereum-danksharding"
+    },
+    {
       "conceptId": "concept-c-chain",
       "sourceId": "source-primary-network-docs"
+    },
+    {
+      "conceptId": "concept-compute-unit",
+      "sourceId": "source-solana-compute-budget"
+    },
+    {
+      "conceptId": "concept-compute-unit",
+      "sourceId": "source-solana-fees"
     },
     {
       "conceptId": "concept-consensus",
@@ -6481,6 +7358,10 @@
     {
       "conceptId": "concept-p-chain",
       "sourceId": "source-primary-network-docs"
+    },
+    {
+      "conceptId": "concept-pda",
+      "sourceId": "source-solana-pda"
     },
     {
       "conceptId": "concept-primary-network",
@@ -6569,6 +7450,7 @@
           "source-avalanche",
           "source-viem"
         ],
+        "status": "COMING_SOON",
         "steps": [
           {
             "body": "조회 항목과 대상 체인을 먼저 정합니다.",
@@ -6636,6 +7518,7 @@
           "source-avalanche",
           "source-avalanche-mcp"
         ],
+        "status": "COMING_SOON",
         "steps": [
           {
             "body": "필요한 결과물과 조사할 분야를 정합니다.",
@@ -6666,6 +7549,148 @@
         ],
         "summary": "공식 자료와 공통 지식을 묶어 목적에 맞는 도구를 찾습니다.",
         "title": "생태계 프로젝트 조사하기"
+      }
+    },
+    {
+      "id": "case-ethereum-fee-reader",
+      "kind": "CASE",
+      "title": "이더리움 수수료 구조 읽어 보기",
+      "payload": {
+        "checks": [
+          "기본 수수료와 팁 구분",
+          "조회 블록 범위 기록",
+          "측정값과 해석 구분"
+        ],
+        "id": "case-ethereum-fee-reader",
+        "level": "BEGINNER",
+        "minutes": 30,
+        "outcome": "조회 근거가 남은 최근 수수료 요약과 구조 설명.",
+        "projectIds": [
+          "project-viem"
+        ],
+        "scope": {
+          "chainIds": [
+            "ethereum"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [
+          "skill-ethereum-fee-check"
+        ],
+        "sourceIds": [
+          "source-ethereum-gas",
+          "source-eip-1559",
+          "source-ethereum-json-rpc"
+        ],
+        "status": "COMING_SOON",
+        "steps": [
+          {
+            "body": "기본 수수료가 왜 소각되고 팁이 왜 따로 있는지 정리합니다.",
+            "conceptIds": [
+              "concept-gas",
+              "concept-fee-market"
+            ],
+            "resourceIds": [
+              "resource-ethereum-gas"
+            ],
+            "title": "수수료 구조 이해"
+          },
+          {
+            "body": "eth_feeHistory로 최근 블록의 값을 읽습니다.",
+            "conceptIds": [
+              "concept-rpc"
+            ],
+            "resourceIds": [
+              "resource-ethereum-json-rpc"
+            ],
+            "title": "최근 수수료 조회"
+          },
+          {
+            "body": "조회 시점과 블록 범위를 적고, 해석과 측정값을 구분합니다.",
+            "conceptIds": [
+              "concept-finality"
+            ],
+            "resourceIds": [
+              "resource-ethereum-json-rpc"
+            ],
+            "title": "결과 해석"
+          }
+        ],
+        "summary": "최근 블록의 기본 수수료와 우선순위 수수료를 읽고 EIP-1559 구조로 설명합니다.",
+        "title": "이더리움 수수료 구조 읽어 보기"
+      }
+    },
+    {
+      "id": "case-ethereum-first-contract",
+      "kind": "CASE",
+      "title": "Sepolia에서 첫 컨트랙트 준비하기",
+      "payload": {
+        "checks": [
+          "Sepolia 체인 ID 확인",
+          "실패 조건 테스트 포함",
+          "배포 전 서명 주체 확인"
+        ],
+        "id": "case-ethereum-first-contract",
+        "level": "BEGINNER",
+        "minutes": 45,
+        "outcome": "Sepolia 확인표와 로컬 테스트 계획을 갖춘 첫 컨트랙트 프로젝트.",
+        "projectIds": [
+          "project-foundry"
+        ],
+        "scope": {
+          "chainIds": [
+            "ethereum"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [
+          "skill-ethereum-testnet-check",
+          "skill-contract-review"
+        ],
+        "sourceIds": [
+          "source-ethereum-networks",
+          "source-ethereum-smart-contracts",
+          "source-solidity",
+          "source-foundry"
+        ],
+        "status": "COMING_SOON",
+        "steps": [
+          {
+            "body": "Sepolia의 체인 ID와 RPC, 테스트넷 ETH를 확인합니다.",
+            "conceptIds": [
+              "concept-network",
+              "concept-wallet"
+            ],
+            "resourceIds": [
+              "resource-ethereum-networks"
+            ],
+            "title": "대상 네트워크 확인"
+          },
+          {
+            "body": "상태·함수·실패 조건과 가스 비용이 드는 지점을 구분합니다.",
+            "conceptIds": [
+              "concept-contract",
+              "concept-gas"
+            ],
+            "resourceIds": [
+              "resource-solidity",
+              "resource-ethereum-gas"
+            ],
+            "title": "컨트랙트 읽기"
+          },
+          {
+            "body": "정상 동작과 거절 조건의 테스트를 만들고 실행합니다.",
+            "conceptIds": [
+              "concept-testing"
+            ],
+            "resourceIds": [
+              "resource-foundry"
+            ],
+            "title": "로컬에서 검증하기"
+          }
+        ],
+        "summary": "Sepolia 네트워크와 공통 EVM 도구로 첫 컨트랙트 프로젝트를 준비합니다.",
+        "title": "Sepolia에서 첫 컨트랙트 준비하기"
       }
     },
     {
@@ -6703,6 +7728,7 @@
           "source-solidity",
           "source-foundry"
         ],
+        "status": "COMING_SOON",
         "steps": [
           {
             "body": "체인 구조와 테스트 환경을 확인합니다.",
@@ -6780,6 +7806,7 @@
           "source-avalanche-l1-docs",
           "source-acp-77"
         ],
+        "status": "COMING_SOON",
         "steps": [
           {
             "body": "P-Chain, C-Chain, X-Chain의 역할을 공식 개요에서 찾고 한 문장씩 적습니다.",
@@ -6819,6 +7846,150 @@
         ],
         "summary": "세 Primary Network 체인과 독립 Avalanche L1의 관계를 근거 링크와 함께 정리합니다.",
         "title": "Primary Network와 L1 구조 지도 만들기"
+      }
+    },
+    {
+      "id": "case-solana-account-reader",
+      "kind": "CASE",
+      "title": "Solana 계정 데이터 읽어 보기",
+      "payload": {
+        "checks": [
+          "owner별 해석 구분",
+          "확인 수준 기록",
+          "토큰 계정과 mint 구분"
+        ],
+        "id": "case-solana-account-reader",
+        "level": "BEGINNER",
+        "minutes": 30,
+        "outcome": "계정 종류별 필드 표와 조회 근거.",
+        "projectIds": [
+          "project-solana-cli"
+        ],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [
+          "skill-solana-account-reader"
+        ],
+        "sourceIds": [
+          "source-solana-accounts",
+          "source-solana-rpc",
+          "source-solana-tokens"
+        ],
+        "status": "COMING_SOON",
+        "steps": [
+          {
+            "body": "모든 계정이 같은 필드를 갖고 owner가 데이터 해석을 정한다는 점을 확인합니다.",
+            "conceptIds": [
+              "concept-account-model",
+              "concept-state"
+            ],
+            "resourceIds": [
+              "resource-solana-accounts"
+            ],
+            "title": "계정 구조 이해"
+          },
+          {
+            "body": "getAccountInfo로 지갑·토큰·프로그램 계정을 읽습니다.",
+            "conceptIds": [
+              "concept-rpc",
+              "concept-finality"
+            ],
+            "resourceIds": [
+              "resource-solana-accounts"
+            ],
+            "title": "계정 조회"
+          },
+          {
+            "body": "mint 계정과 토큰 계정의 관계를 정리합니다.",
+            "conceptIds": [
+              "concept-token-standard"
+            ],
+            "resourceIds": [
+              "resource-solana-tokens"
+            ],
+            "title": "토큰 계정 해석"
+          }
+        ],
+        "summary": "지갑·토큰·프로그램 계정을 읽고 소유 프로그램에 따라 해석합니다.",
+        "title": "Solana 계정 데이터 읽어 보기"
+      }
+    },
+    {
+      "id": "case-solana-first-program",
+      "kind": "CASE",
+      "title": "Anchor로 첫 Solana 프로그램 준비하기",
+      "payload": {
+        "checks": [
+          "Devnet 설정 확인",
+          "PDA 시드 근거 기록",
+          "업그레이드 권한 계획 작성"
+        ],
+        "id": "case-solana-first-program",
+        "level": "BEGINNER",
+        "minutes": 50,
+        "outcome": "Devnet 설정과 계정 제약 점검표를 갖춘 첫 Anchor 프로젝트.",
+        "projectIds": [
+          "project-anchor",
+          "project-solana-cli"
+        ],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [
+          "skill-solana-program-review"
+        ],
+        "sourceIds": [
+          "source-solana-programs",
+          "source-solana-pda",
+          "source-anchor",
+          "source-solana-clusters"
+        ],
+        "status": "COMING_SOON",
+        "steps": [
+          {
+            "body": "Solana CLI를 Devnet으로 설정하고 테스트 SOL을 받습니다.",
+            "conceptIds": [
+              "concept-network",
+              "concept-wallet"
+            ],
+            "resourceIds": [
+              "resource-solana-docs"
+            ],
+            "title": "클러스터와 키 준비"
+          },
+          {
+            "body": "프로그램이 쓸 PDA 시드와 계정 크기를 정합니다.",
+            "conceptIds": [
+              "concept-account-model",
+              "concept-pda"
+            ],
+            "resourceIds": [
+              "resource-solana-accounts",
+              "resource-solana-programs"
+            ],
+            "title": "계정 설계"
+          },
+          {
+            "body": "Anchor 테스트로 정상 동작과 거절 조건을 확인합니다.",
+            "conceptIds": [
+              "concept-testing",
+              "concept-dev-framework"
+            ],
+            "resourceIds": [
+              "resource-anchor"
+            ],
+            "title": "로컬에서 검증하기"
+          }
+        ],
+        "summary": "Devnet과 Anchor로 PDA 계정을 쓰는 첫 프로그램을 준비합니다.",
+        "title": "Anchor로 첫 Solana 프로그램 준비하기"
       }
     },
     {
@@ -6939,6 +8110,40 @@
         ],
         "summary": "Avalanche L1 검증자 관리 컨트랙트의 공통 인터페이스 제안.",
         "title": "ACP-99: Validator Manager 표준"
+      }
+    },
+    {
+      "id": "resource-anchor",
+      "kind": "RESOURCE",
+      "title": "Anchor 프레임워크",
+      "payload": {
+        "body": "계정 제약(owner·signer·seeds)을 선언으로 검증하고 클라이언트용 IDL을 생성합니다. 설치한 Anchor와 Solana CLI 버전을 기록해 두세요.",
+        "caseIds": [
+          "case-solana-first-program"
+        ],
+        "conceptIds": [
+          "concept-dev-framework",
+          "concept-testing"
+        ],
+        "id": "resource-anchor",
+        "kind": "CODE",
+        "projectIds": [
+          "project-anchor"
+        ],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [
+          "skill-solana-program-review"
+        ],
+        "sourceIds": [
+          "source-anchor"
+        ],
+        "summary": "Rust Solana 프로그램의 계정 검증·직렬화·IDL을 맡아 주는 개발 프레임워크.",
+        "title": "Anchor 프레임워크"
       }
     },
     {
@@ -7150,6 +8355,188 @@
       }
     },
     {
+      "id": "resource-erc-20",
+      "kind": "RESOURCE",
+      "title": "ERC-20 토큰 표준",
+      "payload": {
+        "body": "transfer, approve, transferFrom, balanceOf, allowance와 Transfer·Approval 이벤트를 정의합니다. approve 후 transferFrom 흐름이 왜 필요한지 확인하세요.",
+        "caseIds": [],
+        "conceptIds": [
+          "concept-token-standard",
+          "concept-fungible-token"
+        ],
+        "id": "resource-erc-20",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [],
+          "kind": "EVM"
+        },
+        "skillIds": [],
+        "sourceIds": [
+          "source-erc-20"
+        ],
+        "summary": "대체 가능 토큰이 지켜야 하는 함수와 이벤트를 정한 표준 문서.",
+        "title": "ERC-20 토큰 표준"
+      }
+    },
+    {
+      "id": "resource-ethereum-docs",
+      "kind": "RESOURCE",
+      "title": "Ethereum 개발자 문서 시작하기",
+      "payload": {
+        "body": "계정(EOA·컨트랙트 계정) → 트랜잭션 → 가스 순서로 읽으면 이후 개념이 자연스럽게 이어집니다. 문서 버전과 업그레이드 시점을 함께 확인하세요.",
+        "caseIds": [],
+        "conceptIds": [
+          "concept-account-model",
+          "concept-transaction",
+          "concept-gas"
+        ],
+        "id": "resource-ethereum-docs",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [
+            "ethereum"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [],
+        "sourceIds": [
+          "source-ethereum-docs-home",
+          "source-ethereum-accounts",
+          "source-ethereum-transactions"
+        ],
+        "summary": "이더리움의 계정·트랜잭션·가스·노드를 공식 문서 순서대로 읽는 출발점.",
+        "title": "Ethereum 개발자 문서 시작하기"
+      }
+    },
+    {
+      "id": "resource-ethereum-gas",
+      "kind": "RESOURCE",
+      "title": "Gas와 EIP-1559 수수료",
+      "payload": {
+        "body": "기본 수수료(base fee)는 블록 사용량에 따라 자동 조정되고 소각되며, 우선순위 수수료(tip)는 검증자에게 갑니다. maxFeePerGas와 maxPriorityFeePerGas의 차이를 확인하세요.",
+        "caseIds": [
+          "case-ethereum-fee-reader"
+        ],
+        "conceptIds": [
+          "concept-gas",
+          "concept-fee-market"
+        ],
+        "id": "resource-ethereum-gas",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [
+            "ethereum"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [
+          "skill-ethereum-fee-check"
+        ],
+        "sourceIds": [
+          "source-ethereum-gas",
+          "source-eip-1559"
+        ],
+        "summary": "기본 수수료 소각과 우선순위 수수료로 나뉜 이더리움 수수료 구조.",
+        "title": "Gas와 EIP-1559 수수료"
+      }
+    },
+    {
+      "id": "resource-ethereum-json-rpc",
+      "kind": "RESOURCE",
+      "title": "Ethereum JSON-RPC API",
+      "payload": {
+        "body": "eth_blockNumber, eth_getBalance, eth_call, eth_feeHistory처럼 모든 이더리움 클라이언트가 같은 이름으로 제공하는 메서드 목록입니다. 블록 태그(latest, safe, finalized)를 함께 지정하세요.",
+        "caseIds": [
+          "case-ethereum-fee-reader"
+        ],
+        "conceptIds": [
+          "concept-rpc",
+          "concept-finality"
+        ],
+        "id": "resource-ethereum-json-rpc",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [
+            "ethereum"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [
+          "skill-ethereum-fee-check"
+        ],
+        "sourceIds": [
+          "source-ethereum-json-rpc"
+        ],
+        "summary": "eth_* 메서드로 블록·잔액·수수료 기록을 읽는 표준 인터페이스.",
+        "title": "Ethereum JSON-RPC API"
+      }
+    },
+    {
+      "id": "resource-ethereum-networks",
+      "kind": "RESOURCE",
+      "title": "Ethereum 네트워크: 메인넷 · Sepolia · Hoodi",
+      "payload": {
+        "body": "앱·컨트랙트 시험은 Sepolia, 검증자·스테이킹 시험은 Hoodi를 씁니다. 지갑과 RPC가 같은 네트워크를 가리키는지 먼저 확인하세요.",
+        "caseIds": [
+          "case-ethereum-first-contract"
+        ],
+        "conceptIds": [
+          "concept-network"
+        ],
+        "id": "resource-ethereum-networks",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [
+            "ethereum"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [],
+        "sourceIds": [
+          "source-ethereum-networks"
+        ],
+        "summary": "어떤 테스트넷을 언제 쓰는지와 체인 ID를 확인하는 문서.",
+        "title": "Ethereum 네트워크: 메인넷 · Sepolia · Hoodi"
+      }
+    },
+    {
+      "id": "resource-ethereum-scaling",
+      "kind": "RESOURCE",
+      "title": "Ethereum 확장: 롤업과 Blob",
+      "payload": {
+        "body": "롤업은 실행을 L2에서 하고 데이터와 증명을 이더리움에 올립니다. blob이 calldata와 어떻게 다른지, 보관 기간이 왜 정해져 있는지 확인하세요.",
+        "caseIds": [],
+        "conceptIds": [
+          "concept-rollup",
+          "concept-data-availability",
+          "concept-blob"
+        ],
+        "id": "resource-ethereum-scaling",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [
+            "ethereum"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [],
+        "sourceIds": [
+          "source-ethereum-scaling",
+          "source-ethereum-danksharding",
+          "source-eip-4844"
+        ],
+        "summary": "L2 롤업이 이더리움에 데이터를 올리는 방식과 blob의 역할.",
+        "title": "Ethereum 확장: 롤업과 Blob"
+      }
+    },
+    {
       "id": "resource-evm",
       "kind": "RESOURCE",
       "title": "EVM 공통 지식",
@@ -7314,6 +8701,163 @@
       }
     },
     {
+      "id": "resource-solana-accounts",
+      "kind": "RESOURCE",
+      "title": "Solana 계정 구조",
+      "payload": {
+        "body": "모든 계정은 lamports, data, owner, executable 등 같은 필드를 갖고, 데이터 크기에 비례한 최소 보관 잔액을 유지해야 합니다. 계정 데이터는 최대 10 MiB입니다.",
+        "caseIds": [
+          "case-solana-account-reader"
+        ],
+        "conceptIds": [
+          "concept-account-model",
+          "concept-state"
+        ],
+        "id": "resource-solana-accounts",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [
+          "skill-solana-account-reader"
+        ],
+        "sourceIds": [
+          "source-solana-accounts"
+        ],
+        "summary": "모든 데이터가 계정에 있고, 소유 프로그램만 데이터를 바꿀 수 있는 구조.",
+        "title": "Solana 계정 구조"
+      }
+    },
+    {
+      "id": "resource-solana-docs",
+      "kind": "RESOURCE",
+      "title": "Solana 개발자 문서 시작하기",
+      "payload": {
+        "body": "Solana는 코드(프로그램)와 데이터(계정)를 나눠 저장합니다. 계정 → 트랜잭션 → 수수료 → 프로그램 순서로 읽으세요.",
+        "caseIds": [],
+        "conceptIds": [
+          "concept-account-model",
+          "concept-transaction"
+        ],
+        "id": "resource-solana-docs",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [],
+        "sourceIds": [
+          "source-solana-docs-home",
+          "source-solana-accounts",
+          "source-solana-transactions"
+        ],
+        "summary": "계정·트랜잭션·수수료·프로그램을 공식 문서 순서대로 읽는 출발점.",
+        "title": "Solana 개발자 문서 시작하기"
+      }
+    },
+    {
+      "id": "resource-solana-fees",
+      "kind": "RESOURCE",
+      "title": "Solana 수수료와 컴퓨트 예산",
+      "payload": {
+        "body": "기본 수수료는 서명당 5,000 lamport(절반 소각), 우선순위 수수료는 CU 가격 × CU 한도입니다. CU 한도를 실제 사용량에 맞추는 방법을 확인하세요.",
+        "caseIds": [],
+        "conceptIds": [
+          "concept-fee-market",
+          "concept-compute-unit"
+        ],
+        "id": "resource-solana-fees",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [
+          "skill-solana-fee-check"
+        ],
+        "sourceIds": [
+          "source-solana-fees",
+          "source-solana-compute-budget"
+        ],
+        "summary": "서명당 기본 수수료와 컴퓨트 유닛 기반 우선순위 수수료.",
+        "title": "Solana 수수료와 컴퓨트 예산"
+      }
+    },
+    {
+      "id": "resource-solana-programs",
+      "kind": "RESOURCE",
+      "title": "Solana 프로그램과 PDA",
+      "payload": {
+        "body": "프로그램은 계정에 데이터를 두고 PDA로 그 주소를 정합니다. 업그레이드 권한을 누가 갖는지, 언제 None으로 바꿀지 배포 전에 정하세요.",
+        "caseIds": [
+          "case-solana-first-program"
+        ],
+        "conceptIds": [
+          "concept-contract",
+          "concept-pda",
+          "concept-contract-deployment",
+          "concept-upgradeable-contract"
+        ],
+        "id": "resource-solana-programs",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [
+          "skill-solana-program-review"
+        ],
+        "sourceIds": [
+          "source-solana-programs",
+          "source-solana-pda",
+          "source-solana-program-deployment"
+        ],
+        "summary": "상태 없는 프로그램이 PDA 계정에 데이터를 두는 방식과 배포·업그레이드.",
+        "title": "Solana 프로그램과 PDA"
+      }
+    },
+    {
+      "id": "resource-solana-tokens",
+      "kind": "RESOURCE",
+      "title": "Solana 토큰: Token Program과 Token-2022",
+      "payload": {
+        "body": "새 토큰은 Token Program으로 mint 계정을 만들고, 보유량은 사용자별 토큰 계정에 기록됩니다. 확장 기능은 Token-2022(Token Extensions)에서 확인하세요.",
+        "caseIds": [],
+        "conceptIds": [
+          "concept-token-standard",
+          "concept-fungible-token"
+        ],
+        "id": "resource-solana-tokens",
+        "kind": "DOCS",
+        "projectIds": [],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "skillIds": [],
+        "sourceIds": [
+          "source-solana-tokens"
+        ],
+        "summary": "토큰마다 컨트랙트를 만들지 않고 공용 Token Program의 mint·토큰 계정을 쓰는 구조.",
+        "title": "Solana 토큰: Token Program과 Token-2022"
+      }
+    },
+    {
       "id": "resource-solidity",
       "kind": "RESOURCE",
       "title": "Solidity 공통 개념",
@@ -7436,6 +8980,7 @@
         "sourceIds": [
           "source-avalanche-mcp"
         ],
+        "status": "PUBLISHED",
         "summary": "공식 조회 도구의 연결 설정과 사용 범위를 안내합니다.",
         "title": "Avalanche 공식 MCP 연결",
         "type": "mcp"
@@ -7476,6 +9021,7 @@
           "source-viem",
           "source-ethereum"
         ],
+        "status": "COMING_SOON",
         "summary": "네트워크와 조회 시점을 명시한 데이터 조회 지침.",
         "title": "공개 체인 데이터 조회",
         "type": "skill"
@@ -7517,6 +9063,7 @@
           "source-solidity",
           "source-foundry"
         ],
+        "status": "COMING_SOON",
         "summary": "Solidity 예제를 검토하고 로컬 테스트 계획을 만드는 지침.",
         "title": "첫 컨트랙트 테스트 가이드",
         "type": "skill"
@@ -7555,9 +9102,99 @@
           "source-avalanche",
           "source-ethereum"
         ],
+        "status": "COMING_SOON",
         "summary": "프로젝트의 용도와 적용 환경을 근거와 함께 정리합니다.",
         "title": "출처 기반 생태계 조사",
         "type": "skill"
+      }
+    },
+    {
+      "id": "skill-ethereum-fee-check",
+      "kind": "SKILL",
+      "title": "Ethereum 수수료 읽기",
+      "payload": {
+        "checks": [
+          "기본 수수료와 우선순위 수수료가 구분됨",
+          "조회 시점이 기록됨",
+          "전송 없이 읽기만 함"
+        ],
+        "conceptIds": [
+          "concept-fee-market",
+          "concept-gas",
+          "concept-rpc"
+        ],
+        "content": "1. 조회할 네트워크(메인넷·Sepolia)와 RPC 주소를 확인한다.\n2. eth_feeHistory로 최근 블록들의 baseFeePerGas와 보상 백분위를 읽는다.\n3. 기본 수수료(소각)와 우선순위 수수료(검증자 몫)를 구분해 정리한다.\n4. 조회한 블록 번호와 시각을 함께 기록한다.\n5. 트랜잭션 전송·서명은 하지 않는다.",
+        "environment": "읽기 전용 Ethereum JSON-RPC (메인넷 또는 Sepolia)",
+        "id": "skill-ethereum-fee-check",
+        "inputs": [
+          "네트워크",
+          "RPC 주소",
+          "조회할 블록 수"
+        ],
+        "outputs": [
+          "최근 수수료 요약",
+          "조회 블록 범위와 시각"
+        ],
+        "resourceIds": [
+          "resource-ethereum-gas",
+          "resource-ethereum-json-rpc"
+        ],
+        "scope": {
+          "chainIds": [
+            "ethereum"
+          ],
+          "kind": "CHAIN"
+        },
+        "sourceIds": [
+          "source-ethereum-gas",
+          "source-eip-1559",
+          "source-ethereum-json-rpc"
+        ],
+        "status": "COMING_SOON",
+        "summary": "eth_feeHistory로 최근 기본 수수료와 우선순위 수수료를 읽고 근거와 함께 정리하는 지침.",
+        "title": "Ethereum 수수료 읽기",
+        "type": "prompt"
+      }
+    },
+    {
+      "id": "skill-ethereum-testnet-check",
+      "kind": "SKILL",
+      "title": "Sepolia 개발 환경 확인",
+      "payload": {
+        "checks": [
+          "체인 ID 일치",
+          "잔액 확인 시각 기록"
+        ],
+        "conceptIds": [
+          "concept-network",
+          "concept-wallet"
+        ],
+        "content": "1. 대상 네트워크가 Sepolia인지 확인한다.\n2. RPC의 eth_chainId 응답과 지갑의 체인 ID가 같은지 비교한다.\n3. 테스트넷 ETH 잔액을 eth_getBalance로 확인하고, 부족하면 공식 안내의 faucet을 사용자에게 알린다.\n4. 확인한 값과 시각을 기록한다.\n5. 배포 트랜잭션 서명은 자동으로 하지 않는다.",
+        "environment": "지갑 · 읽기 전용 RPC; 서명·전송은 사용자가 직접",
+        "id": "skill-ethereum-testnet-check",
+        "inputs": [
+          "지갑 주소",
+          "RPC 주소"
+        ],
+        "outputs": [
+          "네트워크 확인표"
+        ],
+        "resourceIds": [
+          "resource-ethereum-networks"
+        ],
+        "scope": {
+          "chainIds": [
+            "ethereum"
+          ],
+          "kind": "CHAIN"
+        },
+        "sourceIds": [
+          "source-ethereum-networks"
+        ],
+        "status": "COMING_SOON",
+        "summary": "지갑·RPC·체인 ID가 Sepolia를 가리키는지 배포 전에 확인하는 지침.",
+        "title": "Sepolia 개발 환경 확인",
+        "type": "prompt"
       }
     },
     {
@@ -7595,6 +9232,7 @@
         "sourceIds": [
           "source-avalanche"
         ],
+        "status": "COMING_SOON",
         "summary": "작업 전에 대상 체인과 테스트 환경을 확인하는 지침.",
         "title": "Avalanche 네트워크 확인",
         "type": "skill"
@@ -7647,8 +9285,226 @@
           "source-avalanche-l1-docs",
           "source-acp-77"
         ],
+        "status": "COMING_SOON",
         "summary": "공식 출처를 대조해 Primary Network와 Avalanche L1의 차이를 설명하는 조사 지침.",
         "title": "Primary Network와 L1 구조 조사",
+        "type": "skill"
+      }
+    },
+    {
+      "id": "skill-solana-account-reader",
+      "kind": "SKILL",
+      "title": "Solana 계정 읽기",
+      "payload": {
+        "checks": [
+          "owner와 lamports가 구분됨",
+          "확인 수준이 기록됨",
+          "전송 없이 읽기만 함"
+        ],
+        "conceptIds": [
+          "concept-account-model",
+          "concept-rpc",
+          "concept-finality"
+        ],
+        "content": "1. 클러스터(Devnet·Mainnet)와 RPC 주소를 확인한다.\n2. getAccountInfo에 확인 수준(confirmed 또는 finalized)을 지정해 계정을 읽는다.\n3. owner(소유 프로그램), lamports, data 길이, executable을 표로 정리한다.\n4. 소유 프로그램에 따라 데이터 해석 방법이 달라짐을 명시한다.\n5. 트랜잭션 전송·서명은 하지 않는다.",
+        "environment": "읽기 전용 Solana JSON-RPC (Devnet 권장)",
+        "id": "skill-solana-account-reader",
+        "inputs": [
+          "계정 주소",
+          "클러스터",
+          "RPC 주소"
+        ],
+        "outputs": [
+          "계정 필드 표",
+          "확인 수준과 조회 슬롯"
+        ],
+        "resourceIds": [
+          "resource-solana-accounts"
+        ],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "sourceIds": [
+          "source-solana-accounts",
+          "source-solana-rpc",
+          "source-solana-confirmation"
+        ],
+        "status": "COMING_SOON",
+        "summary": "getAccountInfo로 계정의 소유 프로그램·잔액·데이터 크기를 읽어 해석하는 지침.",
+        "title": "Solana 계정 읽기",
+        "type": "prompt"
+      }
+    },
+    {
+      "id": "skill-solana-dev",
+      "kind": "SKILL",
+      "title": "Solana 공식 개발 스킬",
+      "payload": {
+        "checks": [
+          "공식 저장소 solana-foundation/solana-dev-skill 에서 설치함",
+          "설치 버전을 확인함"
+        ],
+        "conceptIds": [
+          "concept-agent-integration"
+        ],
+        "content": "공식 스킬 저장소에서 설치한다.\n\n```sh\nnpx skills add https://github.com/solana-foundation/solana-dev-skill -y\n```\n\n이미 설치돼 있으면 설치된 SKILL.md 의 metadata.version 을 공식 저장소의 최신 SKILL.md 와 비교하고, 오래됐을 때만 갱신한다. 설치와 갱신은 사용자가 직접 실행한다.",
+        "environment": "에이전트 스킬 폴더 (.claude/skills · .agents/skills)",
+        "id": "skill-solana-dev",
+        "inputs": [
+          "사용하는 에이전트",
+          "프로젝트 폴더 또는 전역 설치 여부"
+        ],
+        "outputs": [
+          "설치된 solana-dev 스킬",
+          "설치 버전"
+        ],
+        "resourceIds": [],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "sourceIds": [
+          "source-solana-agent-setup",
+          "source-solana-dev-skill"
+        ],
+        "status": "PUBLISHED",
+        "summary": "Solana Foundation이 제공하는 에이전트 스킬(solana-dev)로 에이전트가 최신 Solana API와 관례를 따르게 하는 설치 지침.",
+        "title": "Solana 공식 개발 스킬",
+        "type": "skill"
+      }
+    },
+    {
+      "id": "skill-solana-fee-check",
+      "kind": "SKILL",
+      "title": "Solana 수수료와 컴퓨트 유닛 확인",
+      "payload": {
+        "checks": [
+          "기본 수수료와 우선순위 수수료가 구분됨",
+          "제안 근거(조회 시각)가 있음"
+        ],
+        "conceptIds": [
+          "concept-compute-unit",
+          "concept-fee-market"
+        ],
+        "content": "1. 대상 클러스터와 관련 계정 목록을 확인한다.\n2. getRecentPrioritizationFees로 그 계정들의 최근 우선순위 수수료를 읽는다.\n3. 시뮬레이션 결과의 CU 사용량을 근거로 CU 한도를 제안한다.\n4. 기본 수수료(서명당 5,000 lamport)와 우선순위 수수료(CU 가격 × CU 한도)를 나눠 예상 비용을 적는다.\n5. 전송은 사용자가 직접 한다.",
+        "environment": "읽기 전용 Solana JSON-RPC",
+        "id": "skill-solana-fee-check",
+        "inputs": [
+          "클러스터",
+          "트랜잭션이 쓰는 계정",
+          "시뮬레이션 CU 사용량"
+        ],
+        "outputs": [
+          "CU 한도·가격 제안",
+          "예상 수수료 계산"
+        ],
+        "resourceIds": [
+          "resource-solana-fees"
+        ],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "sourceIds": [
+          "source-solana-fees",
+          "source-solana-compute-budget",
+          "source-solana-rpc"
+        ],
+        "status": "COMING_SOON",
+        "summary": "최근 우선순위 수수료와 CU 사용량을 보고 적절한 한도·가격을 제안하는 지침.",
+        "title": "Solana 수수료와 컴퓨트 유닛 확인",
+        "type": "prompt"
+      }
+    },
+    {
+      "id": "skill-solana-mcp",
+      "kind": "SKILL",
+      "title": "Solana 공식 MCP 연결",
+      "payload": {
+        "checks": [
+          "공식 주소 https://mcp.solana.com/mcp 를 사용함",
+          "연결 후 문서 검색이 응답함"
+        ],
+        "conceptIds": [
+          "concept-agent-integration"
+        ],
+        "content": "공식 문서의 최신 연결 방법을 확인한다.\n\nClaude Code 연결 예시:\n```sh\nclaude mcp add --transport http solana-mcp https://mcp.solana.com/mcp\n```\n\n이 명령은 사용자가 자신의 클라이언트에서 적용한다. 대부분의 에이전트는 새로 추가한 MCP 서버를 다음 세션부터 불러온다. 연결 후 공식 문서 검색으로 답의 근거를 확인하며, 원격 설치나 배포 성공을 주장하지 않는다.",
+        "environment": "Claude Code · Codex · Cursor 등 MCP를 지원하는 에이전트",
+        "id": "skill-solana-mcp",
+        "inputs": [
+          "사용하는 에이전트 (Claude Code · Codex · Cursor 등)"
+        ],
+        "outputs": [
+          "연결된 Solana MCP 서버",
+          "문서 검색으로 확인한 근거"
+        ],
+        "resourceIds": [],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "sourceIds": [
+          "source-solana-agent-setup"
+        ],
+        "status": "PUBLISHED",
+        "summary": "Solana Foundation이 제공하는 MCP 서버로 에이전트가 최신 Solana 문서를 찾아 답하게 하는 연결 지침.",
+        "title": "Solana 공식 MCP 연결",
+        "type": "mcp"
+      }
+    },
+    {
+      "id": "skill-solana-program-review",
+      "kind": "SKILL",
+      "title": "Anchor 프로그램 점검",
+      "payload": {
+        "checks": [
+          "signer·owner 검사가 표에 있음",
+          "PDA 시드 근거가 있음",
+          "실행 결과와 계획이 구분됨"
+        ],
+        "conceptIds": [
+          "concept-pda",
+          "concept-contract",
+          "concept-upgradeable-contract"
+        ],
+        "content": "1. 각 명령이 받는 계정과 기대하는 제약(signer, owner, mut, seeds)을 표로 정리한다.\n2. PDA 시드가 사용자·목적별로 충돌하지 않는지 확인한다.\n3. 서명자 확인이 빠진 명령이 없는지 본다.\n4. 업그레이드 권한을 누가 갖는지와 계획을 기록한다.\n5. 로컬 테스트 결과와 미검증 항목을 구분해 보고한다.",
+        "environment": "Rust · Anchor 로컬 환경; 배포는 별도 사용자 작업",
+        "id": "skill-solana-program-review",
+        "inputs": [
+          "Anchor 프로그램 코드",
+          "명령별 기대 동작"
+        ],
+        "outputs": [
+          "계정 제약 점검표",
+          "업그레이드 권한 계획"
+        ],
+        "resourceIds": [
+          "resource-solana-programs",
+          "resource-anchor"
+        ],
+        "scope": {
+          "chainIds": [
+            "solana"
+          ],
+          "kind": "CHAIN"
+        },
+        "sourceIds": [
+          "source-anchor",
+          "source-solana-pda",
+          "source-solana-program-deployment"
+        ],
+        "status": "COMING_SOON",
+        "summary": "Anchor 프로그램의 계정 제약·서명자·PDA 시드를 배포 전에 점검하는 지침.",
+        "title": "Anchor 프로그램 점검",
         "type": "skill"
       }
     }
@@ -7672,6 +9528,51 @@
     {
       "assetId": "case-ecosystem-research",
       "conceptId": "concept-network",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-ethereum-fee-reader",
+      "conceptId": "concept-fee-market",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-ethereum-fee-reader",
+      "conceptId": "concept-finality",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-ethereum-fee-reader",
+      "conceptId": "concept-gas",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-ethereum-fee-reader",
+      "conceptId": "concept-rpc",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-ethereum-first-contract",
+      "conceptId": "concept-contract",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-ethereum-first-contract",
+      "conceptId": "concept-gas",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-ethereum-first-contract",
+      "conceptId": "concept-network",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-ethereum-first-contract",
+      "conceptId": "concept-testing",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-ethereum-first-contract",
+      "conceptId": "concept-wallet",
       "role": "COVERS"
     },
     {
@@ -7740,6 +9641,61 @@
       "role": "COVERS"
     },
     {
+      "assetId": "case-solana-account-reader",
+      "conceptId": "concept-account-model",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-solana-account-reader",
+      "conceptId": "concept-finality",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-solana-account-reader",
+      "conceptId": "concept-rpc",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-solana-account-reader",
+      "conceptId": "concept-state",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-solana-account-reader",
+      "conceptId": "concept-token-standard",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-solana-first-program",
+      "conceptId": "concept-account-model",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-solana-first-program",
+      "conceptId": "concept-dev-framework",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-solana-first-program",
+      "conceptId": "concept-network",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-solana-first-program",
+      "conceptId": "concept-pda",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-solana-first-program",
+      "conceptId": "concept-testing",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "case-solana-first-program",
+      "conceptId": "concept-wallet",
+      "role": "COVERS"
+    },
+    {
       "assetId": "resource-academy-l1s-intro",
       "conceptId": "concept-avalanche-l1",
       "role": "COVERS"
@@ -7792,6 +9748,16 @@
     {
       "assetId": "resource-acp-99",
       "conceptId": "concept-validator-manager",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-anchor",
+      "conceptId": "concept-dev-framework",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-anchor",
+      "conceptId": "concept-testing",
       "role": "COVERS"
     },
     {
@@ -7847,6 +9813,71 @@
     {
       "assetId": "resource-avalanchego-architecture",
       "conceptId": "concept-primary-network",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-erc-20",
+      "conceptId": "concept-fungible-token",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-erc-20",
+      "conceptId": "concept-token-standard",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-docs",
+      "conceptId": "concept-account-model",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-docs",
+      "conceptId": "concept-gas",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-docs",
+      "conceptId": "concept-transaction",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-gas",
+      "conceptId": "concept-fee-market",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-gas",
+      "conceptId": "concept-gas",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-json-rpc",
+      "conceptId": "concept-finality",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-json-rpc",
+      "conceptId": "concept-rpc",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-networks",
+      "conceptId": "concept-network",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-scaling",
+      "conceptId": "concept-blob",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-scaling",
+      "conceptId": "concept-data-availability",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-ethereum-scaling",
+      "conceptId": "concept-rollup",
       "role": "COVERS"
     },
     {
@@ -7915,6 +9946,66 @@
       "role": "COVERS"
     },
     {
+      "assetId": "resource-solana-accounts",
+      "conceptId": "concept-account-model",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-accounts",
+      "conceptId": "concept-state",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-docs",
+      "conceptId": "concept-account-model",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-docs",
+      "conceptId": "concept-transaction",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-fees",
+      "conceptId": "concept-compute-unit",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-fees",
+      "conceptId": "concept-fee-market",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-programs",
+      "conceptId": "concept-contract",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-programs",
+      "conceptId": "concept-contract-deployment",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-programs",
+      "conceptId": "concept-pda",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-programs",
+      "conceptId": "concept-upgradeable-contract",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-tokens",
+      "conceptId": "concept-fungible-token",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "resource-solana-tokens",
+      "conceptId": "concept-token-standard",
+      "role": "COVERS"
+    },
+    {
       "assetId": "resource-solidity",
       "conceptId": "concept-contract",
       "role": "COVERS"
@@ -7965,6 +10056,31 @@
       "role": "COVERS"
     },
     {
+      "assetId": "skill-ethereum-fee-check",
+      "conceptId": "concept-fee-market",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-ethereum-fee-check",
+      "conceptId": "concept-gas",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-ethereum-fee-check",
+      "conceptId": "concept-rpc",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-ethereum-testnet-check",
+      "conceptId": "concept-network",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-ethereum-testnet-check",
+      "conceptId": "concept-wallet",
+      "role": "COVERS"
+    },
+    {
       "assetId": "skill-network-check",
       "conceptId": "concept-network",
       "role": "COVERS"
@@ -7997,6 +10113,56 @@
     {
       "assetId": "skill-primary-network-map",
       "conceptId": "concept-validator-manager",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-solana-account-reader",
+      "conceptId": "concept-account-model",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-solana-account-reader",
+      "conceptId": "concept-finality",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-solana-account-reader",
+      "conceptId": "concept-rpc",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-solana-dev",
+      "conceptId": "concept-agent-integration",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-solana-fee-check",
+      "conceptId": "concept-compute-unit",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-solana-fee-check",
+      "conceptId": "concept-fee-market",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-solana-mcp",
+      "conceptId": "concept-agent-integration",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-solana-program-review",
+      "conceptId": "concept-contract",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-solana-program-review",
+      "conceptId": "concept-pda",
+      "role": "COVERS"
+    },
+    {
+      "assetId": "skill-solana-program-review",
+      "conceptId": "concept-upgradeable-contract",
       "role": "COVERS"
     }
   ]

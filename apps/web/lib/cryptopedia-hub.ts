@@ -52,6 +52,11 @@ const sourceSchema = z.object({
     .optional(),
   reviewNote: z.string().min(1).optional(),
 })
+/* 케이스 · 스킬 공개 상태 — 사람이 검토한 것만 PUBLISHED. 값이 없으면 준비 중(검토 안 된 새 항목이 실수로 공개되지 않게).
+   준비 중 항목은 목록에 '준비 중' 카드로만 보이고, 연결 링크 · 맞춤 경로 · 목표에서는 빠진다 (filterHubForChain) */
+const publishStatus = z.enum(['PUBLISHED', 'COMING_SOON']).default('COMING_SOON')
+export type PublishStatus = z.infer<typeof publishStatus>
+
 const variantSchema = z.object({
   conceptId: id,
   /** 네트워크(avalanche · ethereum · solana …) 또는 계열(evm · svm · move) */
@@ -125,6 +130,7 @@ export const hubSchema = z
         checks: z.array(z.string()).min(1),
         resourceIds: ids,
         conceptIds: ids,
+        status: publishStatus,
       })
     ),
     cases: z.array(
@@ -146,6 +152,7 @@ export const hubSchema = z
         skillIds: z.array(id).min(1),
         projectIds: ids,
         checks: z.array(z.string()).min(1),
+        status: publishStatus,
       })
     ),
     updates: z.array(
@@ -222,6 +229,10 @@ export const hubSchema = z
       )
   })
 
+/* hub.json 만 따로 읽을 때 — 모양만 검사한다. 개념 참조는 온톨로지 개념까지 합친 뒤(ontology-hub.ts) hubSchema 로 검사한다
+   (hub.json 의 자료 · 케이스가 온톨로지에만 있는 개념을 가리킬 수 있어서) */
+export const hubFileSchema = hubSchema.innerType()
+
 export type HubData = z.infer<typeof hubSchema>
 export type ContentScope = z.infer<typeof scopeSchema>
 export type HubItem =
@@ -256,6 +267,11 @@ export function variantsForChain(variants: HubVariant[], chainId: string): HubVa
   }
   return [...chosen.values()]
 }
+/** 공개된 항목인지 — 상태가 없는 종류(개념 · 자료 · 프로젝트)는 항상 공개 */
+export function isPublished(item: object): boolean {
+  return !('status' in item) || item.status === 'PUBLISHED'
+}
+
 export function appliesToChain(scope: ContentScope, chainId: string): boolean {
   if (scope.kind === 'CHAIN') return scope.chainIds.includes(chainId)
   if (scope.chainIds.length > 0 && !scope.chainIds.includes(chainId)) return false
@@ -270,7 +286,8 @@ export function filterHubForChain(data: HubData, chainId: string): HubData {
     projects: available(data.projects),
     resources: available(data.resources),
     concepts: available(data.concepts),
-    skills: available(data.skills),
+    // 준비 중 스킬은 화면 어디에도 보이지 않는다 (케이스는 데이터에 남고, 실습 메뉴 자체가 TBA)
+    skills: available(data.skills).filter(isPublished),
     cases: available(data.cases),
     updates: available(data.updates),
   }
@@ -282,7 +299,10 @@ export function filterHubForChain(data: HubData, chainId: string): HubData {
       ...filtered.skills,
       ...filtered.cases,
       ...filtered.updates,
-    ].map((item) => item.id)
+    ]
+      // 준비 중 케이스 · 스킬은 어디서도 링크하지 않는다 — 목록의 '준비 중' 카드로만 남는다
+      .filter(isPublished)
+      .map((item) => item.id)
   )
   const refs = (values: string[]) => values.filter((value) => ids.has(value))
   return {
@@ -348,7 +368,14 @@ export function scopeLabel(scope: ContentScope) {
     ? '블록체인 공통'
     : scope.kind === 'EVM'
       ? 'EVM 공통'
-      : scope.chainIds.map((chain) => (chain === 'avalanche' ? 'Avalanche' : chain)).join(' · ')
+      : scope.chainIds.map((chain) => CHAIN_NAMES[chain] ?? chain).join(' · ')
+}
+
+/* 범위 배지의 체인 이름 — chains.json 의 name 과 같게 */
+const CHAIN_NAMES: Record<string, string> = {
+  avalanche: 'Avalanche',
+  ethereum: 'Ethereum',
+  solana: 'Solana',
 }
 
 export function asWorkshopItem(skill: HubSkill): InventoryItem {

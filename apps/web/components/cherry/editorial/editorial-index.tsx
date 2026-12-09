@@ -9,6 +9,7 @@ import {
   CHAPTER_NAV,
   ECOSYSTEM_HOME_NAV,
   AUDIENCE_BADGE,
+  entryAvailableOn,
   NAV_SECTION_LABELS,
   PRIMARY_NAV,
   type ScreenId,
@@ -28,6 +29,8 @@ export interface EditorialIndexProps {
   onSelect: (screen: ScreenId) => void
   /** 챕터 하위 항목(문서) 열기 */
   onOpenEntry?: (id: string) => void
+  /** 지금 컬렉션(체인) — 다른 체인 전용 문서는 목차에서 뺀다 */
+  activeChainId?: string
   className?: string
 }
 
@@ -39,7 +42,7 @@ interface GroupDef {
   icon: ReactNode
   badge?: 'people' | 'agents'
   childKind: ChildKind
-  children: { id: string; label: string }[]
+  children: { id: string; label: string; soon?: boolean }[]
 }
 
 interface SectionDef {
@@ -114,6 +117,7 @@ function NavButton({
   isChild = false,
   hasActiveChild = false,
   collapsed,
+  soon = false,
   onClick,
   onToggle,
 }: {
@@ -126,10 +130,31 @@ function NavButton({
   /** 펼쳐진 그룹 안에 실제 선택된 하위 항목이 있을 때 — 배경 없이 글자만 살짝 진하게 */
   hasActiveChild?: boolean
   collapsed?: boolean
+  /** 아직 공개 전 — TBA 뱃지, 눌리지 않음 */
+  soon?: boolean
   onClick: () => void
   onToggle?: () => void
 }) {
   const hasToggle = !!onToggle
+
+  if (soon)
+    return (
+      <div
+        aria-disabled="true"
+        className={`flex w-full cursor-default items-center gap-3 rounded-[12px] text-left leading-[1.25] text-[var(--editorial-muted)] ${
+          isChild ? 'min-h-[40px] px-3 py-2 text-[14px]' : 'min-h-[48px] px-3.5 py-2.5 text-[15px]'
+        }`}
+      >
+        <span className="min-w-0 flex-1 truncate">{label}</span>
+        <span
+          title="준비 중이에요 · To be announced"
+          className="shrink-0 rounded-full border border-[var(--editorial-line)] px-1.5 py-px text-[10px] font-semibold tracking-[0.6px]"
+        >
+          TBA
+          <span className="sr-only"> · 준비 중이에요</span>
+        </span>
+      </div>
+    )
 
   return (
     <button
@@ -181,8 +206,17 @@ export function EditorialIndex({
   activeEntryId,
   onSelect,
   onOpenEntry,
+  activeChainId,
   className = '',
 }: EditorialIndexProps) {
+  const sections = SECTIONS.map((section) => ({
+    ...section,
+    groups: section.groups.map((group) =>
+      group.childKind === 'entry'
+        ? { ...group, children: group.children.filter((child) => entryAvailableOn(child.id, activeChainId)) }
+        : group
+    ),
+  }))
   // 주소로 바로 들어와도 첫 화면부터 현재 그룹이 펼쳐져 있게 (접혔다 펼쳐지는 깜빡임 없이)
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => {
     const group = groupOf(activeScreen, activeEntryId)
@@ -204,7 +238,7 @@ export function EditorialIndex({
       aria-label="Chainery 목차"
       className={`flex-1 overflow-y-auto px-3 pb-7 pt-3.5 ${className}`}
     >
-      {SECTIONS.map((section, si) => (
+      {sections.map((section, si) => (
         <div key={section.id} className={si === 0 ? 'mt-0.5' : 'mt-6'}>
           <div className="mb-3 px-2 text-[10px] font-semibold uppercase tracking-[1.1px] text-[var(--editorial-muted)]">
             {section.label}
@@ -245,6 +279,7 @@ export function EditorialIndex({
                           label={child.label}
                           active={active}
                           isChild
+                          soon={child.soon}
                           onClick={() =>
                             group.childKind === 'screen'
                               ? onSelect(child.id as ScreenId)

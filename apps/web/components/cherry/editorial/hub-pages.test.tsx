@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 
-import { hubSchema } from '@/lib/cryptopedia-hub'
+import { filterHubForChain } from '@/lib/cryptopedia-hub'
+import { fullHub, publishedHub, readHubFile } from '@/lib/hub-test-data'
 import { CaseStudyPage } from './case-study-page'
 import { DevelopmentPatchNotes } from './development-patch-notes'
 import { EcosystemLandscape } from './ecosystem-landscape'
@@ -13,9 +14,10 @@ import { INTRO_ROUTE, layoutLearningMap, neighborhood } from './learning-map'
 import { InventoryCard } from '../kaas-workshop-panel'
 import { asWorkshopItem } from '@/lib/cryptopedia-hub'
 
-const data = hubSchema.parse(
-  JSON.parse(readFileSync(new URL('../../../public/cryptopedia/hub.json', import.meta.url), 'utf8'))
-)
+// 화면이 받는 Avalanche 학습 데이터 (hub.json + ontology.json) — 컴포넌트 동작은 케이스 · 스킬을 모두 공개한 것으로 보고 검사
+const data = filterHubForChain(publishedHub(), 'avalanche')
+// 베타 데이터 그대로 (대부분 준비 중)
+const beta = filterHubForChain(fullHub(), 'avalanche')
 const noop = () => undefined
 
 test('shows ecosystem categories and both common and chain-specific tools', () => {
@@ -40,11 +42,14 @@ test('case pages connect ordered learning, agent bundles and explicit completion
 })
 
 test('updates make demo status and impact connections explicit', () => {
-  const html = renderToStaticMarkup(<DevelopmentPatchNotes data={data} onOpen={noop} />)
+  // 베타 화면 데이터에는 예시 업데이트가 없다 — 컴포넌트는 hub.json 의 예시로 확인한다
+  assert.deepEqual(data.updates, [])
+  const withDemo = { ...data, updates: readHubFile().updates }
+  const html = renderToStaticMarkup(<DevelopmentPatchNotes data={withDemo} onOpen={noop} />)
   assert.match(html, /실시간 수집 소식이 아닙니다/)
   assert.match(html, /조회 클라이언트 예제 변경 시나리오/)
   const detail = renderToStaticMarkup(
-    <HubDetailPage id="change-client-example" data={data} onOpen={noop} />
+    <HubDetailPage id="change-client-example" data={withDemo} onOpen={noop} />
   )
   assert.match(detail, /영향받는 지식·실습·스킬/)
   assert.match(detail, /공개 체인 데이터 조회/)
@@ -100,10 +105,14 @@ test('the learning map lays concepts out by prerequisite depth and scope band', 
     ['체인 전용', 'EVM 공통', '블록체인 공통']
   )
   const { before, after } = neighborhood(layout, 'concept-l1-validator')
+  // Avalanche L1 은 앱체인의 하위, 검증자는 지분증명을 거친다 (온톨로지 골격)
   assert.deepEqual([...before].sort(), [
+    'concept-appchain',
     'concept-avalanche-l1',
     'concept-consensus',
+    'concept-network',
     'concept-primary-network',
+    'concept-proof-of-stake',
     'concept-validator',
   ])
   assert.deepEqual([...after], ['concept-validator-manager'])
@@ -125,11 +134,17 @@ test('the shared Workshop card keeps legacy drag behavior and supports editorial
 })
 
 test('structured concept fields stay inside each concept\'s own sources and relations', () => {
+  // 선행 설명 문장은 hub.json 에 학습자 문구로 쓴 관계만 요구한다. 온톨로지에서 온 선행 관계는
+  // 설명이 없으면 개념 화면이 기본 문장("…을(를) 알고 나면 …")을 보인다
+  const written = new Map(
+    readHubFile().concepts.map((c) => [c.id, new Set(c.relations.filter((r) => r.type === 'PREREQUISITE').map((r) => r.id))])
+  )
   for (const concept of data.concepts) {
     for (const point of concept.points ?? [])
       for (const id of point.sourceIds) assert.ok(concept.sourceIds.includes(id), `${concept.id}: ${id}`)
     for (const relation of concept.relations)
-      if (relation.type === 'PREREQUISITE') assert.ok(relation.reason, `${concept.id} → ${relation.id}`)
+      if (relation.type === 'PREREQUISITE' && written.get(concept.id)?.has(relation.id))
+        assert.ok(relation.reason, `${concept.id} → ${relation.id}`)
   }
 })
 
@@ -173,4 +188,25 @@ test('a concept page shows how the chosen chain differs, and nothing when it doe
     <HubDetailPage id="concept-validator" data={{ ...data, variants: [] }} onOpen={noop} onOpenInGraph={noop} />
   )
   assert.doesNotMatch(plain, /에서는<\/h2>/)
+})
+
+test('beta: the practice menu is locked and unreviewed skills are gone', () => {
+  // 사람이 검토한 케이스는 아직 없다 → 실습 메뉴 자체가 준비 중. 스킬은 공식 제공 도구만 남는다
+  assert.ok(beta.cases.length > 0 && beta.cases.every((item) => item.status === 'COMING_SOON'))
+  assert.deepEqual(beta.skills.map((item) => item.id), ['skill-avalanche-mcp'])
+  const practice = renderToStaticMarkup(<HubLibraryPage id="practice" data={beta} onOpen={noop} />)
+  assert.match(practice, /To be continued/)
+  assert.doesNotMatch(practice, /학습·스킬 묶음 살펴보기/)
+  const skills = renderToStaticMarkup(<HubLibraryPage id="skill-library" data={beta} onOpen={noop} />)
+  assert.doesNotMatch(skills, /준비 중/)
+  // 개념 · 자료 화면에서 준비 중 케이스 · 스킬로 가는 링크가 없다
+  for (const item of [...beta.concepts, ...beta.resources, ...beta.projects])
+    for (const id of [...item.caseIds, ...item.skillIds])
+      assert.ok(beta.skills.some((x) => x.id === id), `${item.id} → ${id}`)
+  // 주소로 바로 들어와도 내용 대신 준비 중 안내
+  const detail = renderToStaticMarkup(<HubDetailPage id="case-first-contract" data={beta} onOpen={noop} />)
+  assert.match(detail, /준비 중이에요/)
+  assert.doesNotMatch(detail, /완료 체크리스트/)
+  const mcp = renderToStaticMarkup(<HubLibraryPage id="mcp-tools" data={beta} onOpen={noop} />)
+  assert.match(mcp, /Avalanche 공식 MCP/)
 })

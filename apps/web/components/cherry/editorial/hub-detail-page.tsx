@@ -7,6 +7,7 @@ import {
   SKILL_PRINCIPLES,
   buildSkillMarkdown,
   findHubItem,
+  isPublished,
   type HubData,
 } from '@/lib/cryptopedia-hub'
 import { CaseStudyPage } from './case-study-page'
@@ -37,6 +38,17 @@ export function HubDetailPage({
   activeChainId?: string
 }) {
   const [notice, setNotice] = useState('')
+  // 준비 중 케이스 · 스킬은 주소로 바로 들어와도 내용을 보이지 않는다
+  const pending = [...data.cases, ...data.skills].find((item) => item.id === id && !isPublished(item))
+  if (pending)
+    return (
+      <article className={HUB_PAGE_CLASS}>
+        <HubHeader title={pending.title} description={pending.summary} />
+        <p className="mt-6 rounded-xl border border-dashed border-[var(--editorial-line)] p-5 text-sm leading-7 text-[var(--editorial-muted)]">
+          준비 중이에요. 사람이 직접 검토한 뒤 공개해요 · To be continued
+        </p>
+      </article>
+    )
   const study = data.cases.find((item) => item.id === id)
   if (study) return <CaseStudyPage key={study.id} study={study} data={data} onOpen={onOpen} />
   const concept = data.concepts.find((entry) => entry.id === id)

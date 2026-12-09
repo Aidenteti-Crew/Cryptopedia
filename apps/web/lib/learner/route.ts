@@ -1,8 +1,8 @@
-import type { HubData } from '@/lib/cryptopedia-hub'
+import { isPublished, type HubData } from '@/lib/cryptopedia-hub'
 import { PRIMARY_NAV } from '@/lib/cryptopedia-taxonomy'
 
 import type { LearnerPath, LearnerState } from './store'
-import { SPECIAL_GOALS, TRACKS, knownFromExperience, type ExtraStep } from './tracks'
+import { SPECIAL_GOALS, knownFromExperience, tracksFor, type ExtraStep } from './tracks'
 
 /* 경로 계산 — 저장하지 않고 매번 계산하는 순수 함수.
    1) 목표 개념: 처음부터 쌓기면 역할 트랙, 목표 이루기면 고른 케이스의 단계에 걸린 개념
@@ -49,9 +49,9 @@ export type RoutePath = Pick<LearnerPath, 'mode' | 'role' | 'goal' | 'chainId'>
 /* 경로의 목표 — 트랙이면 표에서, 케이스면 hub 의 케이스 단계에서, 특별 목표(에이전트 등)면 표에서 */
 export function pathTargets(
   hub: HubData,
-  path: Pick<LearnerPath, 'mode' | 'role' | 'goal'>
+  path: Pick<LearnerPath, 'mode' | 'role' | 'goal'> & { chainId?: string }
 ): { name: string; concepts: string[]; extras: ExtraStep[] } {
-  if (path.mode === 'track') return TRACKS[path.role]
+  if (path.mode === 'track') return tracksFor(path.chainId)[path.role]
   const special = path.goal ? SPECIAL_GOALS[path.goal] : undefined
   if (special) return { name: special.title, concepts: special.concepts, extras: special.extras }
   const study = hub.cases.find((item) => item.id === path.goal)
@@ -139,7 +139,8 @@ function extraStep(
   const status: StepStatus = self === 'done' || self === 'known' ? self : null
   if (extra.kind === 'case') {
     const study = hub.cases.find((item) => item.id === extra.id)
-    if (!study) return null
+    // 준비 중 케이스 · 스킬은 경로 단계가 되지 않는다
+    if (!study || !isPublished(study)) return null
     return {
       kind: 'case',
       id: study.id,
@@ -152,7 +153,7 @@ function extraStep(
   }
   if (extra.kind === 'skill') {
     const skill = hub.skills.find((item) => item.id === extra.id)
-    if (!skill) return null
+    if (!skill || !isPublished(skill)) return null
     return {
       kind: 'skill',
       id: skill.id,

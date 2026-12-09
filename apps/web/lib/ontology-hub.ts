@@ -176,8 +176,16 @@ export function hubFromOntology(
     } as HubConcept
   })
 
+  // ontology.json 은 자료를 id 순으로 내보낸다 — 화면 목록은 hub.json 에서 정한 순서를 지킨다 (없는 것은 뒤에 id 순)
+  const legacyOrder = new Map(
+    [...legacy.resources, ...legacy.cases, ...legacy.skills].map((item, index) => [item.id, index])
+  )
+  const rank = (id: string) => legacyOrder.get(id) ?? Number.MAX_SAFE_INTEGER
   const payloads = (kind: 'CASE' | 'RESOURCE' | 'SKILL') =>
-    onto.assets.filter((asset) => asset.kind === kind).map((asset) => asset.payload)
+    onto.assets
+      .filter((asset) => asset.kind === kind)
+      .sort((a, b) => rank(a.id) - rank(b.id) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+      .map((asset) => asset.payload)
 
   return hubSchema.parse({
     version: 1,

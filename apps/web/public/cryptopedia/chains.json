@@ -8,8 +8,8 @@
       "id": "ethereum",
       "order": 1,
       "name": "Ethereum",
-      "summary": "컬렉션 준비 중",
-      "status": "COMING_SOON",
+      "summary": "핵심 개념 · 빌더 · 아카데미 · 생태계",
+      "status": "AVAILABLE",
       "logoUrl": "/cryptopedia/assets/chains/ethereum.svg"
     },
     {
@@ -27,8 +27,8 @@
       "id": "solana",
       "order": 3,
       "name": "Solana",
-      "summary": "컬렉션 준비 중",
-      "status": "COMING_SOON",
+      "summary": "핵심 개념 · 빌더 · 아카데미 · 생태계",
+      "status": "AVAILABLE",
       "logoUrl": "/cryptopedia/assets/chains/solana.svg"
     }
   ]

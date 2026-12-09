@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 
-import { hubSchema, type HubData } from '@/lib/cryptopedia-hub'
+import { filterHubForChain, type HubData } from '@/lib/cryptopedia-hub'
+import { fullHub, publishedHub } from '@/lib/hub-test-data'
 import { PRIMARY_NAV } from '@/lib/cryptopedia-taxonomy'
 
 import { computeRoute, prerequisitesOf } from './route'
@@ -15,6 +16,8 @@ import {
   type LearnerState,
 } from './store'
 import {
+  CHAIN_TRACKS,
+  tracksFor,
   EXPERIENCES,
   GOAL_FIT,
   ROLE_IDS,
@@ -24,9 +27,8 @@ import {
   knownFromExperience,
 } from './tracks'
 
-const hub = hubSchema.parse(
-  JSON.parse(readFileSync(new URL('../../public/cryptopedia/hub.json', import.meta.url), 'utf8'))
-)
+// 화면이 받는 Avalanche 학습 데이터 (hub.json + ontology.json) — 경로 계산은 케이스 · 스킬을 모두 공개한 것으로 보고 검사
+const hub = filterHubForChain(publishedHub(), 'avalanche')
 const ids = new Set([
   ...hub.concepts.map((item) => item.id),
   ...hub.cases.map((item) => item.id),
@@ -47,7 +49,10 @@ function memoryStorage(initial: Record<string, string> = {}) {
   }
 }
 
-test('every track, experience and goal points at ids that exist in hub.json', () => {
+test('every track, experience and goal points at ids that exist in the learning data', () => {
+  // 목표 · 특별 목표는 모든 체인의 케이스 · 스킬을 담는다 — 전체 데이터에서 확인 (체인별은 아래 테스트)
+  const all = fullHub()
+  const anyChain = new Set([...all.concepts, ...all.cases, ...all.skills].map((item) => item.id))
   for (const role of ROLE_IDS) {
     for (const id of TRACKS[role].concepts) assert.ok(ids.has(id), `${role}: ${id}`)
     for (const extra of TRACKS[role].extras) {
@@ -57,10 +62,10 @@ test('every track, experience and goal points at ids that exist in hub.json', ()
   }
   for (const [key, experience] of Object.entries(EXPERIENCES))
     for (const id of experience.known) assert.ok(ids.has(id), `${key}: ${id}`)
-  for (const id of Object.keys(GOAL_FIT)) assert.ok(ids.has(id), id)
+  for (const id of Object.keys(GOAL_FIT)) assert.ok(anyChain.has(id), id)
   for (const [key, goal] of Object.entries(SPECIAL_GOALS))
     for (const id of [...goal.concepts, ...goal.extras.map((extra) => extra.id)])
-      assert.ok(ids.has(id), `${key}: ${id}`)
+      assert.ok(anyChain.has(id), `${key}: ${id}`)
 })
 
 test('the agent goal goes through one concept and then the ecosystem skills', () => {
@@ -84,6 +89,43 @@ test("having used the chosen chain marks that chain's concepts only", () => {
   assert.equal(knownFromExperience(['used-chain'], 'injective').size, 0)
 })
 
+test('Ethereum and Solana tracks use only what that chain shows, and no route is empty', () => {
+  const all = fullHub()
+  for (const chainId of Object.keys(CHAIN_TRACKS)) {
+    const chainHub = filterHubForChain(all, chainId)
+    // 트랙 표는 준비 중 케이스 · 스킬도 담는다 (공개되면 바로 경로에 들어오도록) — 존재 확인은 모두 공개한 데이터로
+    const listed = filterHubForChain(publishedHub(), chainId)
+    const has = new Set([
+      ...listed.concepts.map((item) => item.id),
+      ...listed.cases.map((item) => item.id),
+      ...listed.skills.map((item) => item.id),
+    ])
+    for (const role of ROLE_IDS) {
+      const track = tracksFor(chainId)[role]
+      for (const id of track.concepts) assert.ok(has.has(id), `${chainId}/${role}: ${id}`)
+      for (const extra of track.extras)
+        if (extra.kind !== 'screen') assert.ok(has.has(extra.id), `${chainId}/${role}: ${extra.id}`)
+      const route = computeRoute(chainHub, { mode: 'track', role, goal: null, chainId }, learner())
+      assert.ok(route.steps.length >= 5, `${chainId}/${role}: ${route.steps.length} steps`)
+      // 다른 체인 전용 개념이 섞이지 않는다
+      for (const step of route.steps.filter((item) => item.kind === 'concept'))
+        assert.ok(!step.id.match(/c-chain|p-chain|x-chain|avalanche|primary-network/), `${chainId}/${role}: ${step.id}`)
+    }
+    // 에이전트 목표에는 그 체인의 공개된(공식 제공) 스킬만 남는다 — Ethereum 은 아직 확인된 공식 도구가 없다
+    const agent = computeRoute(chainHub, { mode: 'goal', role: 'junior', goal: 'agent-skills', chainId }, learner())
+    const skills = agent.steps.filter((step) => step.kind === 'skill').map((step) => step.id)
+    assert.deepEqual(skills, chainId === 'solana' ? ['skill-solana-mcp', 'skill-solana-dev'] : [], chainId)
+    // 준비 중 케이스 · 스킬은 경로 단계가 되지 않는다
+    for (const role of ROLE_IDS) {
+      const route = computeRoute(chainHub, { mode: 'track', role, goal: null, chainId }, learner())
+      for (const step of route.steps.filter((item) => item.kind === 'case' || item.kind === 'skill'))
+        assert.ok(skills.includes(step.id), `${chainId}/${role}: ${step.id}`)
+    }
+  }
+  // Avalanche 는 원래 표 그대로
+  assert.equal(tracksFor('avalanche'), TRACKS)
+})
+
 test('prerequisites are pulled in and always come before the concept that needs them', () => {
   const route = computeRoute(
     hub,
@@ -91,9 +133,19 @@ test('prerequisites are pulled in and always come before the concept that needs 
     learner()
   )
   const order = route.steps.filter((step) => step.kind === 'concept').map((step) => step.id)
-  // C-Chain 은 트랙에 있지만 Primary Network 는 없다 → 선행이라 자동으로 들어간다
+  // C-Chain 은 트랙에 있지만 Primary Network 는 없다 → 선행이라 자동으로 들어간다.
+  // 온톨로지의 기초 개념(키와 서명 → 주소 → 계정 모델 …)도 선행으로 들어온다 (Phase B 기록 B-2)
   assert.ok(order.includes('concept-primary-network'))
-  assert.deepEqual(route.added, ['concept-primary-network'])
+  assert.deepEqual(route.added, [
+    'concept-proof-of-stake',
+    'concept-key-pair',
+    'concept-address',
+    'concept-account-model',
+    'concept-transaction',
+    'concept-execution-environment',
+    'concept-native-token',
+    'concept-primary-network',
+  ])
   const byId = new Map(hub.concepts.map((concept) => [concept.id, concept]))
   order.forEach((id, index) => {
     for (const pre of prerequisitesOf(byId.get(id)!))
@@ -128,7 +180,8 @@ test('experience marks concepts as known and the start skips them', () => {
   const status = new Map(route.steps.map((step) => [step.id, step.status]))
   assert.equal(status.get('concept-wallet'), 'known')
   assert.equal(status.get('concept-gas'), 'known')
-  assert.equal(route.start?.id, 'concept-evm')
+  // 케이스 첫 단계의 네트워크부터 — 아는 개념(지갑 · 가스)은 건너뛴다
+  assert.equal(route.start?.id, 'concept-network')
   assert.equal(route.doneCount, 2)
 })
 

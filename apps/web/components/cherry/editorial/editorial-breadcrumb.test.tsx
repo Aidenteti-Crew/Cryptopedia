@@ -3,15 +3,14 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 
-import { hubSchema } from '@/lib/cryptopedia-hub'
+import { fullHub } from '@/lib/hub-test-data'
 import { CHAPTER_NAV, PRIMARY_NAV, resolveParentScreen } from '@/lib/cryptopedia-taxonomy'
 import { EditorialBreadcrumb, getEditorialBreadcrumbs, menuEntryFor } from './editorial-breadcrumb'
 import { EditorialIndex } from './editorial-index'
 import { EditorialShell } from './editorial-shell'
 
-const hub = hubSchema.parse(
-  JSON.parse(readFileSync(new URL('../../../public/cryptopedia/hub.json', import.meta.url), 'utf8'))
-)
+// 화면이 받는 학습 데이터 (hub.json + ontology.json)
+const hub = fullHub()
 
 test('all screen breadcrumbs start at their sidebar section and mark only the current page', () => {
   for (const screen of [...PRIMARY_NAV, ...CHAPTER_NAV]) {
@@ -46,10 +45,9 @@ test('connected details include the correct library independently of the entry p
     ['concept-contract', ['LEARN', '핵심 개념', '핵심 용어 사전', '스마트 컨트랙트']],
     ['resource-viem', ['LEARN', '에이전트 스킬', '코드·도구 레퍼런스', 'viem 체인 조회 레퍼런스']],
     ['project-viem', ['LIVE', '생태계 홈', '체인·프로젝트', 'viem']],
-    [
-      'change-client-example',
-      ['LIVE', '생태계 홈', '개발 업데이트', '조회 클라이언트 예제 변경 시나리오'],
-    ],
+    // 새 체인 자료도 같은 규칙으로 — Anchor 는 도구라 에이전트 스킬 아래
+    ['resource-anchor', ['LEARN', '에이전트 스킬', '코드·도구 레퍼런스', 'Anchor 프레임워크']],
+    // (예시 업데이트 시나리오 change-* 는 베타에서 화면으로 넘기지 않는다 — ontology-hub.test)
   ] as const) {
     const items = getEditorialBreadcrumbs(
       { kind: 'article', id, parent: resolveParentScreen(id)! },
@@ -111,7 +109,7 @@ test('shell renders one accessible breadcrumb with buttons for ancestors and wra
 test('detail pages mark the menu entry they belong to in the sidebar, same as the breadcrumb', () => {
   const cases: [string, string][] = [
     ['concept-primary-network', 'glossary'],
-    ['case-first-contract', 'practice'],
+    // 케이스별 실습은 TBA 로 잠겨 있어 현재 위치 표시 대상이 아니다 (아래 TBA 테스트)
     ['skill-contract-review', 'skill-library'],
     ['resource-primary-network-docs', 'official-docs'],
     ['resource-viem', 'code-reference'],
@@ -135,4 +133,32 @@ test('detail pages mark the menu entry they belong to in the sidebar, same as th
     assert.ok(current, `${id}: nothing marked`)
     assert.ok(current[1].includes(label(entry)), `${id}: marks ${current[1]}`)
   }
+})
+
+test('Avalanche-only articles stay out of the menu on other chains', () => {
+  const menu = (activeChainId?: string) =>
+    renderToStaticMarkup(
+      <EditorialIndex activeScreen="fundamentals" activeChainId={activeChainId} onSelect={() => undefined} />
+    )
+  for (const label of ['체인 개요', '네트워크·체인 구조', '합의·밸리데이터']) {
+    assert.match(menu('avalanche'), new RegExp(label))
+    assert.match(menu(), new RegExp(label))
+    assert.doesNotMatch(menu('ethereum'), new RegExp(label))
+    assert.doesNotMatch(menu('solana'), new RegExp(label))
+  }
+  // 체인 공통 문서는 어느 체인에서나 보인다
+  assert.match(menu('solana'), /핵심 용어 사전/)
+  assert.match(menu('solana'), /공식 문서/)
+})
+
+test('the practice menu shows a TBA badge and cannot be clicked', () => {
+  const html = renderToStaticMarkup(
+    <EditorialIndex activeScreen="academy" onSelect={() => undefined} />
+  )
+  const item = html.match(/<div aria-disabled="true"[^>]*>([\s\S]*?)<\/div>/)
+  assert.ok(item, 'no locked item')
+  assert.match(item[1], /케이스별 실습/)
+  assert.match(item[1], /TBA/)
+  assert.doesNotMatch(html, /<button[^>]*>(?:(?!<\/button>)[\s\S])*케이스별 실습/)
+  assert.match(html, /<button[^>]*>(?:(?!<\/button>)[\s\S])*학습 지도/)
 })

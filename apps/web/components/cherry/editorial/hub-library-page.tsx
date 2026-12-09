@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { type HubData, type HubItem } from '@/lib/cryptopedia-hub'
+import { isPublished, type HubData, type HubItem } from '@/lib/cryptopedia-hub'
 import {
   ConceptChips,
   HUB_BUTTON_CLASS,
@@ -110,11 +110,14 @@ export function HubLibraryPage({
       ]
       break
   }
-  const filtered = items.filter(
-    (item) =>
-      (scope === 'all' || item.scope.kind === scope) &&
-      `${item.title} ${item.summary}`.toLowerCase().includes(search.toLowerCase())
-  )
+  const filtered = items
+    .filter(
+      (item) =>
+        (scope === 'all' || item.scope.kind === scope) &&
+        `${item.title} ${item.summary}`.toLowerCase().includes(search.toLowerCase())
+    )
+    // 공개된 것을 앞에, 준비 중은 뒤에 잠긴 카드로
+    .sort((a, b) => Number(isPublished(b)) - Number(isPublished(a)))
   const concept = data.concepts.find((item) => item.id === conceptId)
   const mapLayout = useMemo(() => layoutLearningMap(data.concepts), [data.concepts])
   const nearby = neighborhood(mapLayout, conceptId)
@@ -129,6 +132,16 @@ export function HubLibraryPage({
       block: 'start',
     })
   }
+  // 실습 메뉴는 아직 공개 전 — 사이드바에서 잠겨 있고, 주소로 들어와도 안내만
+  if (id === 'practice')
+    return (
+      <article className={HUB_PAGE_CLASS}>
+        <HubHeader title={page.title} description="사람이 직접 검토한 실습부터 차례로 공개해요." />
+        <p className="mt-6 rounded-xl border border-dashed border-[var(--editorial-line)] p-5 text-sm leading-7 text-[var(--editorial-muted)]">
+          준비 중이에요 · To be continued
+        </p>
+      </article>
+    )
   return (
     <article className={HUB_PAGE_CLASS}>
       <HubHeader title={page.title} description={page.description} />
@@ -264,7 +277,26 @@ export function HubLibraryPage({
             {filtered.length}개 자료 · 출처와 적용 범위를 각각 확인하세요.
           </p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {filtered.map((item) => (
+            {filtered.map((item) =>
+              !isPublished(item) ? (
+                <div
+                  key={item.id}
+                  aria-disabled="true"
+                  className="flex flex-col rounded-xl border border-dashed border-[var(--editorial-line)] p-5 opacity-70"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <ScopeBadge scope={item.scope} />
+                    <span className="rounded border border-[var(--editorial-line)] px-2 py-1 text-[10px] text-[var(--editorial-muted)]">
+                      준비 중
+                    </span>
+                  </div>
+                  <h2 className="mt-4 text-lg text-[var(--editorial-muted)]">{item.title}</h2>
+                  <p className="mt-3 text-sm leading-7 text-[var(--editorial-muted)]">{item.summary}</p>
+                  <span className="mt-5 block text-xs text-[var(--editorial-muted)]">
+                    사람이 직접 검토한 뒤 공개해요 · To be continued
+                  </span>
+                </div>
+              ) : (
               <div
                 key={item.id}
                 className="flex flex-col rounded-xl border border-[var(--editorial-line)] bg-[var(--editorial-surface)] hover:border-[var(--editorial-accent)]"
@@ -321,7 +353,8 @@ export function HubLibraryPage({
                   />
                 )}
               </div>
-            ))}
+              )
+            )}
           </div>
           {!filtered.length && (
             <p className="mt-7 text-sm text-[var(--editorial-muted)]">

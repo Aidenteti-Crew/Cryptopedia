@@ -17,6 +17,7 @@ export function EditorialMobileNav({
   activeEntryId,
   onSelect,
   onOpenEntry,
+  activeChainId,
   footer,
 }: EditorialIndexProps & { footer?: ReactNode }) {
   const [open, setOpen] = useState(false)
@@ -41,6 +42,7 @@ export function EditorialMobileNav({
         <EditorialIndex
           activeScreen={activeScreen}
           activeEntryId={activeEntryId}
+          activeChainId={activeChainId}
           onSelect={(id: ScreenId) => {
             onSelect(id)
             setOpen(false)

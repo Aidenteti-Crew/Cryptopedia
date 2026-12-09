@@ -5,7 +5,7 @@ import test from 'node:test'
 import {
   CHAIN_FAMILIES,
   filterHubForChain,
-  hubSchema,
+  hubFileSchema,
   variantsForChain,
   type HubVariant,
 } from './cryptopedia-hub'
@@ -14,7 +14,7 @@ import { TRACKS, ROLE_IDS } from './learner/tracks'
 
 const read = (name: string) =>
   JSON.parse(readFileSync(new URL(`../public/cryptopedia/${name}`, import.meta.url), 'utf8'))
-const legacy = hubSchema.parse(read('hub.json'))
+const legacy = hubFileSchema.parse(read('hub.json'))
 const ontology = read('ontology.json')
 const hub = hubFromOntology(ontology, legacy)
 
@@ -24,6 +24,10 @@ test('the ontology becomes a valid hub with every ontology concept', () => {
   assert.equal(hub.skills.length, legacy.skills.length)
   assert.equal(hub.resources.length, legacy.resources.length)
   assert.deepEqual(hub.projects, legacy.projects)
+  // 목록 순서는 hub.json 에서 정한 대로 (ontology.json 은 id 순으로 내보낸다)
+  assert.deepEqual(hub.cases.map((c) => c.id), legacy.cases.map((c) => c.id))
+  assert.deepEqual(hub.resources.map((r) => r.id), legacy.resources.map((r) => r.id))
+  assert.deepEqual(hub.skills.map((s) => s.id), legacy.skills.map((s) => s.id))
   // 예시 업데이트 시나리오(isDemo)는 베타 화면에 넘기지 않는다
   assert.ok(legacy.updates.length > 0)
   assert.deepEqual(hub.updates, [])

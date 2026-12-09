@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { filterHubForChain, hubSchema, type HubData } from './cryptopedia-hub'
+import { filterHubForChain, hubFileSchema, type HubData } from './cryptopedia-hub'
 import { hubFromOntology } from './ontology-hub'
 
 import {
@@ -111,7 +111,7 @@ export function createStaticCryptopediaRepository(
   let fullHub: Promise<HubData> | null = null
   const loadFullHub = () => {
     fullHub ??= Promise.all([
-      loadJson(fetchImpl, '/cryptopedia/hub.json', hubSchema),
+      loadJson(fetchImpl, '/cryptopedia/hub.json', hubFileSchema),
       loadJson(fetchImpl, '/cryptopedia/ontology.json', z.unknown()),
     ]).then(([legacy, ontology]) => {
       try {

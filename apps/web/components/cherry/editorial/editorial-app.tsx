@@ -294,12 +294,23 @@ export function EditorialApp({
         break
       case 'ecosystem':
         {
+          // ecosystem.json 은 한 체인(Avalanche)의 소개다 — 다른 체인에 그 체인의 부제 · 소개 · 공식 링크를 쓰지 않는다
+          const ownIntro = loaded.data.title === activeChain.name
           const homeProps = {
             data: {
               ...loaded.data,
               title: activeChain.name,
-              tagline: activeChain.tagline ?? loaded.data.tagline,
-              taglineSourceUrl: activeChain.taglineSourceUrl ?? loaded.data.taglineSourceUrl,
+              tagline:
+                activeChain.tagline ??
+                (ownIntro ? loaded.data.tagline : `${activeChain.name} 생태계를 개념부터 실습까지`),
+              taglineSourceUrl:
+                activeChain.taglineSourceUrl ?? (ownIntro ? loaded.data.taglineSourceUrl : undefined),
+              introduction: ownIntro
+                ? loaded.data.introduction
+                : [
+                    '생태계의 도구와 최신 소식을 목적별 학습, 에이전트 스킬로 연결합니다.',
+                    `${activeChain.name} 공식 문서와 활용 가능한 공통 블록체인 지식을 함께 탐색하세요.`,
+                  ],
             },
             hub: loaded.hub,
             projects: loaded.projects,
@@ -450,6 +461,7 @@ export function EditorialApp({
           : undefined
       }
       activeChainName={activeChain.name}
+      activeChainId={activeChain.id}
       activeChainLogoUrl={activeChain.logoUrl}
       chainTheme={chainTheme}
       onLogoClick={() => router.push('/')}

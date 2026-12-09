@@ -21,6 +21,8 @@ interface EditorialShellProps {
   activeScreen: ScreenId
   activeEntryId?: string
   activeChainName?: string
+  /** 지금 컬렉션(체인) id — 목차에서 다른 체인 전용 문서를 뺀다 */
+  activeChainId?: string
   activeChainLogoUrl?: string
   /** 활성 체인 테마 — 포인트 색을 --chain-accent 로 내려보낸다 (레이아웃·배경은 바뀌지 않음) */
   chainTheme?: ChainTheme
@@ -47,6 +49,7 @@ export function EditorialShell({
   activeScreen,
   activeEntryId,
   activeChainName = 'Avalanche',
+  activeChainId,
   activeChainLogoUrl,
   chainTheme,
   onLogoClick,
@@ -92,6 +95,7 @@ export function EditorialShell({
         <EditorialIndex
           activeScreen={activeScreen}
           activeEntryId={activeEntryId}
+          activeChainId={activeChainId}
           onSelect={onSelect}
           onOpenEntry={onOpenEntry}
         />
@@ -113,6 +117,7 @@ export function EditorialShell({
             <EditorialMobileNav
               activeScreen={activeScreen}
               activeEntryId={activeEntryId}
+              activeChainId={activeChainId}
               onSelect={onSelect}
               onOpenEntry={onOpenEntry}
             />

@@ -153,8 +153,17 @@ A-5·A-6 확인 환경: 로컬 DB에 deploy 마이그레이션 3개(events · pa
 
 **Phase B 에서 함께 한 것**: 개념 화면 초안 표시 숨김(`SHOW_CONTENT_STATUS = false`), 체인별 차이 상자("<체인>에서는"), Ethereum 을 EVM 계열에 추가, 새 개념 탭 제목, 학습 지도의 관련 개념 점선은 고른 개념에 닿을 때만.
 **미룬 것**: 경로에 체인별 차이 단계(`개념@네트워크`) 끼우기 — 체인 데이터가 채워지는 Phase C 에서. 역할별 목표 개념 표(`tracks.ts`)의 체인별 분리도 Phase C.
-| C-1 | 온톨로지 검증 | `blockchain-local.cjs check` 통과, 재추출 결과 일치(`verify`) | - |
-| C-2 | 출처 | Ethereum·Solana 항목 모두 출처 URL·확인 날짜 있음 | - |
-| C-3 | 체인별 경로 | Ethereum·Solana × 역할 7개 경로가 비지 않고, 다른 체인 전용 개념이 섞이지 않음 | - |
-| C-4 | 체인 목록 | 체인 선택 화면에 Ethereum·Solana가 열리고 로고가 나옴 | - |
+| C-1 | 온톨로지 검증 | `blockchain-local.cjs check` 통과, 재추출 결과 일치(`verify`) | T (66 개념 · 112 관계 · 56 체인별 차이 · 50 자료, dry-run → reset → seed → export → verify) |
+| C-2 | 출처 | Ethereum·Solana 항목 모두 출처 URL·확인 날짜 있음 | T (출처 28개 추가, checkedAt 2026-12-09) |
+| C-3 | 체인별 경로 | Ethereum·Solana × 역할 7개 경로가 비지 않고, 다른 체인 전용 개념이 섞이지 않음 | T (`learner.test.ts` 체인별 테스트) |
+| C-4 | 체인 목록 | 체인 선택 화면에 Ethereum·Solana가 열리고 로고가 나옴 | T (Playwright 9/9 · 콘솔 에러 0) |
 | C-5 | LIVE 수집 | 소스별 1회 수집 성공 건수 기록, 화면 노출 확인 | - |
+
+**C 기록 (2026-12-09)**
+- 근거 확인: ethereum.org · eips.ethereum.org 는 직접 응답(200) 확인. solana.com 은 자동 요청을 막아(429) 같은 문서의 공식 원본 저장소 `solana-foundation/solana-com`(apps/docs/content/docs/en)에서 내용 확인 — 출처 `reviewNote`에 남김. Solana 문서는 Alpenglow 이후 기준(finalized 1초 미만, 지분 80%/60% 인증)이라 그대로 반영.
+- 정본 위치: 개념 · 관계 · 체인별 차이 = `scripts/ontology/blockchain-skeleton.json`, 출처 · 자료 · 스킬 · 케이스 · 새 개념 학습자 문구 = `hub.json`.
+- 추가: 체인 전용 개념 3(PDA · 컴퓨트 유닛 · Blob), 체인별 차이 25(Ethereum 11 · Solana 11 · EVM 3), 자료 12 · 스킬 5 · 케이스 4 · 프로젝트 2, 역할별 경로 표 `CHAIN_TRACKS`(Ethereum · Solana).
+- 별칭 이동: `compute unit`·`CU`(solana) 가스 → 컴퓨트 유닛, `blob`·`EIP-4844`·`proto-danksharding`(ethereum) 데이터 가용성 → Blob.
+- 함께 고친 것: ontology.json 이 자료를 id 순으로 내보내 **화면 목록 순서가 바뀌던 문제** → 변환기가 hub.json 순서를 지킨다. Anchor 자료 분류(TOOL → CODE). **Solana · Ethereum 홈에 Avalanche 부제 · 소개 · 공식 링크가 나오던 문제** → 체인 이름 중립 문구, 링크 없음. 범위 배지 체인 이름.
+- hub.json 은 이제 단독으로 완결되지 않는다(온톨로지 개념 참조) → 모양만 `hubFileSchema`로 읽고, 참조 검사는 합친 결과에서. 테스트도 화면이 받는 데이터(`lib/hub-test-data.ts`)로 검사.
+- 남은 것: 공통 개념 47개의 출처 · 학습자 문구(지금은 온톨로지 설명문 "~다"체), Ethereum · Solana 홈 전용 문구, 체인 포인트 색(공식 브랜드 색 미확인이라 등록 안 함).

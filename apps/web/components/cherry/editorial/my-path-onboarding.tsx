@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 
 import { AccountControl } from '@/components/auth/account-control'
 import chainCatalog from '@/public/cryptopedia/chains.json'
-import type { HubData } from '@/lib/cryptopedia-hub'
+import { isPublished, type HubData } from '@/lib/cryptopedia-hub'
 import { addPath, dismissOnboarding, setProfile } from '@/lib/learner/actions'
 import { computeRoute, pathTargets } from '@/lib/learner/route'
 import {
@@ -312,7 +312,9 @@ export function MyPathOnboarding({
       lede = role ? `${ROLES[role].label}에게 맞는 목표에 추천 표시를 했어요.` : ''
       body = (
         <div className="grid gap-2">
-          {[...hub.cases]
+          {hub.cases
+            // 준비 중 케이스는 목표로 고를 수 없다
+            .filter(isPublished)
             .sort(
               (a, b) =>
                 Number(!!role && GOAL_FIT[b.id]?.includes(role)) -

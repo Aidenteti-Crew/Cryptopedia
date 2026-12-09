@@ -32,6 +32,53 @@ sources:
     authority: 'OFFICIAL'
     consecutive_failures_threshold: 3
 
+  # Ethereum · Solana client and tool releases (2026-12-09). Same GitHub release Atom feeds as above;
+  # they fill 개발 업데이트 for the two new chain collections.
+  - url: 'https://github.com/ethereum/go-ethereum/releases.atom'
+    chain: 'ethereum'
+    source_name: 'Geth Releases'
+    source_type: 'RSS'
+    adapter: 'ATOM'
+    content_kind: 'RELEASE'
+    authority: 'OFFICIAL'
+    consecutive_failures_threshold: 3
+
+  - url: 'https://github.com/sigp/lighthouse/releases.atom'
+    chain: 'ethereum'
+    source_name: 'Lighthouse Releases'
+    source_type: 'RSS'
+    adapter: 'ATOM'
+    content_kind: 'RELEASE'
+    authority: 'OFFICIAL'
+    consecutive_failures_threshold: 3
+
+  - url: 'https://github.com/anza-xyz/agave/releases.atom'
+    chain: 'solana'
+    source_name: 'Agave Releases'
+    source_type: 'RSS'
+    adapter: 'ATOM'
+    content_kind: 'RELEASE'
+    authority: 'OFFICIAL'
+    consecutive_failures_threshold: 3
+
+  - url: 'https://github.com/firedancer-io/firedancer/releases.atom'
+    chain: 'solana'
+    source_name: 'Firedancer Releases'
+    source_type: 'RSS'
+    adapter: 'ATOM'
+    content_kind: 'RELEASE'
+    authority: 'OFFICIAL'
+    consecutive_failures_threshold: 3
+
+  - url: 'https://github.com/solana-foundation/anchor/releases.atom'
+    chain: 'solana'
+    source_name: 'Anchor Releases'
+    source_type: 'RSS'
+    adapter: 'ATOM'
+    content_kind: 'RELEASE'
+    authority: 'OFFICIAL'
+    consecutive_failures_threshold: 3
+
   - url: 'https://github.com/avalanche-foundation/ACPs'
     chain: 'avalanche'
     source_name: 'Avalanche Community Proposals'

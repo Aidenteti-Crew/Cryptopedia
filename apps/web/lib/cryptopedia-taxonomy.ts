@@ -17,6 +17,8 @@ export type ScreenId =
 export interface NavChild {
   id: string
   label: string
+  /** 아직 공개하지 않은 메뉴 — 사이드바에 TBA 뱃지로 보이고 눌리지 않는다 */
+  soon?: boolean
 }
 
 export interface NavItem {
@@ -51,6 +53,24 @@ export const PRIMARY_NAV: NavItem[] = [
 /* 순서가 아니라 목적별 입구라 번호를 붙이지 않는다.
    핵심 개념(사람·에이전트가 함께 쓰는 지식) → 아카데미(사람이 직접 공부) → 에이전트 스킬(에이전트용) 순.
    audience 는 사이드바에 뱃지로 보여 준다 — 핵심 개념은 양쪽 공통이라 뱃지가 없다. */
+/* 한 체인만 다루는 손글 문서(articles.json) — 그 체인 컬렉션에서만 목차에 보인다.
+   다른 체인용 글이 생기면 여기에 체인을 더한다 (12/09: Ethereum · Solana 를 열며 Avalanche 글이 그대로 뜨던 문제) */
+export const CHAIN_ONLY_ENTRIES: Record<string, string[]> = {
+  'chain-overview': ['avalanche'],
+  'pcx-chains': ['avalanche'],
+  'validator-structure': ['avalanche'],
+}
+
+/* 사이드바에서 잠근 메뉴 — 주소로 바로 들어와도 준비 중 안내만 보인다 */
+export function isSoonEntry(entryId: string): boolean {
+  return CHAPTER_NAV.some((item) => item.children?.some((child) => child.id === entryId && child.soon))
+}
+
+export function entryAvailableOn(entryId: string, chainId?: string): boolean {
+  const chains = CHAIN_ONLY_ENTRIES[entryId]
+  return !chains || !chainId || chains.includes(chainId)
+}
+
 export const CHAPTER_NAV: NavItem[] = [
   {
     id: 'fundamentals',
@@ -69,7 +89,7 @@ export const CHAPTER_NAV: NavItem[] = [
     audience: 'people',
     children: [
       { id: 'skill-graph', label: '학습 지도' },
-      { id: 'practice', label: '케이스별 실습' },
+      { id: 'practice', label: '케이스별 실습', soon: true },
     ],
   },
   {
@@ -116,6 +136,7 @@ const CODE_RESOURCES = new Set([
   'resource-viem',
   'resource-mcp',
   'resource-validator-manager',
+  'resource-anchor',
 ])
 
 export function resolveParentScreen(entryId: string): ScreenId | null {
