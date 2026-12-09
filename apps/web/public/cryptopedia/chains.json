@@ -24,26 +24,12 @@
       "taglineCheckedAt": "2026-10-14"
     },
     {
-      "id": "injective",
+      "id": "solana",
       "order": 3,
-      "name": "Injective",
+      "name": "Solana",
       "summary": "컬렉션 준비 중",
       "status": "COMING_SOON",
-      "logoUrl": "/cryptopedia/assets/chains/injective.svg",
-      "tagline": "Enter the New Internet Economy",
-      "taglineSourceUrl": "https://injective.com/",
-      "taglineCheckedAt": "2026-10-14"
-    },
-    {
-      "id": "midnight",
-      "order": 4,
-      "name": "Midnight",
-      "summary": "컬렉션 준비 중",
-      "status": "COMING_SOON",
-      "logoUrl": "/cryptopedia/assets/chains/midnight.svg",
-      "tagline": "Midnight is live",
-      "taglineSourceUrl": "https://midnight.network/",
-      "taglineCheckedAt": "2026-10-14"
+      "logoUrl": "/cryptopedia/assets/chains/solana.svg"
     }
   ]
 }
