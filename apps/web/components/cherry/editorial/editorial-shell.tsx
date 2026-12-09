@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
+import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
 
+import { AccountControl } from '@/components/auth/account-control'
 import { chainThemeStyle, type ChainTheme } from '@/lib/chain-theme'
 import type { ScreenId } from '@/lib/cryptopedia-taxonomy'
 
@@ -76,6 +79,15 @@ export function EditorialShell({
         className="sticky top-0 hidden h-[100dvh] w-[260px] shrink-0 flex-col border-r border-[var(--editorial-line)]/60 bg-[var(--editorial-sidebar)] lg:flex"
       >
         <EditorialBrand onHome={onLogoClick ?? goHome} className="shrink-0 px-5 pb-5 pt-6" />
+        <div className="shrink-0 px-5">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 py-1 text-xs text-[var(--editorial-muted)] hover:text-[var(--editorial-accent)]"
+          >
+            <ArrowLeft aria-hidden size={13} />
+            홈으로 돌아가기
+          </Link>
+        </div>
         <div className="shrink-0 px-5 pt-2">{collection}</div>
         <EditorialIndex
           activeScreen={activeScreen}
@@ -86,11 +98,17 @@ export function EditorialShell({
         {sidebarFooter && <div className="mt-auto shrink-0 p-4">{sidebarFooter}</div>}
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative flex min-w-0 flex-1 flex-col">
+        {/* 로그인 · 내 계정 (데스크톱) — 홈 헤더(about-page.module.css .headerBar)와 같은 자리:
+            위 24px · 오른쪽 20px, 사이드바 로고 줄과 세로 가운데. 모바일은 아래 모바일 헤더에 있다 */}
+        <div className="absolute right-5 top-6 z-20 hidden h-[38px] items-center lg:flex">
+          <AccountControl />
+        </div>
         {/* Mobile header — hidden on lg+ */}
         <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2.5 border-b border-[var(--editorial-line)] bg-[var(--editorial-sidebar)] px-4 lg:hidden">
           <EditorialBrand onHome={onLogoClick ?? goHome} />
           <div className="ml-auto flex shrink-0 items-center gap-2">
+            <AccountControl />
             {collection}
             <EditorialMobileNav
               activeScreen={activeScreen}

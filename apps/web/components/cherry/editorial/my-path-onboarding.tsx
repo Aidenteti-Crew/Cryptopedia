@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 
+import { AccountControl } from '@/components/auth/account-control'
 import chainCatalog from '@/public/cryptopedia/chains.json'
 import type { HubData } from '@/lib/cryptopedia-hub'
 import { addPath, dismissOnboarding, setProfile } from '@/lib/learner/actions'
@@ -549,8 +550,12 @@ export function MyPathOnboarding({
         <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--editorial-accent)]">
           내 경로 만들기
         </span>
-        {/* 나가기는 첫 단계 아래쪽 '나가기' 하나만 — 위에 두면 설문을 시작하기 전에 닫아 버리기 쉽다 */}
-        {progress}
+        {/* 나가기는 첫 단계 아래쪽 '나가기' 하나만 — 위에 두면 설문을 시작하기 전에 닫아 버리기 쉽다.
+            로그인은 위에 둔다 — 이미 계정이 있는 사람은 설문 대신 계정 기록으로 이어 간다 */}
+        <div className="flex items-center gap-4">
+          {progress}
+          <AccountControl />
+        </div>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-8 sm:px-8 sm:py-12">{panel}</div>
       <footer className="shrink-0 border-t border-[var(--editorial-line)] bg-[var(--editorial-sidebar)] px-4 py-3 sm:px-8">

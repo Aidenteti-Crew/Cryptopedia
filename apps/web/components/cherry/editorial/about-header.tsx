@@ -32,6 +32,8 @@ export const PLATFORM_MENUS: {
   label: string
   href: string
   children: { label: string; href: string }[]
+  /** 새 탭으로 연다 — 하위 메뉴도 같이 */
+  newTab?: boolean
 }[] = [
   { id: 'careers', label: '채용', href: '/careers', children: [] },
   { id: 'events', label: '행사/이벤트', href: '/events', children: [] },
@@ -40,8 +42,13 @@ export const PLATFORM_MENUS: {
     label: '블록체인 지식',
     href: navHref('ecosystem'),
     children: KNOWLEDGE_LINKS,
+    // 지식은 따로 오래 읽는 곳이라 플랫폼 화면을 남겨 두고 새 탭으로 연다 (12/09 결정)
+    newTab: true,
   },
 ]
+
+const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const
+const tabProps = (newTab?: boolean) => (newTab ? NEW_TAB : {})
 
 /** light — 흰 바탕 화면(채용)용: 어두운 그라데이션 대신 흰 띠 + 아래 선 */
 export function AboutHeader({ light = false }: { light?: boolean } = {}) {
@@ -83,6 +90,7 @@ export function AboutHeader({ light = false }: { light?: boolean } = {}) {
             >
               <Link
                 href={menu.href}
+                {...tabProps(menu.newTab)}
                 className={styles.headerLink}
                 data-open={menu.id === openMenuId || undefined}
                 aria-expanded={menu.id === openMenuId}
@@ -99,6 +107,7 @@ export function AboutHeader({ light = false }: { light?: boolean } = {}) {
                   <li key={child.href}>
                     <Link
                       href={child.href}
+                      {...tabProps(shownMenu.newTab)}
                       className={styles.submenuLink}
                       onClick={() => setOpenMenuId(null)}
                     >
@@ -146,6 +155,7 @@ function PlatformMobileNav() {
             <div key={menu.id} className="py-1">
               <Link
                 href={menu.href}
+                {...tabProps(menu.newTab)}
                 onClick={() => setOpen(false)}
                 className="block px-3 py-2 text-[15px] text-[var(--editorial-ink)] hover:bg-[var(--editorial-hover)]"
               >
@@ -155,6 +165,7 @@ function PlatformMobileNav() {
                 <Link
                   key={child.href}
                   href={child.href}
+                  {...tabProps(menu.newTab)}
                   onClick={() => setOpen(false)}
                   className="block py-1.5 pl-6 pr-3 text-[13.5px] text-[var(--editorial-muted)] hover:text-[var(--editorial-ink)]"
                 >
