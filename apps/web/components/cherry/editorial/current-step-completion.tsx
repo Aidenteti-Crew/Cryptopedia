@@ -37,7 +37,7 @@ export function CurrentStepCompletion({
   const path = state ? activePathOf(state) : null
   const hub = useChainHub(path?.chainId ?? null, loadHub)
   const route = useMemo(
-    () => (hub && state && path ? computeRoute(hub, path, state, readCompletedCases(hub)) : null),
+    () => (hub && state && path ? computeRoute(hub, path, state, readCompletedCases(hub, state)) : null),
     [hub, path, state]
   )
   const step = route?.start ?? null

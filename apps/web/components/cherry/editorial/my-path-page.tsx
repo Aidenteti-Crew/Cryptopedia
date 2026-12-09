@@ -48,7 +48,7 @@ export function MyPathPage({
   const data = useChainHub(path?.chainId ?? activeChain.id, loadHub)
   const route = useMemo(
     () =>
-      data && state && path ? computeRoute(data, path, state, readCompletedCases(data)) : null,
+      data && state && path ? computeRoute(data, path, state, readCompletedCases(data, state)) : null,
     [data, path, state]
   )
   const mapLayout = useMemo(() => (data ? layoutLearningMap(data.concepts) : null), [data])
@@ -181,7 +181,7 @@ export function MyPathPage({
       </div>
       {!persisted && (
         <p className="mt-3 text-xs text-[var(--editorial-muted)]">
-          이 브라우저에 저장할 수 없어요. 새로고침하면 진행 상황이 사라질 수 있어요.
+          저장하지 못했어요. 새로고침하면 진행 상황이 사라질 수 있어요.
         </p>
       )}
 
@@ -421,7 +421,7 @@ function PathCard({
 }) {
   const hub = useChainHub(path.chainId, loadHub)
   const route = useMemo(
-    () => (hub ? computeRoute(hub, path, state, readCompletedCases(hub)) : null),
+    () => (hub ? computeRoute(hub, path, state, readCompletedCases(hub, state)) : null),
     [hub, path, state]
   )
   const total = route?.steps.length ?? 0

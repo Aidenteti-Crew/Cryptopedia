@@ -472,7 +472,7 @@ export function MyPathOnboarding({
       <div className="mt-7">{body}</div>
       {!persisted && (
         <p className="mt-4 text-xs text-[var(--editorial-muted)]">
-          이 브라우저에 저장할 수 없어요. 새로고침하면 경로가 사라질 수 있어요.
+          저장하지 못했어요. 새로고침하면 경로가 사라질 수 있어요.
         </p>
       )}
     </div>

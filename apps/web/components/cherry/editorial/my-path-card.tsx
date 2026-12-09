@@ -37,7 +37,7 @@ export function MyPathCard({
   const { state } = useLearner()
   const path = state ? activePathOf(state) : null
   const route = useMemo(
-    () => (state && path ? computeRoute(hub, path, state, readCompletedCases(hub)) : null),
+    () => (state && path ? computeRoute(hub, path, state, readCompletedCases(hub, state)) : null),
     [hub, path, state]
   )
 

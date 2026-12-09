@@ -62,7 +62,7 @@ export function ConceptArticle({
   // 내 경로 안에서 이 개념의 자리
   const path = state ? activePathOf(state) : null
   const route = useMemo(
-    () => (state && path ? computeRoute(data, path, state, readCompletedCases(data)) : null),
+    () => (state && path ? computeRoute(data, path, state, readCompletedCases(data, state)) : null),
     [data, path, state]
   )
   const stepIndex = route?.steps.findIndex((step) => step.id === concept.id) ?? -1

@@ -1,10 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { BookOpen, Bot, Check, Download } from 'lucide-react'
 import { InventoryCard } from '../kaas-workshop-panel'
 
 import { asWorkshopItem, buildCaseBundle, type HubCase, type HubData } from '@/lib/cryptopedia-hub'
+import { setStudyChecks } from '@/lib/learner/actions'
+import { studyChecks } from '@/lib/learner/store'
+import { updateLearner, useLearner } from '@/lib/learner/use-learner'
 import {
   HUB_BUTTON_CLASS,
   HUB_PAGE_CLASS,
@@ -28,39 +31,23 @@ export function CaseStudyPage({
 }) {
   const [mode, setMode] = useState<'learn' | 'agent'>('learn')
   const [selected, setSelected] = useState(study.skillIds)
-  const [done, setDone] = useState<number[]>([])
-  const [hydrated, setHydrated] = useState(false)
   const [notice, setNotice] = useState('')
-  const storageKey = `cryptopedia-study:${study.id}`
+  // 체크 기록은 학습자 기록(studies)에 둔다 — 로그인하면 계정에 저장된다
+  const { state: learner, place } = useLearner()
+  const done = studyChecks(learner, study)
+  const toggleCheck = (index: number) =>
+    updateLearner((current) => {
+      const checks = studyChecks(current, study)
+      return setStudyChecks(
+        current,
+        study.id,
+        checks.includes(index) ? checks.filter((item) => item !== index) : [...checks, index]
+      )
+    })
   const inventory = study.skillIds.flatMap((id) => {
     const skill = data.skills.find((item) => item.id === id)
     return skill ? [asWorkshopItem(skill)] : []
   })
-
-  useEffect(() => {
-    try {
-      const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
-      if (Array.isArray(saved))
-        setDone(
-          saved.filter(
-            (value): value is number =>
-              Number.isInteger(value) && value >= 0 && value < study.checks.length
-          )
-        )
-    } catch {
-      /* Learning progress is optional when local storage is unavailable. */
-    }
-    setHydrated(true)
-  }, [storageKey, study.checks.length])
-
-  useEffect(() => {
-    if (!hydrated) return
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(done))
-    } catch {
-      /* Keep in-memory progress. */
-    }
-  }, [done, hydrated, storageKey])
 
   const toggleSkill = (id: string) => {
     setNotice('')
@@ -224,7 +211,10 @@ export function CaseStudyPage({
           </span>
         </h2>
         <p className="mt-2 text-xs text-[var(--editorial-muted)]">
-          직접 확인한 항목을 표시하세요. 진행 상태는 이 브라우저에 저장됩니다.
+          직접 확인한 항목을 표시하세요.{' '}
+          {place === 'account'
+            ? '진행 상태는 내 계정에 저장됩니다.'
+            : '진행 상태는 이 브라우저에 저장됩니다. 로그인하면 계정에 저장돼요.'}
         </p>
         <div className="mt-4 space-y-3">
           {study.checks.map((check, index) => (
@@ -232,13 +222,8 @@ export function CaseStudyPage({
               <input
                 type="checkbox"
                 checked={done.includes(index)}
-                onChange={() =>
-                  setDone((current) =>
-                    current.includes(index)
-                      ? current.filter((item) => item !== index)
-                      : [...current, index]
-                  )
-                }
+                disabled={!learner}
+                onChange={() => toggleCheck(index)}
                 className="mt-1 h-4 w-4 accent-[var(--editorial-accent)]"
               />
               {check}

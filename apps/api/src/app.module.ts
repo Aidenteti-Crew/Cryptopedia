@@ -17,6 +17,7 @@ import { SourceRegistryModule } from './modules/source_registry/source-registry.
 import { ConceptModule } from './modules/concept/concept.module';
 import { ChainFeedModule } from './modules/chain_feed/chain-feed.module';
 import { CareerPrefModule } from './modules/career_pref/career-pref.module';
+import { LearnerModule } from './modules/learner/learner.module';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { CareerPrefModule } from './modules/career_pref/career-pref.module';
     SourceRegistryModule,
     ChainFeedModule,
     CareerPrefModule,
+    LearnerModule,
   ],
   controllers: [],
   providers: [],

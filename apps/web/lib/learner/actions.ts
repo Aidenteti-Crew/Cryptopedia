@@ -78,6 +78,19 @@ export function setProgress(
   return { ...state, progress }
 }
 
+/* 케이스 실습 체크 — 체크한 번호 목록 전체를 바꾼다. 빈 목록이면 기록을 지운다 */
+export function setStudyChecks(
+  state: LearnerState,
+  caseId: string,
+  checks: readonly number[]
+): LearnerState {
+  const studies = { ...state.studies }
+  const next = [...new Set(checks)].sort((a, b) => a - b)
+  if (next.length) studies[caseId] = next
+  else delete studies[caseId]
+  return { ...state, studies }
+}
+
 export function dismissOnboarding(state: LearnerState): LearnerState {
   return { ...state, ui: { ...state.ui, onboardingDismissed: true } }
 }

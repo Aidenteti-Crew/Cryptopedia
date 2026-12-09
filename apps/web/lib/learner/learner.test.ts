@@ -173,14 +173,13 @@ test('ids missing from the hub are dropped without errors', () => {
   assert.equal(missingGoal.start, null)
 })
 
-test('a finished case comes from the existing case study record', () => {
+test('a finished case comes from the case checks in the learner record', () => {
   const study = hub.cases[0]
   const all = study.checks.map((_, index) => index)
-  const storage = memoryStorage({
-    [`cryptopedia-study:${study.id}`]: JSON.stringify(all),
-    [`cryptopedia-study:${hub.cases[1].id}`]: JSON.stringify([0]),
-  })
-  const done = readCompletedCases(hub, storage)
+  const done = readCompletedCases(
+    hub,
+    learner({ studies: { [study.id]: [...all, 99], [hub.cases[1].id]: [0] } })
+  )
   assert.deepEqual([...done], [study.id])
   const route = computeRoute(
     hub,
