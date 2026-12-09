@@ -49,6 +49,38 @@ describe('OpenAiCompatibleClient', () => {
     expect(await llm.complete('s', 'u')).toBe('{"a":1}')
   })
 
+  it('does not take half-finished reasoning as the answer when the token limit was hit', async () => {
+    const cut = new Response(
+      JSON.stringify({
+        choices: [
+          { finish_reason: 'length', message: { content: null, reasoning_content: 'I think {"category": "NO' } },
+        ],
+      }),
+      { status: 200 }
+    )
+    const { llm, fetchFn } = client([cut])
+
+    await expect(llm.complete('s', 'u')).rejects.toThrow(/ran out of tokens/)
+    expect(fetchFn).toHaveBeenCalledTimes(1)
+  })
+
+  it('sends reasoning_effort only when it is configured', async () => {
+    const bodyOf = (fetchFn: ReturnType<typeof vi.fn>) =>
+      JSON.parse(String((fetchFn.mock.calls[0] as unknown as [string, RequestInit])[1].body))
+    const { llm: plain, fetchFn: plainFetch } = client([reply('{}')])
+    await plain.complete('s', 'u')
+    expect(bodyOf(plainFetch).reasoning_effort).toBeUndefined()
+
+    const fetchFn = vi.fn(async () => reply('{}'))
+    const low = new OpenAiCompatibleClient({ ...config, reasoningEffort: 'low' }, fetchFn, async () => undefined, 1)
+    await low.complete('s', 'u')
+    expect(bodyOf(fetchFn).reasoning_effort).toBe('low')
+
+    const env = { LLM_API_KEY: 'k', LLM_MODEL: 'm' }
+    expect(llmConfigFromEnv({ ...env, LLM_REASONING_EFFORT: ' low ' }).reasoningEffort).toBe('low')
+    expect(llmConfigFromEnv(env).reasoningEffort).toBeUndefined()
+  })
+
   it('retries 429 honouring Retry-After, then succeeds', async () => {
     const limited = new Response('', { status: 429, headers: { 'retry-after': '7' } })
     const { llm, sleep } = client([limited, reply('ok')])

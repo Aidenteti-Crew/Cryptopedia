@@ -13,6 +13,7 @@ import {
 import type { HubData } from '@/lib/cryptopedia-hub'
 import { LandscapeGrid, type LandscapeCategory } from '../nd-landscape'
 import { HUB_PAGE_CLASS, HubHeader, ScopeBadge, SearchField } from './hub-shared'
+import { useActiveChainName } from './editorial-chain-provider'
 
 const CATEGORY_ICON = { wallet: Wallet, data: Database, development: Wrench, agent: Bot }
 
@@ -23,6 +24,7 @@ export function EcosystemLandscape({
   data: HubData
   onOpen: (id: string) => void
 }) {
+  const chainName = useActiveChainName()
   const [search, setSearch] = useState('')
   const projects = data.projects.filter((project) =>
     `${project.title} ${project.summary}`.toLowerCase().includes(search.toLowerCase())
@@ -53,7 +55,7 @@ export function EcosystemLandscape({
     <article className={HUB_PAGE_CLASS}>
       <HubHeader
         title="체인·프로젝트"
-        description="Avalanche의 공식 도구와 활용 가능한 공통 도구를 분야별로 탐색하세요. 프로젝트에서 개념, 실습과 에이전트 스킬로 이어집니다."
+        description={`${chainName}의 공식 도구와 활용 가능한 공통 도구를 분야별로 탐색하세요. 프로젝트에서 개념, 실습과 에이전트 스킬로 이어집니다.`}
       />
       <SearchField value={search} onChange={setSearch} placeholder="프로젝트·도구 검색" />
       <div className="mt-7">

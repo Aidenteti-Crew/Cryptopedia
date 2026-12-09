@@ -12,6 +12,7 @@ import {
 } from '@/lib/development-discovery'
 import { StageBadge, UpdateSourceLink } from './development-update-row'
 import { updateContentColor } from './content-colors'
+import { useActiveChainName } from './editorial-chain-provider'
 
 export function DevelopmentChangelog({
   entries,
@@ -26,6 +27,7 @@ export function DevelopmentChangelog({
   compact?: boolean
   selectedId?: string
 }) {
+  const chainName = useActiveChainName()
   const months = new Map<string, ContentEntry[]>()
   for (const entry of entries) {
     const month = entry.publishedAt ? calendarDay(entry.publishedAt).slice(0, 7) : 'unknown'
@@ -98,7 +100,7 @@ export function DevelopmentChangelog({
                           </button>
                         ))
                       ) : (
-                        <span className="text-[var(--editorial-muted)]">Avalanche 생태계</span>
+                        <span className="text-[var(--editorial-muted)]">{chainName} 생태계</span>
                       )}
                       {entry.version && (
                         <span className="rounded border border-[var(--editorial-line)] px-1.5 py-0.5 font-mono text-[var(--editorial-ink)]">

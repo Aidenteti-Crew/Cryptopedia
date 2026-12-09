@@ -93,6 +93,7 @@ export async function runClassify(
           publishedAt: article.publishedAt,
           sourceName: article.sourceName,
           contentKind: sourceInfo.contentKind,
+          chain: sourceInfo.chain,
         })
         item.outcome = outcome
         const built = buildCategoryRecord(

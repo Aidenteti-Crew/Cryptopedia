@@ -157,7 +157,7 @@ A-5·A-6 확인 환경: 로컬 DB에 deploy 마이그레이션 3개(events · pa
 | C-2 | 출처 | Ethereum·Solana 항목 모두 출처 URL·확인 날짜 있음 | T (출처 28개 추가, checkedAt 2026-12-09) |
 | C-3 | 체인별 경로 | Ethereum·Solana × 역할 7개 경로가 비지 않고, 다른 체인 전용 개념이 섞이지 않음 | T (`learner.test.ts` 체인별 테스트) |
 | C-4 | 체인 목록 | 체인 선택 화면에 Ethereum·Solana가 열리고 로고가 나옴 | T (Playwright 9/9 · 콘솔 에러 0) |
-| C-5 | LIVE 수집 | 소스별 1회 수집 성공 건수 기록, 화면 노출 확인 | - |
+| C-5 | LIVE 수집 | 소스별 1회 수집 성공 건수 기록, 화면 노출 확인 | T (Geth 10 · Lighthouse 10 · Agave 10 · Firedancer 10 · Anchor 10 수집, 50건 모두 TECH_UPDATE. 체인별 스냅샷 `live/<체인>/`, 개발 업데이트 화면 Playwright 3/3) |
 
 **C 기록 (2026-12-09)**
 - 근거 확인: ethereum.org · eips.ethereum.org 는 직접 응답(200) 확인. solana.com 은 자동 요청을 막아(429) 같은 문서의 공식 원본 저장소 `solana-foundation/solana-com`(apps/docs/content/docs/en)에서 내용 확인 — 출처 `reviewNote`에 남김. Solana 문서는 Alpenglow 이후 기준(finalized 1초 미만, 지분 80%/60% 인증)이라 그대로 반영.
@@ -167,3 +167,12 @@ A-5·A-6 확인 환경: 로컬 DB에 deploy 마이그레이션 3개(events · pa
 - 함께 고친 것: ontology.json 이 자료를 id 순으로 내보내 **화면 목록 순서가 바뀌던 문제** → 변환기가 hub.json 순서를 지킨다. Anchor 자료 분류(TOOL → CODE). **Solana · Ethereum 홈에 Avalanche 부제 · 소개 · 공식 링크가 나오던 문제** → 체인 이름 중립 문구, 링크 없음. 범위 배지 체인 이름.
 - hub.json 은 이제 단독으로 완결되지 않는다(온톨로지 개념 참조) → 모양만 `hubFileSchema`로 읽고, 참조 검사는 합친 결과에서. 테스트도 화면이 받는 데이터(`lib/hub-test-data.ts`)로 검사.
 - 남은 것: 공통 개념 47개의 출처 · 학습자 문구(지금은 온톨로지 설명문 "~다"체), Ethereum · Solana 홈 전용 문구, 체인 포인트 색(공식 브랜드 색 미확인이라 등록 안 함).
+
+### C3 기록 (12/09) — LIVE 분류
+
+- **NOISE 원인**: 분류 프롬프트가 "공식 Avalanche 소스"로 고정돼 있어, 모델이 "아발란체가 아니라 이더리움 릴리스라 가치 없음"으로 판정했다. 프롬프트를 체인 중립으로 바꾸고 메시지에 `Chain:` 줄을 넣었다. 중요도 기준도 "그 체인 생태계"로 바꿨다.
+- **실패 원인**: glm(z-ai/glm-5.3-flash)이 4000 토큰을 생각에만 쓰고 답을 비웠다(`finish_reason=length`). 클라이언트가 생각 문장을 답으로 읽어 JSON 오류가 났다. → 토큰이 끝나 답이 없으면 오류로 처리하고, `LLM_REASONING_EFFORT`(선택, 예: `low`)를 보낼 수 있게 했다. low 로 건당 약 5초.
+- **Agave**: 릴리스 피드의 엔티티 확장이 23,113개라 파서 상한(20,000)에 걸렸다. 상한을 100,000 으로 올렸다(엔티티 하나당 크기 제한은 그대로).
+- **스냅샷**: `public/cryptopedia/live/<체인>/` 로 나눴다. Avalanche 파일은 내용 그대로 옮겼다. `node apps/web/scripts/snapshot-live-feed.mjs <API> ethereum,solana`.
+- **화면 문구**: 개발 업데이트·체인/프로젝트 화면의 "Avalanche" 고정 문구를 지금 체인 이름으로 바꿨다.
+

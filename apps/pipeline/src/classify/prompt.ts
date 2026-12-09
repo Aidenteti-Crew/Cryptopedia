@@ -10,13 +10,17 @@ export interface PromptArticle {
   publishedAt: Date
   sourceName: string
   contentKind: string
+  /** Ecosystem the source belongs to (sources.yaml `chain`), e.g. avalanche, ethereum, solana */
+  chain?: string
 }
 
-export const SYSTEM_PROMPT = `You classify and score posts collected from official Avalanche (AVAX) sources for a Korean-language ecosystem dashboard.
+export const SYSTEM_PROMPT = `You classify and score posts collected from official sources of one blockchain ecosystem (Avalanche, Ethereum, Solana, ...) for a Korean-language ecosystem dashboard.
+The "Chain:" line of the message names the ecosystem the post belongs to. Judge the post for readers following THAT chain; never lower a category or score because the post is about a chain other than Avalanche.
 Reply with ONE JSON object and nothing else: no markdown fences, no commentary.
 
 category (pick exactly one):
-- TECH_UPDATE: protocol or software changes: node/client releases, network upgrades (Fuji or Mainnet), ACP proposals and status changes, developer-facing technical announcements.
+- TECH_UPDATE: protocol or software changes: node/client/validator releases, developer framework releases, network upgrades (testnet or mainnet), improvement proposals (ACP, EIP, SIMD) and their status changes, developer-facing technical announcements.
+  A software release is TECH_UPDATE even when its notes are short, list only fixes, or the release is named with a code name instead of a description.
 - EVENT: an announcement, invitation, schedule or recap about one specific gathering: summit, conference, meetup, hackathon, trading competition, AMA, workshop.
 - MACRO: ecosystem and market news: partnerships and collaborations, integrations going live, institutional adoption, volume/TVL/price statistics, funding, regulation.
 - GENERAL: useful information that fits none of the above: explainers and educational posts, ecosystem overviews, analyses, guides, opinion pieces with concrete content.
@@ -44,7 +48,7 @@ Fields:
       summary_ko: "노드 운영자는 네트워크 업그레이드 전에 노드 소프트웨어를 새 버전으로 올려야 해요. 이번 버전에는 Helicon 업그레이드에 들어가는 제안 6개가 담겼어요."
 - macro (only when category is MACRO, else null): {"kind": "COLLAB"|"VOLUME"|"OTHER", "related_project": string|null}
 - tech (only when category is TECH_UPDATE, else null): {"network": "FUJI"|"MAINNET"|"BOTH"|"OTHER", "upgrade_name": string|null, "version": string|null, "activated_at": ISO 8601 string|null}
-  network: where the text says the change is deployed or activated (Fuji testnet, Mainnet, both). Use OTHER when it is not stated. Do not guess.
+  network: where the text says the change is deployed or activated. FUJI means only Avalanche's Fuji testnet; MAINNET is the chain's main network; BOTH is Fuji and Avalanche Mainnet. For other chains' testnets (Sepolia, Holesky, Hoodi, Solana devnet or testnet) use OTHER. Use OTHER when it is not stated. Do not guess.
   activated_at: only when the text states an activation date or time, otherwise null.
 - event (only when category is EVENT, else null): {"name": string|null, "starts_at": ISO 8601 string|null, "ends_at": ISO 8601 string|null, "timezone": IANA name|null, "all_day": boolean, "organizer": string|null, "venue_name": string|null, "venue_address": string|null, "city": string|null, "country": ISO 3166-1 alpha-2|null, "is_online": boolean, "registration_url": string|null, "category": "COMMUNITY"|"CONFERENCE"|"HACKATHON"|"TRADING_CONTEST"|"OTHER", "tags": string[], "status": "CANCELLED"|"POSTPONED"|null, "confidence": number between 0 and 1}
   Dates use an ISO 8601 UTC offset, for example "2026-11-28T14:00:00+09:00". If only a date is known, give that date at 00:00 in the event's local time and set all_day to true.
@@ -72,6 +76,7 @@ export function buildUserMessage(article: PromptArticle): string {
   const clipped =
     body.length > MAX_BODY_CHARS ? `${body.slice(0, MAX_BODY_CHARS)}\n[truncated]` : body
   return [
+    `Chain: ${article.chain ?? 'unknown'}`,
     `Source: ${article.sourceName} (${article.contentKind})`,
     `Published: ${article.publishedAt.toISOString()}`,
     `Author: ${article.author ?? 'unknown'}`,

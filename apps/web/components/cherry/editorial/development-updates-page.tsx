@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
+import { useActiveChainName } from './editorial-chain-provider'
 import type { ContentEntry } from '@/lib/cryptopedia-types'
 import {
   CHANGE_LABELS,
@@ -36,6 +37,7 @@ export function DevelopmentUpdatesPage({
   stateKey?: string
 }) {
   const id = useId()
+  const chainName = useActiveChainName()
   const [tab, setTab] = useDiscoveryState<'all' | 'versions'>(`${stateKey}:tab`, 'all')
   const [filters, setFilters] = useDiscoveryState<DevelopmentFilters>(
     `${stateKey}:filters`,
@@ -137,7 +139,7 @@ export function DevelopmentUpdatesPage({
       <DiscoveryHeader
         count={all.length}
         title="개발 업데이트"
-        description="Avalanche 개발 소식과 제품별 릴리스 이력을 확인하세요."
+        description={`${chainName} 개발 소식과 제품별 릴리스 이력을 확인하세요.`}
       />
 
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">

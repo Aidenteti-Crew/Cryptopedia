@@ -12,6 +12,7 @@ import {
 } from '@/lib/development-discovery'
 import { stageBadge } from '@/lib/protocol-stage'
 import { updateContentColor } from './content-colors'
+import { useActiveChainName } from './editorial-chain-provider'
 
 export function StageBadge({ entry }: { entry: ContentEntry }) {
   if (!entry.protocolStage) return null
@@ -31,10 +32,11 @@ export function UpdateBadges({
   showVersion?: boolean
 }) {
   const products = updateProducts(entry)
+  const chainName = useActiveChainName()
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs leading-5">
       <span className="font-medium text-[var(--card-label,var(--editorial-accent))]">
-        {products.map((p) => p.name).join(' · ') || 'Avalanche 생태계'}
+        {products.map((p) => p.name).join(' · ') || `${chainName} 생태계`}
       </span>
       <span aria-hidden="true" className="text-[var(--editorial-faint)]">
         /

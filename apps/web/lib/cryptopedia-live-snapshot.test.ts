@@ -14,16 +14,21 @@ const publicFetch = (async (input: string) => {
 test('API requests map to the checked-in snapshot files', () => {
   assert.equal(
     snapshotFileFor('/api/ecosystem/projects?chain=avalanche&limit=500'),
-    'ecosystem-projects.json'
+    'avalanche/ecosystem-projects.json'
   )
   assert.equal(
     snapshotFileFor('/api/ecosystem/macro?chain=avalanche&limit=4'),
-    'ecosystem-macro.json'
+    'avalanche/ecosystem-macro.json'
   )
   assert.equal(
     snapshotFileFor('/api/events?chain=avalanche&status=past&limit=100'),
-    'events-past.json'
+    'avalanche/events-past.json'
   )
+  assert.equal(
+    snapshotFileFor('/api/ecosystem/updates?chain=solana&sort=latest&limit=100'),
+    'solana/ecosystem-updates.json'
+  )
+  assert.equal(snapshotFileFor('/api/ecosystem/updates?chain=..%2F..%2Fsecret'), null)
   assert.equal(snapshotFileFor('/cryptopedia/hub.json'), null)
 })
 
@@ -37,4 +42,21 @@ test('without an API server every LIVE screen loads from the snapshot', async ()
   const home = await repository.getEcosystem('avalanche')
   // 홈은 소식마다 limit=4 만큼만 받는다
   assert.ok(home.latest.length > 0 && home.latest.length <= 12)
+})
+
+test('Ethereum and Solana have their own snapshot with release updates', async () => {
+  const repository = createCryptopediaRepository(createSnapshotFetch(publicFetch), '')
+  // 다른 체인의 소식이 섞이지 않는다 — 소스(sources.yaml)로 확인
+  const sources: Record<string, RegExp> = {
+    ethereum: /^(Geth|Lighthouse) Releases$/,
+    solana: /^(Agave|Firedancer|Anchor) Releases$/,
+  }
+  for (const [chain, from] of Object.entries(sources)) {
+    const updates = await repository.getUpdates(chain)
+    assert.ok(updates.length > 0, chain)
+    const raw = JSON.parse(
+      readFileSync(new URL(`../public/cryptopedia/live/${chain}/ecosystem-updates.json`, import.meta.url), 'utf8')
+    ) as { items: { sourceName: string }[] }
+    for (const item of raw.items) assert.match(item.sourceName, from, chain)
+  }
 })

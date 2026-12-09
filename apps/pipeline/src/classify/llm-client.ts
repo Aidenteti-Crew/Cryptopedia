@@ -8,6 +8,8 @@ export interface LlmConfig {
   baseUrl: string
   apiKey: string
   model: string
+  /** Optional `reasoning_effort` (low | medium | high) for reasoning models. Unset = not sent. */
+  reasoningEffort?: string
 }
 
 // Errors that retrying cannot fix (bad key, unknown model). The classify run stops on these
@@ -26,11 +28,15 @@ export function llmConfigFromEnv(env: NodeJS.ProcessEnv = process.env): LlmConfi
     ),
     apiKey,
     model,
+    ...(env.LLM_REASONING_EFFORT?.trim() ? { reasoningEffort: env.LLM_REASONING_EFFORT.trim() } : {}),
   }
 }
 
 interface ChatCompletion {
-  choices?: { message?: { content?: string | null; reasoning_content?: string | null } }[]
+  choices?: {
+    finish_reason?: string | null
+    message?: { content?: string | null; reasoning_content?: string | null }
+  }[]
 }
 
 const REQUEST_TIMEOUT_MS = 180_000
@@ -69,6 +75,7 @@ export class OpenAiCompatibleClient implements LlmClient {
             ],
             temperature: 0,
             max_tokens: MAX_TOKENS,
+            ...(this.config.reasoningEffort ? { reasoning_effort: this.config.reasoningEffort } : {}),
           }),
           signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         })
@@ -94,7 +101,15 @@ export class OpenAiCompatibleClient implements LlmClient {
       }
 
       const payload = (await response.json()) as ChatCompletion
-      const message = payload.choices?.[0]?.message
+      const choice = payload.choices?.[0]
+      const message = choice?.message
+      // A reasoning model that hits max_tokens while still thinking has no answer: its
+      // reasoning_content is half-written thoughts, not the reply. Same input fails the same way.
+      if (!message?.content?.trim() && choice?.finish_reason === 'length') {
+        throw new Error(
+          `LLM ran out of tokens (${MAX_TOKENS}) before answering: set LLM_REASONING_EFFORT=low or use a non-reasoning model`
+        )
+      }
       const text = message?.content?.trim() || message?.reasoning_content?.trim()
       if (!text) {
         lastError = 'LLM returned an empty response'

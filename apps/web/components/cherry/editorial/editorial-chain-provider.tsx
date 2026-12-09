@@ -29,3 +29,8 @@ export function useEditorialChain() {
   if (!context) throw new Error('Editorial pages must be inside EditorialChainProvider')
   return context
 }
+
+/* 화면 문구에 넣을 지금 체인 이름 — 공급자 밖(단독 렌더 테스트)에서는 기본 컬렉션 Avalanche */
+export function useActiveChainName(): string {
+  return useContext(EditorialChainContext)?.activeChain.name ?? 'Avalanche'
+}

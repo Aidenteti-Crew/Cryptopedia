@@ -1,19 +1,29 @@
 /* API 서버 없이 배포할 때(NEXT_PUBLIC_API_URL 미설정) LIVE 화면이 읽는 굳힌 응답.
-   API 요청 주소(/api/ecosystem/…, /api/events?status=…)를 public/cryptopedia/live/*.json 으로 바꿔 읽고,
+   API 요청 주소(/api/ecosystem/…?chain=…, /api/events?status=…)를 public/cryptopedia/live/<체인>/*.json 으로 바꿔 읽고,
    limit 만큼 잘라 한 페이지로 돌려준다. 파일은 scripts/snapshot-live-feed.mjs 로 만든다.
    API 와 같은 모양의 응답이라 cryptopedia-data.ts 의 검증·화면 코드는 그대로 쓴다. */
 
 export const LIVE_SNAPSHOT_DIR = '/cryptopedia/live'
 
-export function snapshotFileFor(url: string): string | null {
-  const parsed = new URL(url, 'http://snapshot.local')
-  if (!parsed.pathname.startsWith('/api/')) return null
-  const path = parsed.pathname.slice('/api/'.length)
+const DEFAULT_CHAIN = 'avalanche'
+
+function fileName(path: string, params: URLSearchParams): string | null {
   if (path === 'ecosystem/projects') return 'ecosystem-projects.json'
   if (path === 'ecosystem/macro') return 'ecosystem-macro.json'
   if (path === 'ecosystem/updates') return 'ecosystem-updates.json'
-  if (path === 'events') return `events-${parsed.searchParams.get('status') ?? 'upcoming'}.json`
+  if (path === 'events') return `events-${params.get('status') ?? 'upcoming'}.json`
   return null
+}
+
+/* 체인마다 폴더 하나 — 체인 id 는 소문자·숫자·하이픈만 받는다 (경로 밖으로 나가지 않게) */
+export function snapshotFileFor(url: string): string | null {
+  const parsed = new URL(url, 'http://snapshot.local')
+  if (!parsed.pathname.startsWith('/api/')) return null
+  const file = fileName(parsed.pathname.slice('/api/'.length), parsed.searchParams)
+  if (!file) return null
+  const chain = parsed.searchParams.get('chain') ?? DEFAULT_CHAIN
+  if (!/^[a-z0-9-]+$/.test(chain)) return null
+  return `${chain}/${file}`
 }
 
 export function createSnapshotFetch(fetchImpl: typeof fetch = fetch): typeof fetch {
