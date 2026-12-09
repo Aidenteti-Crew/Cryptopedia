@@ -3,12 +3,15 @@ import type { Metadata } from 'next'
 import articles from '@/public/cryptopedia/articles.json'
 import books from '@/public/cryptopedia/books.json'
 import hub from '@/public/cryptopedia/hub.json'
+import ontology from '@/public/cryptopedia/ontology.json'
 import { CHAPTER_NAV } from './cryptopedia-taxonomy'
 
+// 개념은 hub.json 문구가 먼저, 온톨로지에만 있는 개념은 그 뒤 (lib/ontology-hub.ts 와 같은 우선순위)
 const hubEntries: { id: string; title: string; summary: string }[] = [
   ...hub.projects,
   ...hub.resources,
   ...hub.concepts,
+  ...ontology.concepts,
   ...hub.skills,
   ...hub.cases,
 ]

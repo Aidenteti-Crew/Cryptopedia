@@ -52,6 +52,19 @@ const sourceSchema = z.object({
     .optional(),
   reviewNote: z.string().min(1).optional(),
 })
+const variantSchema = z.object({
+  conceptId: id,
+  /** 네트워크(avalanche · ethereum · solana …) 또는 계열(evm · svm · move) */
+  network: id,
+  /** false = 이 체인에는 대응하는 개념이 없다 */
+  hasEquivalent: z.boolean(),
+  localName: z.string().nullable().default(null),
+  summary: z.string().min(1),
+  description: z.string().nullable().default(null),
+  contentStatus: z.enum(['DRAFT', 'REVIEWED']).optional(),
+})
+export type HubVariant = z.infer<typeof variantSchema>
+
 export const hubSchema = z
   .object({
     version: z.literal(1),
@@ -84,6 +97,8 @@ export const hubSchema = z
     concepts: z.array(
       z.object({
         ...base,
+        /** 온톨로지에서 새로 온 개념은 아직 출처가 없을 수 있다 — 화면은 출처 목록을 비워 둔다 */
+        sourceIds: ids,
         body: z.string(),
         relations: z.array(relations),
         resourceIds: ids,
@@ -144,6 +159,8 @@ export const hubSchema = z
         impacts: z.array(z.object({ id, reason: z.string().min(1) })).min(1),
       })
     ),
+    /** 체인별 차이 — 공통 개념이 이 체인(또는 계열)에서 어떻게 다른지. ontology.json 의 variants */
+    variants: z.array(variantSchema).default([]),
   })
   .superRefine((data, context) => {
     const groups = ['projects', 'resources', 'concepts', 'skills', 'cases', 'updates'] as const
@@ -218,7 +235,27 @@ export type HubSkill = HubData['skills'][number]
 export type HubCase = HubData['cases'][number]
 
 // EVM support is explicit; a shared tool is never assumed to work on every chain.
-const EVM_CHAINS = new Set(['avalanche'])
+const EVM_CHAINS = new Set(['avalanche', 'ethereum'])
+
+/* 체인이 속한 계열 — ontology.json networks.families 와 같게 (ontology-hub.test 가 확인) */
+export const CHAIN_FAMILIES: Record<string, string[]> = {
+  avalanche: ['evm'],
+  ethereum: ['evm'],
+  solana: ['svm'],
+  sui: ['move'],
+}
+
+/* 개념마다 이 체인에 맞는 차이 하나 — 네트워크 전용이 계열 것보다 우선 (가장 구체적인 것 하나) */
+export function variantsForChain(variants: HubVariant[], chainId: string): HubVariant[] {
+  const families = CHAIN_FAMILIES[chainId] ?? []
+  const chosen = new Map<string, HubVariant>()
+  for (const variant of variants) {
+    if (variant.network === chainId) chosen.set(variant.conceptId, variant)
+    else if (families.includes(variant.network) && !chosen.has(variant.conceptId))
+      chosen.set(variant.conceptId, variant)
+  }
+  return [...chosen.values()]
+}
 export function appliesToChain(scope: ContentScope, chainId: string): boolean {
   if (scope.kind === 'CHAIN') return scope.chainIds.includes(chainId)
   if (scope.chainIds.length > 0 && !scope.chainIds.includes(chainId)) return false
@@ -289,6 +326,9 @@ export function filterHubForChain(data: HubData, chainId: string): HubData {
     updates: filtered.updates
       .map((item) => ({ ...item, impacts: item.impacts.filter((impact) => ids.has(impact.id)) }))
       .filter((item) => item.impacts.length > 0),
+    variants: variantsForChain(data.variants, chainId).filter((variant) =>
+      ids.has(variant.conceptId)
+    ),
   }
 }
 

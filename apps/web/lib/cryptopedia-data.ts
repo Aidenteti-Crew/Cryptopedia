@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { filterHubForChain, hubSchema, type HubData } from './cryptopedia-hub'
+import { hubFromOntology } from './ontology-hub'
 
 import {
   articleDetailSchema,
@@ -105,10 +106,29 @@ function sortEvents(feed: EventFeedResponse): EventFeedResponse {
 export function createStaticCryptopediaRepository(
   fetchImpl: typeof fetch = fetch
 ): CryptopediaRepository {
+  /* 학습 데이터 = ontology.json(개념 · 관계 · 체인별 차이 · 케이스 · 자료 · 스킬) + hub.json(학습자용 문구 ·
+     프로젝트 · 업데이트). 한 번 만들어 두고 체인마다 거른다 (lib/ontology-hub.ts) */
+  let fullHub: Promise<HubData> | null = null
+  const loadFullHub = () => {
+    fullHub ??= Promise.all([
+      loadJson(fetchImpl, '/cryptopedia/hub.json', hubSchema),
+      loadJson(fetchImpl, '/cryptopedia/ontology.json', z.unknown()),
+    ]).then(([legacy, ontology]) => {
+      try {
+        return hubFromOntology(ontology, legacy)
+      } catch (error) {
+        throw new CryptopediaDataError('validation', 'Invalid /cryptopedia/ontology.json', error)
+      }
+    })
+    fullHub.catch(() => {
+      fullHub = null // 실패하면 다음에 다시 읽는다
+    })
+    return fullHub
+  }
+
   return {
     async getHub(chainId) {
-      const data = await loadJson(fetchImpl, '/cryptopedia/hub.json', hubSchema)
-      return filterHubForChain(data, chainId)
+      return filterHubForChain(await loadFullHub(), chainId)
     },
     getChains() {
       return loadJson(fetchImpl, '/cryptopedia/chains.json', chainCollectionPageSchema)

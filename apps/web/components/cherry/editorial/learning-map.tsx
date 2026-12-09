@@ -285,6 +285,8 @@ export function LearningMap({
             const a = layout.nodes.get(edge.from)!
             const b = layout.nodes.get(edge.to)!
             const on = edgeOn(edge.from, edge.to)
+            // 관련 개념 점선은 고른 개념에 닿을 때만 — 개념이 많아지면 점선이 지도를 덮는다 (63개, 12/09)
+            if (edge.kind === 'related' && !on) return null
             return (
               <path
                 key={`${edge.from}-${edge.to}`}

@@ -28,6 +28,21 @@ const SCOPE_NOTE = {
   CHAIN: '이 체인에만 해당하는 개념이에요.',
 } as const
 
+/* 초안 · 검토 상태 표시 — 베타 런칭 동안 끈다 (12/09 결정). 체인 담당자 검토 페이지가 생기면 다시 켠다 */
+const SHOW_CONTENT_STATUS = false
+
+/* 체인별 차이 상자의 제목 — ontology.json networks */
+const NETWORK_LABELS: Record<string, string> = {
+  avalanche: 'Avalanche',
+  ethereum: 'Ethereum',
+  solana: 'Solana',
+  sui: 'Sui',
+  cosmos: 'Cosmos',
+  evm: 'EVM 체인',
+  svm: 'SVM 체인',
+  move: 'Move 체인',
+}
+
 const SECTION_LABEL = 'text-xs font-semibold tracking-[0.14em] text-[var(--editorial-muted)]'
 const PILL = 'inline-flex items-center border px-2.5 py-1 text-xs'
 
@@ -90,7 +105,9 @@ export function ConceptArticle({
     }
     return walk(concept.id)
   })()
-  const draft = concept.contentStatus === 'DRAFT'
+  // 베타 런칭 동안 초안 표시를 숨긴다 — contentStatus 는 데이터에 그대로 둔다 (체인 담당자 검토 페이지에서 쓸 값)
+  const draft = SHOW_CONTENT_STATUS && concept.contentStatus === 'DRAFT'
+  const variant = data.variants.find((item) => item.conceptId === concept.id) ?? null
   const now = () => new Date().toISOString()
 
   const portalRoot = typeof document === 'undefined'
@@ -286,6 +303,36 @@ export function ConceptArticle({
             )}
           </section>
 
+          {variant && (
+            <section
+              aria-labelledby="concept-variant"
+              className="mt-12 border-l-2 border-[var(--editorial-accent)] bg-[var(--editorial-surface)] px-5 py-5 sm:px-6"
+            >
+              <h2 id="concept-variant" className={SECTION_LABEL}>
+                {NETWORK_LABELS[variant.network] ?? variant.network}에서는
+              </h2>
+              {variant.hasEquivalent ? (
+                variant.localName && (
+                  <p className="mt-4 text-lg font-semibold text-[var(--editorial-strong)]">
+                    {variant.localName}
+                  </p>
+                )
+              ) : (
+                <p className="mt-4 text-sm font-semibold text-[var(--editorial-muted)]">
+                  이 체인에는 같은 개념이 따로 없어요
+                </p>
+              )}
+              <p className="mt-2 text-[17px] leading-8 text-[var(--editorial-ink)]">
+                {variant.summary}
+              </p>
+              {variant.description && (
+                <p className="mt-3 text-[15px] leading-7 text-[var(--editorial-muted)]">
+                  {variant.description}
+                </p>
+              )}
+            </section>
+          )}
+
           <section aria-labelledby="concept-status" className="mt-12">
             <h2 id="concept-status" className={SECTION_LABEL}>
               지금 상태
@@ -302,17 +349,21 @@ export function ConceptArticle({
                       ? '확인 날짜는 출처마다 오른쪽 근거 목록에 있어요.'
                       : '확인 날짜가 기록되지 않았어요.',
                 ],
-                [
-                  '내용 상태',
-                  draft
-                    ? '체이너리 초안'
-                    : concept.contentStatus === 'REVIEWED'
-                      ? '검토 완료'
-                      : '원문 요약',
-                  draft
-                    ? '출처의 문장을 다시 정리했어요. 사람이 검토하기 전이에요.'
-                    : '공식 출처를 바탕으로 정리했어요.',
-                ],
+                ...(SHOW_CONTENT_STATUS
+                  ? [
+                      [
+                        '내용 상태',
+                        draft
+                          ? '체이너리 초안'
+                          : concept.contentStatus === 'REVIEWED'
+                            ? '검토 완료'
+                            : '원문 요약',
+                        draft
+                          ? '출처의 문장을 다시 정리했어요. 사람이 검토하기 전이에요.'
+                          : '공식 출처를 바탕으로 정리했어요.',
+                      ],
+                    ]
+                  : []),
                 [
                   '학습 지도',
                   depth === 0 ? '출발 개념' : `${depth}단계`,

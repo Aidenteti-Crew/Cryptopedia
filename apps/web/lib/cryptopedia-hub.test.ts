@@ -53,12 +53,19 @@ test('combines chain and common knowledge without treating official origin as ch
 
 test('loads the selected chain through the repository and validates data before use', async () => {
   const requested: string[] = []
+  const ontology = readFileSync(new URL('../public/cryptopedia/ontology.json', import.meta.url), 'utf8')
   const repository = createStaticCryptopediaRepository((async (url) => {
     requested.push(String(url))
-    return new Response(JSON.stringify(raw))
+    return new Response(String(url).endsWith('ontology.json') ? ontology : JSON.stringify(raw))
   }) as typeof fetch)
   assert.equal((await repository.getHub('avalanche')).cases.length, 4)
-  assert.deepEqual(requested, ['/cryptopedia/hub.json'])
+  // 학습 데이터는 hub.json + ontology.json 을 한 번만 읽고 체인마다 거른다
+  await repository.getHub('solana')
+  assert.deepEqual(requested.sort(), ['/cryptopedia/hub.json', '/cryptopedia/ontology.json'])
+
+  const broken = createStaticCryptopediaRepository((async (url) =>
+    new Response(String(url).endsWith('ontology.json') ? '{"version":2}' : JSON.stringify(raw))) as typeof fetch)
+  await assert.rejects(broken.getHub('avalanche'), /Invalid \/cryptopedia\/ontology.json/)
 })
 
 test('all navigation targets and connected items resolve to their intended parent', () => {

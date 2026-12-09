@@ -145,5 +145,32 @@ test('a concept page reads lede, prerequisites, cited points, status and audienc
   assert.match(html, /검증자는 합의에 참여하는 주체라서/)
   assert.match(html, /href="#concept-source-2"/)
   assert.match(html, /id="concept-source-2"/)
-  assert.match(html, /체이너리 초안 · 검토 중/)
+  // 베타 런칭 동안 초안 표시는 숨긴다 (contentStatus 는 데이터에 남는다)
+  assert.equal(data.concepts.find((item) => item.id === 'concept-validator')?.contentStatus, 'DRAFT')
+  assert.doesNotMatch(html, /체이너리 초안|검토 중|내용 상태/)
+})
+
+test('a concept page shows how the chosen chain differs, and nothing when it does not', () => {
+  const withVariant = {
+    ...data,
+    variants: [
+      {
+        conceptId: 'concept-validator',
+        network: 'solana',
+        hasEquivalent: true,
+        localName: 'Solana 검증자',
+        summary: '지분을 위임받아 리더 일정에 따라 블록을 만든다.',
+        description: null,
+      },
+    ],
+  }
+  const html = renderToStaticMarkup(
+    <HubDetailPage id="concept-validator" data={withVariant} onOpen={noop} onOpenInGraph={noop} />
+  )
+  assert.match(html, /Solana에서는/)
+  assert.match(html, /Solana 검증자/)
+  const plain = renderToStaticMarkup(
+    <HubDetailPage id="concept-validator" data={{ ...data, variants: [] }} onOpen={noop} onOpenInGraph={noop} />
+  )
+  assert.doesNotMatch(plain, /에서는<\/h2>/)
 })
