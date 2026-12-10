@@ -82,6 +82,7 @@ describe('classifyArticle', () => {
       upgrade_name: null,
       version: 'v1',
       activated_at: null,
+      what_changed: [],
     })
   })
 

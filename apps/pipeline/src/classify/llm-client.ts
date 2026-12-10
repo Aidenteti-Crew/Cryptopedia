@@ -8,6 +8,9 @@ export interface LlmConfig {
   baseUrl: string
   apiKey: string
   model: string
+  // Sent as reasoning_effort when set. Reasoning models (glm-5.3-flash on NVIDIA) can spend the
+  // whole token budget thinking and return no answer; "low" keeps them to a short answer.
+  reasoningEffort?: 'low' | 'medium' | 'high'
 }
 
 // Errors that retrying cannot fix (bad key, unknown model). The classify run stops on these
@@ -26,7 +29,15 @@ export function llmConfigFromEnv(env: NodeJS.ProcessEnv = process.env): LlmConfi
     ),
     apiKey,
     model,
+    ...reasoningEffortFromEnv(env.LLM_REASONING_EFFORT),
   }
+}
+
+function reasoningEffortFromEnv(value: string | undefined): Pick<LlmConfig, 'reasoningEffort'> {
+  const effort = value?.trim().toLowerCase()
+  if (!effort) return {}
+  if (effort === 'low' || effort === 'medium' || effort === 'high') return { reasoningEffort: effort }
+  throw new Error('LLM_REASONING_EFFORT must be low, medium or high')
 }
 
 interface ChatCompletion {
@@ -69,6 +80,7 @@ export class OpenAiCompatibleClient implements LlmClient {
             ],
             temperature: 0,
             max_tokens: MAX_TOKENS,
+            ...(this.config.reasoningEffort ? { reasoning_effort: this.config.reasoningEffort } : {}),
           }),
           signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         })

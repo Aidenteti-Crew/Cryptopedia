@@ -41,6 +41,18 @@ describe('OpenAiCompatibleClient', () => {
       { role: 'user', content: 'user' },
     ])
     expect(body.response_format).toBeUndefined()
+    expect(body.reasoning_effort).toBeUndefined()
+  })
+
+  it('asks for the configured reasoning effort', async () => {
+    const fetchFn = vi.fn(async () => reply('{}'))
+    const llm = new OpenAiCompatibleClient(
+      { baseUrl: 'https://llm.test/v1', apiKey: 'k', model: 'm', reasoningEffort: 'low' },
+      fetchFn as unknown as typeof fetch
+    )
+    await llm.complete('sys', 'user')
+    const [, init] = fetchFn.mock.calls[0] as unknown as [string, RequestInit]
+    expect(JSON.parse(String(init.body)).reasoning_effort).toBe('low')
   })
 
   it('falls back to reasoning_content when content is null', async () => {
@@ -107,5 +119,12 @@ describe('llmConfigFromEnv', () => {
     expect(
       llmConfigFromEnv({ LLM_API_KEY: 'k', LLM_MODEL: 'm', LLM_BASE_URL: 'https://x/v1/' }).baseUrl
     ).toBe('https://x/v1')
+  })
+
+  it('reads LLM_REASONING_EFFORT and refuses unknown values', () => {
+    const base = { LLM_API_KEY: 'k', LLM_MODEL: 'm' }
+    expect(llmConfigFromEnv(base).reasoningEffort).toBeUndefined()
+    expect(llmConfigFromEnv({ ...base, LLM_REASONING_EFFORT: ' Low ' }).reasoningEffort).toBe('low')
+    expect(() => llmConfigFromEnv({ ...base, LLM_REASONING_EFFORT: 'none' })).toThrow('LLM_REASONING_EFFORT')
   })
 })
