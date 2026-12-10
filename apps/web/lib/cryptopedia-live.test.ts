@@ -108,7 +108,7 @@ test('ecosystem subpages request live chain-scoped feeds', async () => {
       'https://api.example.org/api/ecosystem/projects?chain=avalanche&limit=500',
       'https://api.example.org/api/ecosystem/macro?chain=avalanche&sort=latest&limit=100',
       'https://api.example.org/api/ecosystem/updates?chain=avalanche&sort=latest&limit=100',
-      'https://api.example.org/api/events?chain=avalanche&status=past&limit=100',
+      'https://api.example.org/api/events?scope=avalanche&status=past&limit=100',
     ].sort()
   )
 })
@@ -128,10 +128,23 @@ test('event overview requests every status so old past events cannot hide upcomi
     paths.sort(),
     ['upcoming', 'ongoing', 'past', 'cancelled', 'postponed']
       .map(
-        (status) => `https://api.example.org/api/events?chain=avalanche&status=${status}&limit=100`
+        (status) => `https://api.example.org/api/events?scope=avalanche&status=${status}&limit=100`
       )
       .sort()
   )
+})
+
+test('the all-chains event calendar asks the API for scope=all', async () => {
+  const paths: string[] = []
+  const fetcher = (async (input: string) => {
+    paths.push(input)
+    return Response.json({ items: [], nextCursor: null, generatedAt: '2026-12-10T00:00:00Z' })
+  }) as typeof fetch
+
+  await createCryptopediaRepository(fetcher, 'https://api.example.org').getEvents('all')
+  // The API reads chain=all as a chain named "all" and returns nothing; only scope=all means every feed.
+  assert.ok(paths.length > 0)
+  assert.ok(paths.every((path) => path.includes('/api/events?scope=all&')))
 })
 
 test('update search receives every page, including releases beyond the first hundred', async () => {
