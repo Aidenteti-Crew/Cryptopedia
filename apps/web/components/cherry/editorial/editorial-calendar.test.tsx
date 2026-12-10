@@ -41,3 +41,25 @@ test('multi-day events mark every included day across a month boundary', () => {
   assert.match(html, /aria-label="10월 2일, 1건, Conference"/)
   assert.match(html, /aria-label="10월 3일, 0건"/)
 })
+
+test('a day whose events are all over is marked past and faded; one still ahead is drawn first', () => {
+  const html = renderToStaticMarkup(
+    <EditorialCalendar
+      {...props}
+      items={[
+        { id: 'old', title: 'Old meetup', day: '2026-10-06', past: true },
+        { id: 'gone', title: 'Gone workshop', day: '2026-10-07', past: true },
+        { id: 'next', title: 'Next meetup', day: '2026-10-07' },
+      ]}
+    />
+  )
+  const cell = (label: string) =>
+    html.match(new RegExp(`<button[^>]*aria-label="${label}[^"]*"[^>]*>[\\s\\S]*?</button>`))?.[0] ?? ''
+  const pastDay = cell('10월 6일, 1건, 지난 행사')
+  assert.match(pastDay, /data-past="true"/)
+  assert.match(pastDay, /opacity-45/)
+  const mixedDay = cell('10월 7일, 2건, Next meetup, Gone workshop')
+  assert.ok(mixedDay)
+  assert.doesNotMatch(mixedDay, /data-past|opacity-45/)
+  assert.match(mixedDay, />Next meetup<\/span>/)
+})

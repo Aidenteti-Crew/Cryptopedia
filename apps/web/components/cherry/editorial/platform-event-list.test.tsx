@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import type { EventEntry } from '@/lib/cryptopedia-types'
 import { groupPlatformEvents } from '@/lib/platform-events'
 
-import { PlatformEventList } from './platform-event-list'
+import { PlatformEventCard, PlatformEventList } from './platform-event-list'
 
 const NOW = new Date('2026-11-09T03:00:00Z')
 
@@ -80,4 +80,21 @@ test('every card carries a heart that sits above the card link and starts unsave
     assert.match(heart, /aria-pressed="false"/)
     assert.match(heart, /relative z-10/)
   }
+})
+
+test('a past event card in the calendar says it ended, is faded and links to the source, not sign-up', () => {
+  const html = renderToStaticMarkup(
+    <PlatformEventCard
+      event={event({
+        status: 'PAST',
+        registrationUrl: 'https://event-us.kr/m/1',
+        sourceUrl: 'https://luma.com/run',
+      })}
+    />
+  )
+  assert.match(html, /data-past="true"/)
+  assert.match(html, /opacity-60/)
+  assert.match(html, / · 종료/)
+  assert.doesNotMatch(html, /공식 페이지에서 신청/)
+  assert.match(html, /원문 보기/)
 })
