@@ -21,7 +21,7 @@ test('API requests map to the checked-in snapshot files', () => {
     'ecosystem-macro.json'
   )
   assert.equal(
-    snapshotFileFor('/api/events?chain=avalanche&status=past&limit=100'),
+    snapshotFileFor('/api/events?scope=avalanche&status=past&limit=100'),
     'events-past.json'
   )
   assert.equal(snapshotFileFor('/cryptopedia/hub.json'), null)
