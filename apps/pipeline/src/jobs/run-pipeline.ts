@@ -125,7 +125,9 @@ export async function runPipeline(
           })
           break
         }
-        case 'LUMA_ICS': {
+        case 'LUMA_ICS':
+        case 'LUMA_DISCOVER':
+        case 'TOKENPOST_EVENTS': {
           const result = await lumaRunner(query, source)
           summaries.push({
             sourceName: source.sourceName,

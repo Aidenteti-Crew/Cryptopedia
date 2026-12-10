@@ -176,3 +176,71 @@ export async function absorbDuplicateEvents(query: QueryFn, chain: string): Prom
   }
   return absorbed
 }
+
+// Luma pages live at both luma.com and lu.ma; compare them as one address.
+function lumaAddresses(url: string | null): string[] {
+  const slug = url && /^https:\/\/(?:lu\.ma|luma\.com)\/([^/?#]+)/.exec(url)?.[1]
+  return slug ? [`https://luma.com/${slug}`, `https://lu.ma/${slug}`] : []
+}
+
+// A listing from an event board (TokenPost) that a Luma calendar already holds, in any feed: it
+// links to the same Luma page, or starts at the same time under a matching title. The calendar
+// row is the one shown; the board's row is not stored.
+export async function findCalendarDuplicate(
+  query: QueryFn,
+  event: EventTiming & { title: string; registrationUrl: string | null; sourceUrl: string | null }
+): Promise<string | null> {
+  const start = new Date(event.startsAt)
+  const urls = [...lumaAddresses(event.registrationUrl), ...lumaAddresses(event.sourceUrl)]
+  const result = await query(
+    `SELECT id, title, starts_at, all_day, timezone, source_url FROM content.chain_event
+      WHERE revoked_at IS NULL AND event_key LIKE 'luma-%'
+        AND (source_url = ANY($1::text[]) OR starts_at BETWEEN $2::timestamptz AND $3::timestamptz)`,
+    [
+      urls,
+      new Date(start.getTime() - SAME_EVENT_SEARCH_MS),
+      new Date(start.getTime() + SAME_EVENT_SEARCH_MS),
+    ]
+  )
+  const match = result.rows.find(
+    (r) =>
+      urls.includes(String(r.source_url)) ||
+      (startsMatch(event, {
+        startsAt: r.starts_at as Date | string,
+        allDay: Boolean(r.all_day),
+        timezone: (r.timezone as string | null) ?? null,
+      }) &&
+        titlesMatch(String(r.title), event.title))
+  )
+  return match ? String(match.id) : null
+}
+
+// Board rows stored before the calendar listed the same event are folded into the calendar row
+// once it does: the board page becomes one of its sources and the board row is revoked.
+export async function absorbBoardDuplicates(query: QueryFn): Promise<number> {
+  const result = await query(
+    `SELECT id, title, starts_at, all_day, timezone, source_url, registration_url
+       FROM content.chain_event
+      WHERE revoked_at IS NULL AND event_key LIKE 'tokenpost-%'`,
+    []
+  )
+  let absorbed = 0
+  for (const row of result.rows) {
+    const match = await findCalendarDuplicate(query, {
+      startsAt: row.starts_at as Date | string,
+      allDay: Boolean(row.all_day),
+      timezone: (row.timezone as string | null) ?? null,
+      title: String(row.title),
+      registrationUrl: (row.registration_url as string | null) ?? null,
+      sourceUrl: (row.source_url as string | null) ?? null,
+    })
+    if (!match) continue
+    if (row.source_url) await linkEventSource(query, match, null, String(row.source_url))
+    await query(
+      `UPDATE content.chain_event SET revoked_at = now() WHERE id = $1 AND revoked_at IS NULL`,
+      [row.id]
+    )
+    absorbed++
+  }
+  return absorbed
+}

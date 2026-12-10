@@ -22,6 +22,8 @@ export const SOURCE_ADAPTERS = [
   'GITHUB_DIRECTORY',
   'APIFY',
   'LUMA_ICS',
+  'LUMA_DISCOVER',
+  'TOKENPOST_EVENTS',
   'DISCOURSE_API',
   'CRAWL4AI',
   'X_API',
@@ -66,6 +68,14 @@ export interface ApifyLocation {
 
 export interface LumaLocation {
   calendarId: string
+}
+
+// A Luma discover category searched around a point, kept to one country (crypto near Seoul).
+export interface LumaDiscoverLocation {
+  categoryId: string
+  latitude: number
+  longitude: number
+  countryCode: string
 }
 
 // Where things are on a server-rendered notice board. A selector ending in "@attr" reads that
@@ -116,6 +126,7 @@ export interface SourceConfig {
   github?: GithubMarkdownLocation
   apify?: ApifyLocation
   luma?: LumaLocation
+  lumaDiscover?: LumaDiscoverLocation
   board?: BoardLayout
   keywords?: KeywordFilter
 }
@@ -159,6 +170,14 @@ const SourceEntrySchema = z
       })
       .optional(),
     luma: z.object({ calendar_id: z.string().regex(/^cal-[A-Za-z0-9]+$/) }).optional(),
+    luma_discover: z
+      .object({
+        category_id: z.string().regex(/^cat-[A-Za-z0-9-]+$/),
+        latitude: z.number().min(-90).max(90),
+        longitude: z.number().min(-180).max(180),
+        country_code: z.string().regex(/^[A-Z]{2}$/),
+      })
+      .optional(),
     apify: z
       .object({
         actor: z.string().min(1),
@@ -221,6 +240,13 @@ const SourceEntrySchema = z
         message: 'luma {calendar_id} is required for adapter LUMA_ICS',
       })
     }
+    if (entry.adapter === 'LUMA_DISCOVER' && !entry.luma_discover) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['luma_discover'],
+        message: 'luma_discover {category_id, latitude, longitude, country_code} is required for adapter LUMA_DISCOVER',
+      })
+    }
     if (entry.adapter === 'HTML_BOARD' && !entry.board) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -272,6 +298,12 @@ function toSourceConfig(raw: z.infer<typeof SourceEntrySchema>): SourceConfig {
     minIntervalHours: raw.min_interval_hours,
     github: raw.github,
     luma: raw.luma && { calendarId: raw.luma.calendar_id },
+    lumaDiscover: raw.luma_discover && {
+      categoryId: raw.luma_discover.category_id,
+      latitude: raw.luma_discover.latitude,
+      longitude: raw.luma_discover.longitude,
+      countryCode: raw.luma_discover.country_code,
+    },
     apify: raw.apify && {
       actor: raw.apify.actor,
       input: raw.apify.input,
