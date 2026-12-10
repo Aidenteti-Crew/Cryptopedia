@@ -35,19 +35,24 @@ export function PlatformEventCard({ event }: { event: EventEntry }) {
   const scope = scopeLabel(event)
   const location = eventLocation(event)
   const signUp = signUpUrl(event)
+  const past = event.status === 'PAST'
   const link =
-    signUp && event.status !== 'POSTPONED'
+    signUp && event.status !== 'POSTPONED' && !past
       ? { href: signUp, label: '공식 페이지에서 신청' }
       : event.sourceUrl
         ? { href: event.sourceUrl, label: '원문 보기' }
         : null
   return (
-    <article className="relative flex gap-4 border border-[var(--editorial-line)] bg-[var(--editorial-wash)] p-5 hover:border-[var(--editorial-accent)]">
+    <article
+      data-past={past || undefined}
+      className={`relative flex gap-4 border border-[var(--editorial-line)] bg-[var(--editorial-wash)] p-5 hover:border-[var(--editorial-accent)] ${past ? 'opacity-60' : ''}`}
+    >
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
           <p className="text-sm tabular-nums text-[var(--editorial-muted)]">
             {event.allDay ? '종일' : time.format(new Date(event.startsAt))}
             {event.status === 'POSTPONED' && ' · 연기됨'}
+            {past && ' · 종료'}
           </p>
           <EventBookmarkButton
             saved={bookmarks.has(event.id)}

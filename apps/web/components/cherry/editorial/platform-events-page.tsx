@@ -9,6 +9,7 @@ import { cryptopediaRepository } from '@/lib/cryptopedia-repository'
 import { calendarDay } from '@/lib/editorial-discovery'
 import { useEventBookmarks } from '@/lib/event-bookmarks'
 import {
+  calendarEvents,
   chainOptions,
   eventHref,
   eventsOnDay,
@@ -59,12 +60,15 @@ export function PlatformEventsPage() {
 
   const allEvents = state.status === 'ready' ? state.events : null
   const listed = useMemo(() => (allEvents ? listedEvents(allEvents) : []), [allEvents])
-  const options = useMemo(() => chainOptions(listed), [listed])
+  // The calendar also draws past events (faded); the list keeps only those not yet over.
+  const inCalendar = useMemo(() => (allEvents ? calendarEvents(allEvents) : []), [allEvents])
+  const pool = view === 'calendar' ? inCalendar : listed
+  const options = useMemo(() => chainOptions(pool), [pool])
   const savedIds = useMemo(() => new Set(bookmarks.ids), [bookmarks.ids])
-  const savedCount = listed.filter((event) => savedIds.has(event.id)).length
+  const savedCount = pool.filter((event) => savedIds.has(event.id)).length
   const shown = useMemo(
-    () => filterPlatformEvents(listed, { chains, savedIds: savedOnly ? savedIds : null }),
-    [listed, chains, savedOnly, savedIds]
+    () => filterPlatformEvents(pool, { chains, savedIds: savedOnly ? savedIds : null }),
+    [pool, chains, savedOnly, savedIds]
   )
   const groups = groupPlatformEvents(shown, now)
   const filtering = chains.length > 0 || savedOnly
