@@ -149,9 +149,9 @@ async function insertTech(query: QueryFn, articleId: string, r: TechRecord): Pro
        (id, article_raw_id, kind, network, upgrade_name, version, title, change_summary,
         activated_at, importance, published_at, chain,
         lifecycle_stage, stage_evidence, stage_source_url, proposal_created_at,
-        proposal_updated_at, included_in_release, included_release_url)
+        proposal_updated_at, included_in_release, included_release_url, what_changed)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
-             $13, $14, $15, $16, $17, $18, $19)
+             $13, $14, $15, $16, $17, $18, $19, $20::jsonb)
      ON CONFLICT (article_raw_id) WHERE (revoked_at IS NULL) DO NOTHING`,
     [
       uuidv7(),
@@ -173,6 +173,7 @@ async function insertTech(query: QueryFn, articleId: string, r: TechRecord): Pro
       stage?.proposalUpdatedAt ?? null,
       stage?.includedIn?.name ?? null,
       stage?.includedIn?.url ?? null,
+      JSON.stringify(r.whatChanged),
     ]
   )
   return (result.rowCount ?? 0) > 0

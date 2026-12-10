@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 
 import { cleanTags, nonEmpty, safePublicUrl } from '../events/sanitize.js'
+import { supportedChangeLines, type CheckedChangeLine } from './evidence.js'
 import type { ProtocolStage } from './protocol-stage.js'
 import type { Classification } from './schema.js'
 
@@ -10,6 +11,8 @@ export interface RecordArticle {
   publishedAt: Date
   contentKind: string
   chain: string
+  // The post's text, to check the quotes behind "what changed" lines.
+  body?: string | null
 }
 
 export interface MacroRecord {
@@ -35,6 +38,9 @@ export interface TechRecord {
   activatedAt: string | null
   importance: number
   publishedAt: Date
+  whatChanged: CheckedChangeLine[]
+  // Lines the model wrote whose quote is not in the post; dropped, counted for the run summary.
+  unsupportedLines: number
   // Proposals only (ACP); set from the document by run-classify, not from the classification.
   stage: ProtocolStage | null
 }
@@ -187,7 +193,8 @@ export function buildCategoryRecord(
           publishedAt: article.publishedAt,
         },
       }
-    case 'TECH_UPDATE':
+    case 'TECH_UPDATE': {
+      const lines = supportedChangeLines(c.tech?.what_changed ?? [], article.body ?? null)
       return {
         record: {
           type: 'TECH_UPDATE',
@@ -201,9 +208,12 @@ export function buildCategoryRecord(
           activatedAt: c.tech?.activated_at ?? null,
           importance: c.importance,
           publishedAt: article.publishedAt,
+          whatChanged: lines.kept,
+          unsupportedLines: lines.dropped,
           stage: null,
         },
       }
+    }
     case 'EVENT':
       return buildEvent(article, c, sourceUrl)
     case 'GENERAL':

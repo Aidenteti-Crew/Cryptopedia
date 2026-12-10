@@ -16,6 +16,7 @@ import type { ContentFeedQuery, ProjectsQuery } from './feed-query';
 import { extractUpdateEvidence, releaseIdentity } from './update-evidence';
 import { officialReleases, officialCompareUrl } from './official-releases';
 import { protocolStageView, type ProtocolStageColumns } from './protocol-stage';
+import { changeLines } from './update-explanation';
 
 interface MacroRow {
   importance_reason: string | null;
@@ -33,6 +34,7 @@ interface MacroRow {
 
 interface TechRow extends ProtocolStageColumns {
   content_raw: string | null;
+  what_changed: unknown;
   importance_reason: string | null;
   id: string;
   kind: string;
@@ -251,6 +253,7 @@ export class ChainFeedService {
               t.activated_at, t.importance, t.published_at, t.created_at, a.url, a.content_raw,
               t.lifecycle_stage, t.stage_evidence, t.stage_source_url, t.proposal_created_at,
               t.proposal_updated_at, t.included_in_release, t.included_release_url,
+              t.what_changed,
               c.raw_json->>'importance_reason' AS importance_reason,
               s.name AS source_name
          FROM content.tech_update t
@@ -306,6 +309,7 @@ export class ChainFeedService {
           version: r.version,
           activatedAt: r.activated_at ? r.activated_at.toISOString() : null,
           protocolStage: protocolStageView(r),
+          whatChanged: changeLines(r.what_changed),
           ...(() => {
             const identity = releaseIdentity(r.url);
             const release = identity
