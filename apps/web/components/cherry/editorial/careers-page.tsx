@@ -33,6 +33,7 @@ import { AboutHeader } from './about-header'
 import { JobBadges } from './career-badges'
 import { CareerProfileFields, Chip } from './career-fields'
 import { CareerStarButton } from './career-star-button'
+import { PLATFORM_BODY_GAP, PLATFORM_MAIN, PlatformPageHeader } from './platform-page'
 
 /* 채용 (/careers) — 블록체인 지식과 같은 흰 바탕 화면(읽기 쉬움이 우선). 깊이 없이 한 화면:
    왼쪽 = 내 조건(체크하는 즉시 반영), 오른쪽 = 검색 + 공고 목록.
@@ -152,21 +153,16 @@ export function CareersPage({ data, pinned = [] }: { data: CareersData; pinned?:
   return (
     <div className="editorial-root min-h-screen bg-[var(--editorial-paper)] text-[var(--editorial-ink)]">
       <AboutHeader light />
-      <main className="mx-auto w-full max-w-[1160px] px-4 pb-24 pt-24 sm:px-8 lg:pt-32">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--editorial-accent)]">
-          Careers
-        </p>
-        <h1 className="mt-3 text-[30px] font-semibold leading-tight tracking-[-0.02em] text-[var(--editorial-strong)] sm:text-[36px]">
-          웹3 채용
-        </h1>
-        <p className="mt-2 text-[13px] text-[var(--editorial-muted)]">
+      {/* 너비 · 여백 · 제목은 행사/이벤트 페이지와 같은 골격 (platform-page.tsx) */}
+      <main className={PLATFORM_MAIN}>
+        <PlatformPageHeader eyebrow="Careers" title="웹3 채용">
           외부 공고 모음 · 안전을 보장하지 않아요 · 지원은 원문에서
           {data.sample && ' · 지금은 샘플 공고'}
-        </p>
+        </PlatformPageHeader>
 
         <div
           aria-busy={!loaded}
-          className={`mt-8 grid gap-6 transition-opacity duration-150 lg:grid-cols-[264px_minmax(0,1fr)] lg:items-start lg:gap-10 ${
+          className={`${PLATFORM_BODY_GAP} grid gap-6 transition-opacity duration-150 lg:grid-cols-[264px_minmax(0,1fr)] lg:items-start lg:gap-10 ${
             loaded ? 'opacity-100' : 'invisible opacity-0'
           }`}
         >

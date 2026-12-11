@@ -6,6 +6,7 @@ import { CalendarDays, ExternalLink, MapPin } from 'lucide-react'
 
 import type { EventEntry } from '@/lib/cryptopedia-types'
 import { useEventBookmarks } from '@/lib/event-bookmarks'
+import { feelingBadges, type FeelingCounts } from '@/lib/event-attendance'
 import {
   dayHeading,
   eventHost,
@@ -28,7 +29,8 @@ const time = new Intl.DateTimeFormat('ko-KR', {
   minute: '2-digit',
 })
 
-export function PlatformEventCard({ event }: { event: EventEntry }) {
+export function PlatformEventCard({ event, reviewCounts }: { event: EventEntry; reviewCounts?: FeelingCounts }) {
+  const badges = feelingBadges(reviewCounts)
   const [imageFailed, setImageFailed] = useState(false)
   const bookmarks = useEventBookmarks()
   const { host } = eventHost(event)
@@ -114,6 +116,20 @@ export function PlatformEventCard({ event }: { event: EventEntry }) {
         >
           <CalendarDays size={28} strokeWidth={1.5} />
         </div>
+      )}
+      {badges.length > 0 && (
+        // 공개 후기의 느낌별 수 — 카드 오른쪽 아래, 배경 없이 이모지와 개수만
+        <p
+          aria-label={`참석자 후기 ${badges.map((b) => `${b.label} ${b.count}`).join(', ')}`}
+          className="absolute bottom-4 right-5 flex items-center gap-2.5 text-sm font-medium tabular-nums text-[var(--editorial-strong)]"
+        >
+          {badges.map((badge) => (
+            <span key={badge.label} title={badge.label} className="inline-flex items-center gap-1">
+              <span aria-hidden>{badge.emoji}</span>
+              {badge.count}
+            </span>
+          ))}
+        </p>
       )}
     </article>
   )

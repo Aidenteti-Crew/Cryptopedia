@@ -1,5 +1,6 @@
 import type { EventEntry } from '@/lib/cryptopedia-types'
 import { calendarDay } from '@/lib/editorial-discovery'
+import { canAttend, useReviewCounts } from '@/lib/event-attendance'
 import { calendarEntries, dayHeading, eventsOnDay } from '@/lib/platform-events'
 
 import { EditorialCalendar } from './editorial-calendar'
@@ -19,6 +20,8 @@ export function PlatformEventsCalendarView({
   const today = calendarDay(now.toISOString())
   const dayEvents = eventsOnDay(events, day)
   const heading = dayHeading(day, now)
+  // 후기는 시작한 행사에만 있다 — 그 행사들만 묻는다
+  const reviewCounts = useReviewCounts(dayEvents.filter((event) => canAttend(event, now)).map((event) => event.id))
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="min-w-0 lg:sticky lg:top-28">
@@ -37,7 +40,7 @@ export function PlatformEventsCalendarView({
         {dayEvents.length ? (
           <div className="mt-3 space-y-3">
             {dayEvents.map((event) => (
-              <PlatformEventCard key={event.id} event={event} />
+              <PlatformEventCard key={event.id} event={event} reviewCounts={reviewCounts[event.id]} />
             ))}
           </div>
         ) : (

@@ -8,6 +8,7 @@ import type { EventEntry } from '@/lib/cryptopedia-types'
 import { useEventBookmarks } from '@/lib/event-bookmarks'
 import { eventHost, eventLocation, eventTitle, eventWhen, scopeLabel, signUpUrl } from '@/lib/platform-events'
 
+import { EventAttendanceSection } from './event-attendance-section'
 import { EventBookmarkButton } from './event-bookmark-button'
 import { RegistrationBadge } from './registration-badge'
 
@@ -100,6 +101,8 @@ export function EventDetail({ event }: { event: EventEntry }) {
           </p>
         </section>
       )}
+
+      <EventAttendanceSection event={event} />
 
       {event.sourceUrl && !(canRegister && event.sourceUrl === signUp) && (
         <a

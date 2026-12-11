@@ -17,6 +17,7 @@ import { useCareerPrefs } from '@/lib/career-account'
 
 import { AboutHeader } from './about-header'
 import { CareerProfileFields } from './career-fields'
+import { PLATFORM_MAIN, PlatformPageHeader } from './platform-page'
 
 /* 내 정보 (/my) — 채용 기본 조건을 한 번 저장해 두면, 채용 목록을 열 때 그 조건으로 바로 맞춤 정렬된다
    (11/11 회의: 데브폴리오 마이 페이지처럼 스킬 · 경력을 넣어 두고, 채용 목록의 왼쪽 조건은 그대로 둔다).
@@ -85,13 +86,11 @@ export function MyPage() {
   return (
     <div className="editorial-root min-h-screen bg-[var(--editorial-wash)] text-[var(--editorial-ink)]">
       <AboutHeader light />
-      <main className="mx-auto w-full max-w-[1160px] px-4 pb-24 pt-24 sm:px-8 lg:pt-32">
-        <h1 className="text-[30px] font-semibold leading-tight tracking-[-0.02em] text-[var(--editorial-strong)] sm:text-[36px]">
-          내 정보
-        </h1>
-        <p className="mt-2 text-[14px] text-[var(--editorial-muted)]">
+      {/* 채용 · 행사/이벤트와 같은 골격 (platform-page.tsx) */}
+      <main className={PLATFORM_MAIN}>
+        <PlatformPageHeader eyebrow="My" title="내 정보">
           한 번 저장해 두면 채용 목록이 이 조건으로 바로 맞춰져요.
-        </p>
+        </PlatformPageHeader>
 
         <section
           aria-labelledby="career-defaults"
