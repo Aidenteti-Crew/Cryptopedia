@@ -161,6 +161,71 @@ sources:
         # The actor bills a minimum of 50 tweets per query on paid plans, so ask for all 50.
         maxItems: 50
 
+  # Ethereum · Solana official X accounts (2026-12-12): 생태계 소식 for the two new chain collections.
+  - url: 'https://x.com/ethereum'
+    chain: 'ethereum'
+    source_name: 'Ethereum X'
+    source_type: 'TWITTER'
+    adapter: 'APIFY'
+    content_kind: 'SOCIAL'
+    authority: 'OFFICIAL'
+    # Apify bills per query (50 tweets at least); once a day keeps a 6-hourly schedule cheap.
+    min_interval_hours: 23
+    apify:
+      actor: 'apidojo~tweet-scraper'
+      input:
+        startUrls: ['https://x.com/ethereum']
+        # The actor bills a minimum of 50 tweets per query on paid plans, so ask for all 50.
+        maxItems: 50
+
+  - url: 'https://x.com/ethereumfndn'
+    chain: 'ethereum'
+    source_name: 'Ethereum Foundation X'
+    source_type: 'TWITTER'
+    adapter: 'APIFY'
+    content_kind: 'SOCIAL'
+    authority: 'OFFICIAL'
+    # Apify bills per query (50 tweets at least); once a day keeps a 6-hourly schedule cheap.
+    min_interval_hours: 23
+    apify:
+      actor: 'apidojo~tweet-scraper'
+      input:
+        startUrls: ['https://x.com/ethereumfndn']
+        # The actor bills a minimum of 50 tweets per query on paid plans, so ask for all 50.
+        maxItems: 50
+
+  - url: 'https://x.com/solana'
+    chain: 'solana'
+    source_name: 'Solana X'
+    source_type: 'TWITTER'
+    adapter: 'APIFY'
+    content_kind: 'SOCIAL'
+    authority: 'OFFICIAL'
+    # Apify bills per query (50 tweets at least); once a day keeps a 6-hourly schedule cheap.
+    min_interval_hours: 23
+    apify:
+      actor: 'apidojo~tweet-scraper'
+      input:
+        startUrls: ['https://x.com/solana']
+        # The actor bills a minimum of 50 tweets per query on paid plans, so ask for all 50.
+        maxItems: 50
+
+  - url: 'https://x.com/SuperteamKorea'
+    chain: 'solana'
+    source_name: 'Superteam Korea X'
+    source_type: 'TWITTER'
+    adapter: 'APIFY'
+    content_kind: 'SOCIAL'
+    authority: 'OFFICIAL_COMMUNITY'
+    # Apify bills per query (50 tweets at least); once a day keeps a 6-hourly schedule cheap.
+    min_interval_hours: 23
+    apify:
+      actor: 'apidojo~tweet-scraper'
+      input:
+        startUrls: ['https://x.com/SuperteamKorea']
+        # The actor bills a minimum of 50 tweets per query on paid plans, so ask for all 50.
+        maxItems: 50
+
   # Team1 event calendars on Luma (public iCalendar export). Events go straight to
   # content.chain_event; regional calendars mostly hold events the global one does not.
   - url: 'https://luma.com/Team1'
