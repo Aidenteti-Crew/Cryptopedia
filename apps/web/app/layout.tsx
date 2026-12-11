@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Cormorant, Inter, Noto_Sans_KR, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
+import { SectionViewTracker } from '@/components/analytics/section-view-tracker'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -59,6 +60,7 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased" suppressHydrationWarning>
         {children}
+        <SectionViewTracker />
         {/* Google Tag Manager + GA4(G-RFLH2THW0B) — 모든 페이지에 한 번 로드 */}
         <Script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K8KLDFTG" strategy="afterInteractive" />
         <Script async src="https://www.googletagmanager.com/gtag/js?id=G-RFLH2THW0B" strategy="afterInteractive" />

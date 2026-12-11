@@ -17,6 +17,8 @@ type AnalyticsEvents = {
   career_star: { career_id: string; action: 'add' | 'remove' }
   builder_test_complete: { result_type: string }
   learn_step_complete: { step_id: string; chain_id: string }
+  /** 화면이 바뀔 때마다 — content_group 은 GA 기본 측정기준 "콘텐츠 그룹"으로 잡힌다 */
+  section_view: { content_group: string; page_path: string }
 }
 
 declare global {
