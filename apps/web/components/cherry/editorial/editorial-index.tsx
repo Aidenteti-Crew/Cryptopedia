@@ -14,6 +14,7 @@ import {
   PRIMARY_NAV,
   type ScreenId,
 } from '@/lib/cryptopedia-taxonomy'
+import { track } from '@/lib/analytics'
 
 /* ─────────────────────────────────────────────
    목차 — 기존 Cherry 사이드바 nav 구조를 그대로 따른다.
@@ -27,6 +28,8 @@ export interface EditorialIndexProps {
   /** 문서 상세를 보고 있을 때 그 문서 id — 해당 하위 항목을 활성으로 표시 */
   activeEntryId?: string
   onSelect: (screen: ScreenId) => void
+  /** 분석용 — 어느 목차에서 눌렀는지 (데스크톱 사이드바 / 모바일 메뉴) */
+  navArea?: 'sidebar' | 'mobile_menu'
   /** 챕터 하위 항목(문서) 열기 */
   onOpenEntry?: (id: string) => void
   /** 지금 컬렉션(체인) — 다른 체인 전용 문서는 목차에서 뺀다 */
@@ -206,6 +209,7 @@ export function EditorialIndex({
   activeEntryId,
   onSelect,
   onOpenEntry,
+  navArea = 'sidebar',
   activeChainId,
   className = '',
 }: EditorialIndexProps) {
@@ -261,6 +265,7 @@ export function EditorialIndex({
                   hasActiveChild={childActive}
                   collapsed={isCollapsed}
                   onClick={() => {
+                    track('nav_click', { nav_area: navArea, nav_group: group.id, nav_item: group.id })
                     open(group.id)
                     onSelect(group.id)
                   }}
@@ -280,11 +285,11 @@ export function EditorialIndex({
                           active={active}
                           isChild
                           soon={child.soon}
-                          onClick={() =>
-                            group.childKind === 'screen'
-                              ? onSelect(child.id as ScreenId)
-                              : onOpenEntry?.(child.id)
-                          }
+                          onClick={() => {
+                            track('nav_click', { nav_area: navArea, nav_group: group.id, nav_item: child.id })
+                            if (group.childKind === 'screen') onSelect(child.id as ScreenId)
+                            else onOpenEntry?.(child.id)
+                          }}
                         />
                       )
                     })}

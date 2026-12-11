@@ -19,6 +19,7 @@ import {
 
 import { EventBookmarkButton } from './event-bookmark-button'
 import { RegistrationBadge } from './registration-badge'
+import { track } from '@/lib/analytics'
 
 export const ARCHIVE_HREF = '/knowledge/events/archive'
 
@@ -56,7 +57,10 @@ export function PlatformEventCard({ event }: { event: EventEntry }) {
           </p>
           <EventBookmarkButton
             saved={bookmarks.has(event.id)}
-            onToggle={() => bookmarks.toggle(event.id)}
+            onToggle={() => {
+              track('event_bookmark', { event_id: event.id, action: bookmarks.has(event.id) ? 'remove' : 'add' })
+              bookmarks.toggle(event.id)
+            }}
             className="relative z-10 -my-2.5 -mr-2.5"
           />
         </div>

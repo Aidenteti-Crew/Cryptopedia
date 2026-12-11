@@ -15,6 +15,7 @@ import {
   type BuilderOption,
   type BuilderTypeId,
 } from '@/lib/builder-test'
+import { track } from '@/lib/analytics'
 
 /* 선택 후 다음 질문으로 넘어가기 전, 선택한 항목이 잠깐 보이도록 두는 시간 */
 const ADVANCE_DELAY_MS = 180
@@ -481,6 +482,12 @@ export function BuilderTestPage({
       setChoosing(null)
     }, ADVANCE_DELAY_MS)
   }
+
+  // 결과 화면에 처음 도달했을 때 한 번 — 다시 하기 후 새 결과도 한 번씩 센다
+  const resultType = view.kind === 'result' ? view.type : null
+  useEffect(() => {
+    if (resultType) track('builder_test_complete', { result_type: resultType })
+  }, [resultType])
 
   const typeResult = (id: BuilderTypeId) => content.builderTypes.find((type) => type.id === id)
 

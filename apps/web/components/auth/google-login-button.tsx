@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react"
 import { API_URL, setAccessToken } from "@/lib/auth"
+import { track } from '@/lib/analytics'
 
 const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
 const GSI_SRC = "https://accounts.google.com/gsi/client"
@@ -63,6 +64,7 @@ export function GoogleLoginButton({
         const data = await r.json().catch(() => ({}))
         if (r.ok && data.accessToken) {
           setAccessToken(data.accessToken)
+          track('login', { method: 'google' })
           onSuccess(data.accessToken)
         } else {
           onError?.(data.message ?? "Google 로그인에 실패했습니다.")

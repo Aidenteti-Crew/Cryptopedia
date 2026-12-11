@@ -10,6 +10,7 @@ import { readCompletedCases } from '@/lib/learner/store'
 import { updateLearner, useLearner } from '@/lib/learner/use-learner'
 
 import { useChainHub } from './my-path-sidebar'
+import { track } from '@/lib/analytics'
 
 type CurrentView = { kind: 'screen' | 'article' | 'book'; id: string }
 
@@ -47,7 +48,10 @@ export function CurrentStepCompletion({
   return (
     <button
       type="button"
-      onClick={() => updateLearner((current) => setProgress(current, step.id, 'done', new Date().toISOString()))}
+      onClick={() => {
+        track('learn_step_complete', { step_id: step.id, chain_id: path.chainId })
+        updateLearner((current) => setProgress(current, step.id, 'done', new Date().toISOString()))
+      }}
       className="fixed bottom-20 right-4 z-50 inline-flex min-h-11 items-center gap-2 bg-[var(--editorial-accent)] px-5 py-3 text-sm font-semibold text-[var(--editorial-on-accent)] shadow-lg hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--editorial-accent)] lg:bottom-6 lg:right-6"
     >
       이 단계 완료 <Check size={16} aria-hidden="true" />

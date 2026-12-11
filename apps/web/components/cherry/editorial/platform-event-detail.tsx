@@ -10,10 +10,19 @@ import { eventHost, eventLocation, eventTitle, eventWhen, scopeLabel, signUpUrl 
 
 import { EventBookmarkButton } from './event-bookmark-button'
 import { RegistrationBadge } from './registration-badge'
+import { track } from '@/lib/analytics'
 
 const CLOSED: ReadonlySet<EventEntry['status']> = new Set(['PAST', 'CANCELLED'])
 
 // What the detail shows first, as on Luma: when, where, and how to sign up.
+function linkHost(url: string): string | undefined {
+  try {
+    return new URL(url).hostname
+  } catch {
+    return undefined
+  }
+}
+
 export function EventDetail({ event }: { event: EventEntry }) {
   const [imageFailed, setImageFailed] = useState(false)
   const when = eventWhen(event)
@@ -79,6 +88,13 @@ export function EventDetail({ event }: { event: EventEntry }) {
           href={signUp!}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            track('event_register_click', {
+              event_id: event.id,
+              chain: event.chain ?? undefined,
+              link_host: linkHost(signUp!),
+            })
+          }
           className="flex h-11 w-full items-center justify-center gap-1.5 bg-[var(--editorial-accent)] text-sm font-semibold text-[#1b1326]"
         >
           공식 페이지에서 신청
@@ -161,7 +177,10 @@ export function EventDetailPanel({
           {event && (
             <EventBookmarkButton
               saved={bookmarks.has(event.id)}
-              onToggle={() => bookmarks.toggle(event.id)}
+              onToggle={() => {
+              track('event_bookmark', { event_id: event.id, action: bookmarks.has(event.id) ? 'remove' : 'add' })
+              bookmarks.toggle(event.id)
+            }}
               className="border border-[var(--editorial-line)] hover:border-[var(--editorial-accent)]"
             />
           )}
