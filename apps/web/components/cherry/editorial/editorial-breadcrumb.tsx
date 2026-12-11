@@ -33,7 +33,7 @@ const RESOURCE_COLLECTION: Partial<Record<HubData['resources'][number]['kind'], 
   DOCS: 'official-docs',
   COURSE: 'official-docs',
   CODE: 'code-reference',
-  TOOL: 'mcp-tools',
+  TOOL: 'skill-library',
 }
 
 /* 글이 속한 LEARN 하위 메뉴 항목 — breadcrumb 의 중간 단계와 사이드바의 현재 위치가 같은 규칙을 쓴다.

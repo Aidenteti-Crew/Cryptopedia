@@ -135,7 +135,7 @@ test('top and bottom copy have different roles: who you are vs. why this content
   )
   assert.equal(
     maker.rationale,
-    '먼저 사용 가능한 개발 도구를 살펴보세요. 이후 에이전트 관련 자료와 스킬 라이브러리를 탐색하며 관심 있는 개발 방향을 구체화할 수 있습니다.'
+    '먼저 사용 가능한 개발 도구를 살펴보세요. 이후 스킬·MCP 모음을 탐색하며 관심 있는 개발 방향을 구체화할 수 있습니다.'
   )
   for (const type of AVALANCHE_HOME.builderTypes) {
     // the top copy describes the person (…유형이에요 / 선호합니다), the bottom copy tells where to start (먼저 … 살펴보세요)

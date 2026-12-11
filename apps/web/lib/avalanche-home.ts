@@ -117,8 +117,8 @@ export const AVALANCHE_HOME: ChainHomeContent = {
       index: '01',
       title: 'EVM 앱 개발',
       learn:
-        'Solidity·Foundry·viem 같은 EVM 공통 도구의 참고 자료를 코드·도구 레퍼런스에서 둘러볼 수 있습니다.',
-      links: [{ label: '코드·도구 레퍼런스', target: { kind: 'entry', id: 'code-reference' } }],
+        'Solidity·Foundry·viem 같은 EVM 공통 도구의 참고 자료를 개발 도구 레퍼런스에서 둘러볼 수 있습니다.',
+      links: [{ label: '개발 도구 레퍼런스', target: { kind: 'entry', id: 'code-reference' } }],
     },
     {
       id: 'l1',
@@ -174,23 +174,17 @@ export const AVALANCHE_HOME: ChainHomeContent = {
       ],
       // 하단 = 왜 이 콘텐츠를 추천하며 어디부터 시작하면 좋은가
       rationale:
-        '먼저 사용 가능한 개발 도구를 살펴보세요. 이후 에이전트 관련 자료와 스킬 라이브러리를 탐색하며 관심 있는 개발 방향을 구체화할 수 있습니다.',
+        '먼저 사용 가능한 개발 도구를 살펴보세요. 이후 스킬·MCP 모음을 탐색하며 관심 있는 개발 방향을 구체화할 수 있습니다.',
       path: [
         {
-          title: '코드·도구 레퍼런스',
+          title: '개발 도구 레퍼런스',
           description: 'Foundry·viem 같은 개발 도구 레퍼런스에서 바로 쓸 재료를 둘러봅니다.',
           target: { kind: 'entry', id: 'code-reference' },
         },
         {
-          title: 'MCP·에이전트 도구',
+          title: '스킬·MCP 모음',
           description:
-            '공식 조회 도구의 지원 범위를 보고, 에이전트와 체인을 연결하는 방법을 살펴봅니다.',
-          target: { kind: 'entry', id: 'mcp-tools' },
-        },
-        {
-          title: '스킬 라이브러리',
-          description:
-            '작업별 지침과 완료 조건이 담긴 스킬 중에서 반복 작업에 쓸 만한 것을 찾아봅니다.',
+            '공식 MCP 서버와 작업 스킬을 한곳에서 보고, 에이전트와 체인을 연결하는 방법을 살펴봅니다.',
           target: { kind: 'entry', id: 'skill-library' },
         },
       ],

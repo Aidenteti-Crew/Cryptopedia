@@ -114,6 +114,12 @@ export function chainOptions(events: Pick<EventEntry, 'chain' | 'scope' | 'relat
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ko'))
 }
 
+// 고른 체인이 행사 목록에 없으면(그 체인 행사 0건) 0건 칩으로 덧붙인다 — 칩이 있어야 선택을 풀 수 있다.
+export function withSelectedChains(options: ChainOption[], selected: string[]): ChainOption[] {
+  const missing = selected.filter((key) => !options.some((option) => option.key === key))
+  return [...options, ...missing.map((key) => ({ key, label: chainLabel(key), count: 0 }))]
+}
+
 export interface PlatformEventFilter {
   // Empty means every chain; otherwise an event needs one of these chains.
   chains: string[]

@@ -10,7 +10,7 @@ import { DevelopmentPatchNotes } from './development-patch-notes'
 import { EcosystemLandscape } from './ecosystem-landscape'
 import { HubDetailPage } from './hub-detail-page'
 import { HubLibraryPage } from './hub-library-page'
-import { INTRO_ROUTE, layoutLearningMap, neighborhood } from './learning-map'
+import { INTRO_ROUTE, INTRO_ROUTES, layoutLearningMap, neighborhood } from './learning-map'
 import { InventoryCard } from '../kaas-workshop-panel'
 import { asWorkshopItem } from '@/lib/cryptopedia-hub'
 
@@ -207,6 +207,26 @@ test('beta: the practice menu is locked and unreviewed skills are gone', () => {
   const detail = renderToStaticMarkup(<HubDetailPage id="case-first-contract" data={beta} onOpen={noop} />)
   assert.match(detail, /준비 중이에요/)
   assert.doesNotMatch(detail, /완료 체크리스트/)
+  // 예전 MCP 도구 주소도 합쳐진 스킬·MCP 모음을 연다
   const mcp = renderToStaticMarkup(<HubLibraryPage id="mcp-tools" data={beta} onOpen={noop} />)
+  assert.match(mcp, /스킬·MCP 모음/)
   assert.match(mcp, /Avalanche 공식 MCP/)
+  assert.match(mcp, /MCP 서버/)
+  assert.doesNotMatch(mcp, /Avalanche MCP 연결 안내/)
+  assert.doesNotMatch(mcp, /출처 확인 \d/)
 })
+
+test('each chain has its own intro route on the learning map, left to right', () => {
+  for (const [chainId, route] of Object.entries(INTRO_ROUTES)) {
+    const layout = layoutLearningMap(filterHubForChain(fullHub(), chainId).concepts)
+    assert.ok(route.length >= 5, chainId)
+    for (const id of route) assert.ok(layout.nodes.has(id), `${chainId}: ${id}`)
+    // 다른 체인 전용 개념은 들어가지 않는다
+    if (chainId !== 'avalanche')
+      for (const id of route) assert.doesNotMatch(id, /primary-network|p-chain|c-chain|x-chain|avalanche|l1-validator/)
+    // 지도에서 왼쪽에서 오른쪽으로 (선행 깊이가 줄지 않는다)
+    const xs = route.map((id) => layout.nodes.get(id)!.x)
+    xs.forEach((x, index) => index && assert.ok(x >= xs[index - 1], `${chainId}: ${route[index]}`))
+  }
+})
+

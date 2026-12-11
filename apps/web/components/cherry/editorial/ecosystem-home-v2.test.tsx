@@ -46,7 +46,7 @@ test('build paths are concise and only claim what the site really has', () => {
   // L1 / Interchain: honest that dedicated material is not ready, once per card
   assert.equal((build.match(/전용 학습 자료는 준비 중이며/g) ?? []).length, 2)
   // each card ends in links to screens that exist
-  assert.match(build, /코드·도구 레퍼런스 <svg/)
+  assert.match(build, /개발 도구 레퍼런스 <svg/)
   assert.equal((build.match(/공식 문서 <svg/g) ?? []).length, 2)
   // no removed bullets, no new documents, no promises of exercises
   assert.doesNotMatch(build, /관련 아카데미 및 공식 문서로 연결|관련 공식 문서 및 학습 콘텐츠로 연결|준비 중 · |L1 입문|Interchain 입문|실습을 제공/)

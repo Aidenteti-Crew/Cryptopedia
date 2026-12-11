@@ -247,7 +247,7 @@ export function EditorialApp({
   const selectScreen = (id: ScreenId) => {
     if (view.kind === 'screen' && ['projects', 'macro', 'events', 'updates'].includes(activeScreen))
       rememberDiscoveryScroll(`${activeChain.id}:${activeScreen}`)
-    router.push(navHref(id))
+    router.push(navHref(id, activeChain.id))
   }
 
   const openArticle = (id: string, fallbackParent = activeScreen) => {

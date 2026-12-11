@@ -11,13 +11,21 @@ import {
   ScopeBadge,
   SearchField,
 } from './hub-shared'
+import { useActiveChainId } from './editorial-chain-provider'
 import {
-  INTRO_ROUTE,
+  introRouteFor,
   LearningMap,
   LearningMapLegend,
   layoutLearningMap,
   neighborhood,
 } from './learning-map'
+
+/* 스킬·MCP 모음 카드의 종류 표시 */
+const SKILL_TYPE_LABELS: Record<string, string> = {
+  mcp: 'MCP 서버',
+  skill: '에이전트 스킬',
+  prompt: '프롬프트',
+}
 
 const PAGES: Record<string, { title: string; description: string }> = {
   practice: {
@@ -26,8 +34,9 @@ const PAGES: Record<string, { title: string; description: string }> = {
       '만들고 싶은 결과물을 고르세요. 같은 케이스를 사람이 학습하고 에이전트가 활용할 수 있습니다.',
   },
   'skill-library': {
-    title: '스킬 라이브러리',
-    description: '지침·입력·결과물·완료 조건을 확인하고 작업에 맞는 스킬을 받으세요.',
+    title: '스킬·MCP 모음',
+    description:
+      '에이전트에게 연결할 공식 MCP 서버와 작업 스킬을 한곳에서 보고, 연결 방법과 파일을 받으세요.',
   },
   'official-docs': {
     title: '공식 문서',
@@ -35,16 +44,12 @@ const PAGES: Record<string, { title: string; description: string }> = {
       'Avalanche Docs·Academy·ACP를 목적에 맞게 찾아보고, 요약과 원문을 함께 확인합니다. 절차 자료의 확인 상태도 표시합니다.',
   },
   'code-reference': {
-    title: '코드·도구 레퍼런스',
+    title: '개발 도구 레퍼런스',
     description: '공통 EVM 도구와 체인별 개발 자료를 실습으로 연결합니다.',
   },
   'builder-articles': {
     title: '빌더 아티클',
     description: '공식 자료를 이해하고 실제 목적에 적용하는 큐레이션 가이드입니다.',
-  },
-  'mcp-tools': {
-    title: 'MCP·에이전트 도구',
-    description: '공식 조회 도구의 지원 범위와 연결 방법을 확인하세요.',
   },
   glossary: {
     title: '핵심 용어 사전',
@@ -58,7 +63,7 @@ const PAGES: Record<string, { title: string; description: string }> = {
 }
 
 export function HubLibraryPage({
-  id,
+  id: requestedId,
   data,
   onOpen,
 }: {
@@ -66,13 +71,17 @@ export function HubLibraryPage({
   data: HubData
   onOpen: (id: string) => void
 }) {
+  // 예전 'MCP·에이전트 도구' 주소는 합쳐진 스킬·MCP 모음으로 연다
+  const id = requestedId === 'mcp-tools' ? 'skill-library' : requestedId
+  const chainId = useActiveChainId()
   const [search, setSearch] = useState('')
   const [scope, setScope] = useState('all')
   const [showRoute, setShowRoute] = useState(false)
   const conceptDescription = useRef<HTMLElement>(null)
   const [conceptId, setConceptId] = useState(
     () =>
-      data.concepts.find((item) => item.id === 'concept-primary-network')?.id ??
+      // 체인의 입문 경로 첫 개념부터 (Avalanche 는 Primary Network)
+      introRouteFor(chainId).find((routeId) => data.concepts.some((item) => item.id === routeId)) ??
       data.concepts[0]?.id ??
       ''
   )
@@ -89,7 +98,12 @@ export function HubLibraryPage({
       items = data.cases
       break
     case 'skill-library':
-      items = data.skills
+      // MCP 서버 → 스킬 순서로, 에이전트에게 줄 수 있는 것을 한 화면에.
+      // 연결 안내 자료(TOOL)는 같은 MCP 와 겹쳐서 카드로 두지 않고 상세의 '함께 사용할 자료'로 잇는다
+      items = [
+        ...data.skills.filter((item) => item.type === 'mcp'),
+        ...data.skills.filter((item) => item.type !== 'mcp'),
+      ]
       break
     case 'glossary':
       items = data.concepts
@@ -103,12 +117,6 @@ export function HubLibraryPage({
     case 'builder-articles':
       items = data.resources.filter((item) => item.kind === 'ARTICLE')
       break
-    case 'mcp-tools':
-      items = [
-        ...data.resources.filter((item) => item.kind === 'TOOL'),
-        ...data.skills.filter((item) => item.type === 'mcp'),
-      ]
-      break
   }
   const filtered = items
     .filter(
@@ -121,7 +129,9 @@ export function HubLibraryPage({
   const concept = data.concepts.find((item) => item.id === conceptId)
   const mapLayout = useMemo(() => layoutLearningMap(data.concepts), [data.concepts])
   const nearby = neighborhood(mapLayout, conceptId)
-  const introRoute = INTRO_ROUTE.filter((routeId) => mapLayout.nodes.has(routeId))
+  const introRoute = introRouteFor(chainId).filter((routeId) => mapLayout.nodes.has(routeId))
+  const routeTitle = (routeId: string | undefined) =>
+    data.concepts.find((item) => item.id === routeId)?.title ?? ''
   const fundamentalsCourse = data.resources.find(
     (item) => item.id === 'resource-avalanche-fundamentals-course'
   )
@@ -171,7 +181,8 @@ export function HubLibraryPage({
             ))}
             {showRoute && (
               <p className="ml-1 text-xs leading-6 text-[var(--editorial-muted)]">
-                Primary Network에서 L1 Validator까지 {introRoute.length}단계 ·{' '}
+                {routeTitle(introRoute[0])}에서 {routeTitle(introRoute.at(-1))}까지 {introRoute.length}단계
+                {fundamentalsCourse && ' · '}
                 {fundamentalsCourse && (
                   <button
                     type="button"
@@ -306,7 +317,14 @@ export function HubLibraryPage({
                   onClick={() => onOpen(item.id)}
                   className="flex flex-1 flex-col items-start p-5 text-left"
                 >
-                  <ScopeBadge scope={item.scope} />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <ScopeBadge scope={item.scope} />
+                    {SKILL_TYPE_LABELS[data.skills.find((skill) => skill.id === item.id)?.type ?? ''] && (
+                      <span className="rounded border border-[var(--editorial-line)] px-2 py-1 text-[10px] text-[var(--editorial-muted)]">
+                        {SKILL_TYPE_LABELS[data.skills.find((skill) => skill.id === item.id)!.type]}
+                      </span>
+                    )}
+                  </div>
                   {'kind' in item && (
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] text-[var(--editorial-muted)]">
                       <span className="rounded border border-[var(--editorial-line)] px-2 py-1">
@@ -321,11 +339,7 @@ export function HubLibraryPage({
                         if (!source) return []
                         return [
                           <span key={source.id}>
-                            {source.reviewStatus === 'COMPARE_REQUIRED'
-                              ? '내용 대조 필요'
-                              : source.checkedAt
-                                ? `출처 확인 ${source.checkedAt}`
-                                : null}
+                            {source.reviewStatus === 'COMPARE_REQUIRED' ? '내용 대조 필요' : null}
                           </span>,
                         ]
                       })}

@@ -26,7 +26,7 @@ export const MENU_PAGE_TITLES: Record<string, string> = {
   'validator-structure': 'Consensus & Validators',
   glossary: 'Glossary',
   'official-docs': 'Official Docs',
-  'skill-library': 'Skill Library',
+  'skill-library': 'Skills & MCP',
   'mcp-tools': 'MCP & Agent Tools',
   'code-reference': 'Code & Tool Reference',
 }

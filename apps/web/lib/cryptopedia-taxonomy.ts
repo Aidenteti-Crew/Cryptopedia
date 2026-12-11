@@ -97,9 +97,9 @@ export const CHAPTER_NAV: NavItem[] = [
     label: '에이전트 스킬',
     audience: 'agents',
     children: [
-      { id: 'skill-library', label: '스킬 라이브러리' },
-      { id: 'mcp-tools', label: 'MCP·에이전트 도구' },
-      { id: 'code-reference', label: '코드·도구 레퍼런스' },
+      // MCP 서버와 스킬을 한 화면에 (예전 'MCP·에이전트 도구'는 여기로 합쳤다)
+      { id: 'skill-library', label: '스킬·MCP 모음' },
+      { id: 'code-reference', label: '개발 도구 레퍼런스' },
     ],
   },
 ]

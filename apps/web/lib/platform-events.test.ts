@@ -6,6 +6,7 @@ import {
   calendarEntries,
   chainLabel,
   chainOptions,
+  withSelectedChains,
   dayHeading,
   eventChainKeys,
   eventHost,
@@ -233,4 +234,10 @@ test('a multi-day event covers each of its days and an odd end date does not hid
   assert.deepEqual(on('2026-11-11'), ['expo', 'one'])
   assert.deepEqual(on('2026-11-12'), ['expo'])
   assert.deepEqual(on('2026-11-13'), [])
+})
+
+test('a preselected chain with no events still gets a chip so it can be cleared', () => {
+  const options = [{ key: 'avalanche', label: 'Avalanche', count: 3 }]
+  assert.deepEqual(withSelectedChains(options, ['avalanche']), options)
+  assert.deepEqual(withSelectedChains(options, ['solana']).at(-1), { key: 'solana', label: chainLabel('solana'), count: 0 })
 })

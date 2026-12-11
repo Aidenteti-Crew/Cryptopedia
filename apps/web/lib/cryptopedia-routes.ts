@@ -54,9 +54,16 @@ export function pathForEditorialView(view: EditorialView): string {
 }
 
 /* 메뉴 링크. 행사·이벤트는 모든 체인과 운영자 행사를 담은 플랫폼 /events 달력으로 보낸다 —
-   체인별 목록(/knowledge/events)은 /events 로 합쳐졌다. */
-export function navHref(id: ScreenId): string {
-  return id === 'events' ? '/events' : pathForEditorialView({ kind: 'screen', id })
+   체인별 목록(/knowledge/events)은 /events 로 합쳐졌다. 체인 화면에서 들어가면 그 체인 칩을 미리 고른다. */
+export function navHref(id: ScreenId, chainId?: string): string {
+  if (id !== 'events') return pathForEditorialView({ kind: 'screen', id })
+  return chainId ? `/events?chain=${encodeURIComponent(chainId)}` : '/events'
+}
+
+// /events?chain= 값 — 체인 id 모양만 받는다 (그 밖의 값은 무시하고 전체 체인)
+export function eventsChainParam(value: string | null | undefined): string[] {
+  const key = value?.trim().toLowerCase() ?? ''
+  return /^[a-z0-9-]+$/.test(key) ? [key] : []
 }
 
 export function editorialViewFromPath(pathname: string): EditorialView | null {

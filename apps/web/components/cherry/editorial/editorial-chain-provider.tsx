@@ -34,3 +34,8 @@ export function useEditorialChain() {
 export function useActiveChainName(): string {
   return useContext(EditorialChainContext)?.activeChain.name ?? 'Avalanche'
 }
+
+/* 지금 체인 id — 공급자 밖에서는 기본 컬렉션 avalanche */
+export function useActiveChainId(): string {
+  return useContext(EditorialChainContext)?.activeChain.id ?? 'avalanche'
+}

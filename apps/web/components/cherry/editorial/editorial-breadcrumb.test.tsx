@@ -40,13 +40,13 @@ test('connected details include the correct library independently of the entry p
     ['case-first-contract', ['LEARN', '아카데미', '케이스별 실습', '첫 컨트랙트 준비하기']],
     [
       'skill-contract-review',
-      ['LEARN', '에이전트 스킬', '스킬 라이브러리', '첫 컨트랙트 테스트 가이드'],
+      ['LEARN', '에이전트 스킬', '스킬·MCP 모음', '첫 컨트랙트 테스트 가이드'],
     ],
     ['concept-contract', ['LEARN', '핵심 개념', '핵심 용어 사전', '스마트 컨트랙트']],
-    ['resource-viem', ['LEARN', '에이전트 스킬', '코드·도구 레퍼런스', 'viem 체인 조회 레퍼런스']],
+    ['resource-viem', ['LEARN', '에이전트 스킬', '개발 도구 레퍼런스', 'viem 체인 조회 레퍼런스']],
     ['project-viem', ['LIVE', '생태계 홈', '체인·프로젝트', 'viem']],
     // 새 체인 자료도 같은 규칙으로 — Anchor 는 도구라 에이전트 스킬 아래
-    ['resource-anchor', ['LEARN', '에이전트 스킬', '코드·도구 레퍼런스', 'Anchor 프레임워크']],
+    ['resource-anchor', ['LEARN', '에이전트 스킬', '개발 도구 레퍼런스', 'Anchor 프레임워크']],
     // (예시 업데이트 시나리오 change-* 는 베타에서 화면으로 넘기지 않는다 — ontology-hub.test)
   ] as const) {
     const items = getEditorialBreadcrumbs(
@@ -113,7 +113,7 @@ test('detail pages mark the menu entry they belong to in the sidebar, same as th
     ['skill-contract-review', 'skill-library'],
     ['resource-primary-network-docs', 'official-docs'],
     ['resource-viem', 'code-reference'],
-    ['resource-mcp', 'mcp-tools'],
+    ['resource-mcp', 'skill-library'],
     ['skill-graph', 'skill-graph'],
   ]
   const label = (id: string) =>

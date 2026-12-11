@@ -12,7 +12,8 @@ import type { HubData } from '@/lib/cryptopedia-hub'
 
 type Concept = HubData['concepts'][number]
 
-/* 입문 경로 — 예전 '입문' 페이지의 추천 순서(Primary Network → P·C·X → L1)를 지도 위 경로로 옮겼다 */
+/* 입문 경로 — 체인마다 지도 위에 하이라이트하는 추천 순서.
+   Avalanche 는 예전 '입문' 페이지의 순서(Primary Network → P·C·X → L1) */
 export const INTRO_ROUTE = [
   'concept-primary-network',
   'concept-p-chain',
@@ -21,6 +22,32 @@ export const INTRO_ROUTE = [
   'concept-avalanche-l1',
   'concept-l1-validator',
 ]
+
+export const INTRO_ROUTES: Record<string, string[]> = {
+  avalanche: INTRO_ROUTE,
+  // 키와 서명 → 지분증명 → 계정 → 트랜잭션 → 가스 → EVM (지도에서 왼쪽 → 오른쪽)
+  ethereum: [
+    'concept-key-pair',
+    'concept-proof-of-stake',
+    'concept-account-model',
+    'concept-transaction',
+    'concept-gas',
+    'concept-evm',
+  ],
+  // 키와 서명 → 지분증명 → 계정 → 트랜잭션 → 컴퓨트 유닛 → PDA
+  solana: [
+    'concept-key-pair',
+    'concept-proof-of-stake',
+    'concept-account-model',
+    'concept-transaction',
+    'concept-compute-unit',
+    'concept-pda',
+  ],
+}
+
+export function introRouteFor(chainId: string | undefined): string[] {
+  return INTRO_ROUTES[chainId ?? 'avalanche'] ?? []
+}
 
 const BANDS: { kind: Concept['scope']['kind']; label: string }[] = [
   { kind: 'CHAIN', label: '체인 전용' },

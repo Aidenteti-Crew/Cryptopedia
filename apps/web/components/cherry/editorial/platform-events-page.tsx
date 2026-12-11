@@ -6,10 +6,12 @@ import { useEffect, useMemo, useState } from 'react'
 
 import type { EventEntry } from '@/lib/cryptopedia-types'
 import { cryptopediaRepository } from '@/lib/cryptopedia-repository'
+import { eventsChainParam } from '@/lib/cryptopedia-routes'
 import { calendarDay } from '@/lib/editorial-discovery'
 import { useEventBookmarks } from '@/lib/event-bookmarks'
 import {
   chainOptions,
+  withSelectedChains,
   eventHref,
   eventsOnDay,
   filterPlatformEvents,
@@ -46,20 +48,23 @@ export function PlatformEventsPage() {
     }
   }, [])
   const router = useRouter()
-  const selectedId = useSearchParams().get('event')
+  const searchParams = useSearchParams()
+  const selectedId = searchParams.get('event')
   const now = new Date()
   const today = calendarDay(now.toISOString())
 
   // This state lives here, not in the URL: opening a detail only changes ?event=, so the page stays mounted.
   const [view, setView] = useState<EditorialViewMode>('calendar')
-  const [chains, setChains] = useState<string[]>([])
+  // 체인 화면에서 들어오면(?chain=solana) 그 체인 칩을 미리 고른 채로 연다
+  const [chains, setChains] = useState<string[]>(() => eventsChainParam(searchParams.get('chain')))
   const [savedOnly, setSavedOnly] = useState(false)
   const [day, setDay] = useState(today)
   const bookmarks = useEventBookmarks()
 
   const allEvents = state.status === 'ready' ? state.events : null
   const listed = useMemo(() => (allEvents ? listedEvents(allEvents) : []), [allEvents])
-  const options = useMemo(() => chainOptions(listed), [listed])
+  // 미리 고른 체인에 아직 행사가 없어도 칩은 보여야 풀 수 있다
+  const options = useMemo(() => withSelectedChains(chainOptions(listed), chains), [listed, chains])
   const savedIds = useMemo(() => new Set(bookmarks.ids), [bookmarks.ids])
   const savedCount = listed.filter((event) => savedIds.has(event.id)).length
   const shown = useMemo(
