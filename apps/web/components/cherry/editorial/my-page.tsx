@@ -44,14 +44,18 @@ export function MyPage() {
   useEffect(() => setCurrency(loadCurrency()), [])
 
   // 계정(또는 이 브라우저)을 다 읽으면 한 번만 채운다 — 그 뒤로는 고치는 중인 값을 덮지 않는다
+  // 그 전까지는 조건 카드를 숨겨 둔다 — 빈 조건으로 그렸다가 저장된 조건으로 바뀌며 깜빡이지 않게
   const started = useRef(false)
+  const [loaded, setLoaded] = useState(false)
   useEffect(() => {
     if (place === 'loading' || started.current) return
     started.current = true
     const mine = prefs.defaultProfile ?? emptyCareerProfile()
     setSaved(mine)
     setDraft(mine)
+    setLoaded(true)
   }, [place, prefs.defaultProfile])
+  const hidden = loaded ? 'opacity-100' : 'invisible opacity-0'
 
   const dirty = JSON.stringify(saved) !== JSON.stringify(draft)
   const filled = filledSections(draft)
@@ -81,7 +85,7 @@ export function MyPage() {
   return (
     <div className="editorial-root min-h-screen bg-[var(--editorial-wash)] text-[var(--editorial-ink)]">
       <AboutHeader light />
-      <main className="mx-auto w-full max-w-[880px] px-4 pb-24 pt-24 sm:px-8 lg:pt-32">
+      <main className="mx-auto w-full max-w-[1160px] px-4 pb-24 pt-24 sm:px-8 lg:pt-32">
         <h1 className="text-[30px] font-semibold leading-tight tracking-[-0.02em] text-[var(--editorial-strong)] sm:text-[36px]">
           내 정보
         </h1>
@@ -91,7 +95,8 @@ export function MyPage() {
 
         <section
           aria-labelledby="career-defaults"
-          className="mt-8 rounded-lg border border-[var(--editorial-line)] bg-[var(--editorial-paper)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+          aria-busy={!loaded}
+          className={`${hidden} transition-opacity duration-150 mt-8 rounded-lg border border-[var(--editorial-line)] bg-[var(--editorial-paper)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]`}
         >
           <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--editorial-line)] px-5 py-5 sm:px-7">
             <div>

@@ -98,8 +98,9 @@ export function PlatformEventsPage() {
   return (
     <PlatformShell>
       <main
+        // 너비는 보기 방식으로만 정한다 — 불러오는 동안과 다 불러온 뒤 너비가 같아야 화면이 튀지 않는다
         className={`mx-auto w-full px-4 pb-24 pt-28 sm:px-6 ${
-          view === 'calendar' && allEvents ? 'max-w-[1120px]' : 'max-w-[760px]'
+          view === 'calendar' ? 'max-w-[1120px]' : 'max-w-[760px]'
         }`}
       >
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--editorial-accent)]">

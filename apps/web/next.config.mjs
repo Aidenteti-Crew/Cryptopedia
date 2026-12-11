@@ -22,6 +22,11 @@ const nextConfig = {
       { source: '/chapters/fundamentals/:path*', destination: '/concepts/:path*', permanent: true },
       { source: '/chapters/builders/:path*', destination: '/skills/:path*', permanent: true },
       { source: '/chapters/academy/:path*', destination: '/academy/:path*', permanent: true },
+      // LEARN 챕터 목록 화면은 없앴다 — 대표 화면으로 (lib/cryptopedia-routes.ts CHAPTER_LANDING 과 같게).
+      // 다시 바뀔 수 있어 임시 이동으로 둔다
+      { source: '/concepts', destination: '/concepts/glossary', permanent: false },
+      { source: '/academy', destination: '/academy/skill-graph', permanent: false },
+      { source: '/skills', destination: '/skills/skill-library', permanent: false },
       // / 가 플랫폼 입구가 되며 예전 /about 랜딩은 / 로 옮겼다
       { source: '/about', destination: '/', permanent: true },
       // 체인별 행사 목록은 플랫폼 /events 달력 하나로 합쳤다. 상세(/knowledge/events/:id)와 지난 행사

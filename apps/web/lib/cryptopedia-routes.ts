@@ -55,7 +55,17 @@ export function pathForEditorialView(view: EditorialView): string {
 
 /* 메뉴 링크. 행사·이벤트는 모든 체인과 운영자 행사를 담은 플랫폼 /events 달력으로 보낸다 —
    체인별 목록(/knowledge/events)은 /events 로 합쳐졌다. 체인 화면에서 들어가면 그 체인 칩을 미리 고른다. */
+/* LEARN 챕터의 목록 화면(/concepts · /academy · /skills)은 쓰지 않는다 (12/12) — 사이드바 목록과 겹쳐서.
+   챕터를 누르면 그 챕터의 대표 화면으로 바로 간다. 옛 주소는 next.config.mjs 가 같은 곳으로 넘긴다 */
+export const CHAPTER_LANDING: Partial<Record<ScreenId, string>> = {
+  fundamentals: 'glossary',
+  academy: 'skill-graph',
+  builders: 'skill-library',
+}
+
 export function navHref(id: ScreenId, chainId?: string): string {
+  const landing = CHAPTER_LANDING[id]
+  if (landing) return pathForEditorialView({ kind: 'article', id: landing, parent: id })
   if (id !== 'events') return pathForEditorialView({ kind: 'screen', id })
   return chainId ? `/events?chain=${encodeURIComponent(chainId)}` : '/events'
 }

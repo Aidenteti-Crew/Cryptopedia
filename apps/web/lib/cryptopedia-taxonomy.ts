@@ -43,11 +43,12 @@ export const ECOSYSTEM_HOME_NAV = {
 
 export const DEFAULT_SCREEN_ID: ScreenId = 'ecosystem'
 
+// 개발 업데이트가 맨 위 — 개념 페이지와 이어지는 가장 중요한 LIVE 자료 (12/12)
 export const PRIMARY_NAV: NavItem[] = [
+  { id: 'updates', label: '개발 업데이트' },
   { id: 'projects', label: '체인·프로젝트' },
   { id: 'macro', label: '매크로 소식' },
   { id: 'events', label: '행사·이벤트' },
-  { id: 'updates', label: '개발 업데이트' },
 ]
 
 /* 순서가 아니라 목적별 입구라 번호를 붙이지 않는다.
