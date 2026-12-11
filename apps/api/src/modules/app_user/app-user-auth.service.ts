@@ -15,6 +15,7 @@ import type { Request, Response } from 'express';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { v7 as uuidv7 } from 'uuid';
 
+import { clientIp } from 'src/common/client-ip';
 import { jwtConstants } from 'src/common/constants/constants';
 import { TOKEN_EXPIRY_USER } from 'src/common/constants/auth.constants';
 import { RedisService } from 'src/common/basic-service/redis.service';
@@ -555,15 +556,10 @@ export class AppUserAuthService {
     return String(email ?? '').trim().toLowerCase();
   }
 
+  // X-Forwarded-For 맨 왼쪽은 방문자가 지어낼 수 있다 — 요청 제한과 같은 규칙으로 실제 방문자 IP 를 쓴다
   private extractClientIp(req: Request): string | null {
-    const forwarded = req.headers['x-forwarded-for'];
-    if (typeof forwarded === 'string' && forwarded.trim()) {
-      return forwarded.split(',')[0].trim();
-    }
-    if (Array.isArray(forwarded) && forwarded.length > 0) {
-      return String(forwarded[0]).trim();
-    }
-    return req.ip ? String(req.ip).trim() : null;
+    const ip = clientIp(req);
+    return ip === 'unknown' ? null : ip;
   }
 
   private extractUserAgent(req: Request): string | null {

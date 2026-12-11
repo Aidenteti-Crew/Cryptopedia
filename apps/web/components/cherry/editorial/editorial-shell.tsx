@@ -10,6 +10,7 @@ import { EditorialBrand, EditorialCollectionButton, type SelectedChain } from '.
 import { EditorialIndex } from './editorial-index'
 import { EditorialMobileNav } from './editorial-mobile-nav'
 import { EditorialFooter } from './editorial-footer'
+import { FeedbackButton } from './feedback-button'
 import {
   EditorialBreadcrumb,
   getEditorialBreadcrumbs,
@@ -105,13 +106,16 @@ export function EditorialShell({
       <div className="relative flex min-w-0 flex-1 flex-col">
         {/* 로그인 · 내 계정 (데스크톱) — 홈 헤더(about-page.module.css .headerBar)와 같은 자리:
             위 24px · 오른쪽 20px, 사이드바 로고 줄과 세로 가운데. 모바일은 아래 모바일 헤더에 있다 */}
-        <div className="absolute right-5 top-6 z-20 hidden h-[38px] items-center lg:flex">
+        <div className="absolute right-5 top-6 z-20 hidden h-[38px] items-center gap-2 lg:flex">
+          {/* 베타 의견 받기 — 로그인 버튼 옆 */}
+          <FeedbackButton />
           <AccountControl />
         </div>
         {/* Mobile header — hidden on lg+ */}
         <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2.5 border-b border-[var(--editorial-line)] bg-[var(--editorial-sidebar)] px-4 lg:hidden">
           <EditorialBrand onHome={onLogoClick ?? goHome} />
           <div className="ml-auto flex shrink-0 items-center gap-2">
+            <FeedbackButton compact />
             <AccountControl />
             {collection}
             <EditorialMobileNav

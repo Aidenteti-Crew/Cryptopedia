@@ -20,6 +20,7 @@ import { CareerPrefModule } from './modules/career_pref/career-pref.module';
 import { LearnerModule } from './modules/learner/learner.module';
 import { EventAttendanceModule } from './modules/event_attendance/event-attendance.module';
 import { EventSuggestionModule } from './modules/event_suggestion/event-suggestion.module';
+import { BetaFeedbackModule } from './modules/beta_feedback/beta-feedback.module';
 
 @Module({
   imports: [
@@ -44,6 +45,7 @@ import { EventSuggestionModule } from './modules/event_suggestion/event-suggesti
     LearnerModule,
     EventAttendanceModule,
     EventSuggestionModule,
+    BetaFeedbackModule,
   ],
   controllers: [],
   providers: [],

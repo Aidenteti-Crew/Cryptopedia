@@ -70,6 +70,14 @@ export function navHref(id: ScreenId, chainId?: string): string {
   return chainId ? `/events?chain=${encodeURIComponent(chainId)}` : '/events'
 }
 
+/* 개발 업데이트 한 건을 우리 요약(개발 업데이트 화면의 상세)으로 연다 — 개념 페이지 '이 개념의 변화'가 쓴다.
+   화면은 ?update= 를 읽어 그 항목을 고른다 (development-updates-page.tsx) */
+export const UPDATE_PARAM = 'update'
+
+export function updateHref(id: string): string {
+  return `${navHref('updates')}?${UPDATE_PARAM}=${encodeURIComponent(id)}`
+}
+
 // /events?chain= 값 — 체인 id 모양만 받는다 (그 밖의 값은 무시하고 전체 체인)
 export function eventsChainParam(value: string | null | undefined): string[] {
   const key = value?.trim().toLowerCase() ?? ''

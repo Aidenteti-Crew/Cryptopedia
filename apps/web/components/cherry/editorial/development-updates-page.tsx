@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { useActiveChainName } from './editorial-chain-provider'
+import { UPDATE_PARAM } from '@/lib/cryptopedia-routes'
 import type { ContentEntry } from '@/lib/cryptopedia-types'
 import {
   CHANGE_LABELS,
@@ -88,6 +89,32 @@ export function DevelopmentUpdatesPage({
       ),
     [all, filters, history, selectedProduct?.id, historyStage]
   )
+  // 다른 화면(개념 페이지 '이 개념의 변화')에서 ?update=<id> 로 들어오면 그 업데이트를 바로 연다.
+  // 저장된 필터에 가려 안 보이면 안 되므로 필터를 풀고 '전체' 탭에서 고른다. 처음 한 번만
+  const linked = useRef(false)
+  const [revealId, setRevealId] = useState<string | null>(null)
+  useEffect(() => {
+    if (linked.current) return
+    const wanted = new URLSearchParams(window.location.search).get(UPDATE_PARAM)
+    // 기억한 체인을 읽기 전 기본 체인 목록이 먼저 올 수 있다 — 찾을 때까지 목록이 바뀔 때마다 다시 본다
+    if (!wanted || !all.some((entry) => entry.id === wanted)) return
+    linked.current = true
+    setTab('all')
+    setFilters(DEFAULT_DEVELOPMENT_FILTERS)
+    setDetailId(wanted)
+    if (!window.matchMedia('(min-width: 1280px)').matches) setMobileDetailId(wanted)
+    setRevealId(wanted)
+  }, [all, setFilters, setTab])
+  // 목록도 그 항목까지 내려 준다 — 필터를 푼 뒤의 '맨 위로' 스크롤과 화면 위치 복원이 끝난 다음에
+  useEffect(() => {
+    if (!revealId) return
+    const timer = window.setTimeout(() => {
+      const row = listPane.current?.querySelector<HTMLElement>(`[aria-current="true"]`)
+      row?.scrollIntoView({ block: 'center', behavior: 'instant' })
+      setRevealId(null)
+    }, 150)
+    return () => window.clearTimeout(timer)
+  }, [revealId])
   const highlights = useMemo(() => (history ? [] : majorUpdates(shown)), [shown, history])
   const selectedEntry = shown.find((entry) => entry.id === detailId) ?? shown[0] ?? null
   const hasResults = shown.length > 0
