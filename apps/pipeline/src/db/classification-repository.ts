@@ -13,6 +13,7 @@ import {
   pickIncludingRelease,
   type IncludedRelease,
 } from '../classify/protocol-stage.js'
+import { relatedChains } from '../events/related-chains.js'
 import { findMatchingEvent, linkEventSource } from './chain-event-repository.js'
 import type { QueryFn } from './query.js'
 
@@ -222,9 +223,9 @@ async function insertEvent(query: QueryFn, articleId: string, r: EventRecord): P
        (id, event_key, first_article_raw_id, title, summary, starts_at, ends_at, timezone, all_day,
         organizer, venue_name, venue_address, city, country, is_online, source_url,
         registration_url, category, tags, status_override, confidence, importance, published_at,
-        chain)
+        chain, related_chains)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18,
-             $19, $20, $21, $22, $23, $24)
+             $19, $20, $21, $22, $23, $24, $25)
      ON CONFLICT (chain, event_key) WHERE (revoked_at IS NULL) DO NOTHING`,
     [
       uuidv7(),
@@ -251,6 +252,7 @@ async function insertEvent(query: QueryFn, articleId: string, r: EventRecord): P
       r.importance,
       r.publishedAt,
       r.chain,
+      relatedChains(r, r.chain),
     ]
   )
   return (result.rowCount ?? 0) > 0

@@ -611,6 +611,12 @@
   flex-shrink: 0;
   background: rgb(var(--card-tint));
 }
+/* 어두운 화면(행사/이벤트)에서는 진한 분류 색 글자가 배경에 묻힌다 — 분류 색을 옅게 깐 면 위에 밝은 글자로 */
+.editorial-root.editorial-dark .editorial-color-badge {
+  border-color: rgb(var(--card-tint) / 0.55);
+  background: rgb(var(--card-tint) / 0.28);
+  color: #F3EEFB;
+}
 
 /* '어떻게 시작할까요?' — 각진 격자 칸. 칸끼리 0.5px 연보라 선을 공유하고(바깥 틀 + 칸 사이 선),
    번호·모노 대문자 라벨로 색인처럼 읽힌다. hover·포커스한 칸만 연라벤더로 반전되며 → 가 밀려 나온다. */

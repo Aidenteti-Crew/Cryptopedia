@@ -116,7 +116,9 @@ test('recent changes show the newest with its summary and the rest as titles onl
     />
   )
   assert.match(html, /지금 Solana에서 이 개념의 변화/)
-  assert.match(html, /Agave v4\.5\.0 안정 버전 출시 ↗/)
+  // 원문(GitHub)이 아니라 우리 개발 업데이트 요약으로 간다
+  assert.match(html, /href="\/updates\?update=[^"]+">Agave v4\.5\.0 안정 버전 출시<\/a>/)
+  assert.doesNotMatch(html, /href="https:\/\/github\.com/)
   assert.match(html, />Agave Releases · v4\.5\.0</)
   assert.doesNotMatch(html, /2026-12-08/)
   assert.match(html, /최신 요약/)

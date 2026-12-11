@@ -3,10 +3,11 @@ import { sortHomeNews } from '@/lib/cryptopedia-home'
 
 type PulseScreen = 'macro' | 'events' | 'updates'
 
+// LIVE 메뉴와 같은 순서 — 개발 업데이트가 먼저
 const COLUMNS: { screen: PulseScreen; label: string; kinds: string[] }[] = [
+  { screen: 'updates', label: '개발 업데이트', kinds: ['DEV', 'UPDATE'] },
   { screen: 'macro', label: '매크로 소식', kinds: ['MACRO'] },
   { screen: 'events', label: '행사·이벤트', kinds: ['EVENT'] },
-  { screen: 'updates', label: '개발 업데이트', kinds: ['DEV', 'UPDATE'] },
 ]
 const PER_COLUMN = 2
 

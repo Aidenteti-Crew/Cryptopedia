@@ -1,6 +1,6 @@
 'use client'
 
-import { Heart } from 'lucide-react'
+import { CalendarCheck, Heart } from 'lucide-react'
 
 import type { ChainOption } from '@/lib/platform-events'
 
@@ -22,6 +22,7 @@ export function PlatformEventsToolbar({
   savedOnly,
   savedCount,
   onToggleSavedOnly,
+  attended,
 }: {
   view: EditorialViewMode
   onViewChange: (view: EditorialViewMode) => void
@@ -32,6 +33,8 @@ export function PlatformEventsToolbar({
   savedOnly: boolean
   savedCount: number
   onToggleSavedOnly: () => void
+  /** 로그인해서 참석 기록을 읽었을 때만 넘긴다 — 없으면 칩을 그리지 않는다 */
+  attended?: { on: boolean; count: number; onToggle: () => void }
 }) {
   const none = selectedChains.length === 0
 
@@ -64,15 +67,28 @@ export function PlatformEventsToolbar({
           )
         })}
       </div>
-      <button
-        type="button"
-        aria-pressed={savedOnly}
-        onClick={onToggleSavedOnly}
-        className={`${chip} sm:ml-auto ${savedOnly ? chipOn : chipOff}`}
-      >
-        <Heart size={15} aria-hidden fill={savedOnly ? 'currentColor' : 'none'} />
-        관심 행사만 ({savedCount})
-      </button>
+      <div className="flex flex-wrap gap-2 sm:ml-auto">
+        <button
+          type="button"
+          aria-pressed={savedOnly}
+          onClick={onToggleSavedOnly}
+          className={`${chip} ${savedOnly ? chipOn : chipOff}`}
+        >
+          <Heart size={15} aria-hidden fill={savedOnly ? 'currentColor' : 'none'} />
+          관심 행사만 ({savedCount})
+        </button>
+        {attended && (
+          <button
+            type="button"
+            aria-pressed={attended.on}
+            onClick={attended.onToggle}
+            className={`${chip} ${attended.on ? chipOn : chipOff}`}
+          >
+            <CalendarCheck size={15} aria-hidden />
+            참석한 행사만 ({attended.count})
+          </button>
+        )}
+      </div>
     </div>
   )
 }

@@ -208,6 +208,11 @@ test('filtering keeps events of any selected chain and, when asked, only the sav
   assert.deepEqual(ids([], new Set(['k', 'gone'])), ['k'])
   assert.deepEqual(ids(['avalanche'], new Set(['k'])), [])
   assert.deepEqual(ids([], new Set()), [])
+  // 참석한 행사만 — 체인 · 관심 행사와 함께 걸린다
+  const attended = (chains: string[], attendedIds: ReadonlySet<string>) =>
+    filterPlatformEvents(events, { chains, savedIds: null, attendedIds }).map((e) => e.id)
+  assert.deepEqual(attended([], new Set(['a', 'k'])), ['a', 'k'])
+  assert.deepEqual(attended(['web3-kr'], new Set(['a', 'k'])), ['k'])
 })
 
 test('the list shows events that are not over; the calendar also keeps past ones, marked past', () => {

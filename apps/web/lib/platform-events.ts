@@ -125,13 +125,16 @@ export interface PlatformEventFilter {
   chains: string[]
   // Non-null keeps only the saved events.
   savedIds: ReadonlySet<string> | null
+  // Non-null keeps only the events I marked as attended.
+  attendedIds?: ReadonlySet<string> | null
 }
 
 export function filterPlatformEvents(events: EventEntry[], filter: PlatformEventFilter): EventEntry[] {
-  const { chains, savedIds } = filter
+  const { chains, savedIds, attendedIds } = filter
   return events.filter(
     (event) =>
       (!savedIds || savedIds.has(event.id)) &&
+      (!attendedIds || attendedIds.has(event.id)) &&
       (!chains.length || eventChainKeys(event).some((key) => chains.includes(key)))
   )
 }

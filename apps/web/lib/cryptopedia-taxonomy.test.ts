@@ -8,11 +8,11 @@ import {
   resolveParentScreen,
 } from './cryptopedia-taxonomy'
 
-test('puts the ecosystem collection first', () => {
+test('puts the ecosystem collection first, with 개발 업데이트 at the top of LIVE', () => {
   assert.equal(DEFAULT_SCREEN_ID, 'ecosystem')
   assert.deepEqual(
     PRIMARY_NAV.map((item) => item.id),
-    ['projects', 'macro', 'events', 'updates']
+    ['updates', 'projects', 'macro', 'events']
   )
 })
 

@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { AccountControl } from '@/components/auth/account-control'
 import chainCatalog from '@/public/cryptopedia/chains.json'
 import { isPublished, type HubData } from '@/lib/cryptopedia-hub'
-import { addPath, dismissOnboarding, setProfile } from '@/lib/learner/actions'
+import { addPath, setProfile } from '@/lib/learner/actions'
 import { computeRoute, pathTargets } from '@/lib/learner/route'
 import {
   EXPERIENCE_IDS,
@@ -579,9 +579,13 @@ function CheckBox({ on }: { on: boolean }) {
   )
 }
 
+/* 이 탭에서 '나가기'를 눌렀는지 — 새로 들어오면(새로고침 · 새 탭) 다시 묻는다 */
+let exitedThisVisit = false
+
 /* 블록체인 지식 홈에 들어오자마자 띄우는 전체 화면 설문.
-   저장된 경로가 없고 '나가기'를 누른 적 없을 때만 — 나가기는 기억하고, 이후엔 사이드바 '내 학습 경로'로 시작한다.
-   기록을 읽기 전(첫 화면)에는 아무것도 그리지 않는다. */
+   저장된 경로가 없으면 들어올 때마다 띄운다. '나가기'는 이번 방문에서만 닫는다 — 앱 안에서 다른 화면을 보고
+   홈으로 돌아와도 다시 뜨지 않고, 다음에 /knowledge 로 새로 들어오면 다시 뜬다.
+   (예전에 저장된 onboardingDismissed 는 보지 않는다.) 기록을 읽기 전(첫 화면)에는 아무것도 그리지 않는다. */
 export function KnowledgeOnboarding({
   hub,
   onCreated,
@@ -590,12 +594,16 @@ export function KnowledgeOnboarding({
   onCreated: (pathId: string) => void
 }) {
   const { state } = useLearner()
-  if (!state || state.paths.length > 0 || state.ui.onboardingDismissed) return null
+  const [exited, setExited] = useState(exitedThisVisit)
+  if (!state || state.paths.length > 0 || exited) return null
   return (
     <MyPathOnboarding
       hub={hub}
       fullscreen
-      onExit={() => updateLearner(dismissOnboarding)}
+      onExit={() => {
+        exitedThisVisit = true
+        setExited(true)
+      }}
       onCreated={onCreated}
     />
   )

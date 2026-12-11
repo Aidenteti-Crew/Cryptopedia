@@ -10,7 +10,7 @@ import {
   updatesForConcept,
 } from '@/lib/concept-ecosystem'
 import { cryptopediaRepository } from '@/lib/cryptopedia-repository'
-import { navHref } from '@/lib/cryptopedia-routes'
+import { navHref, updateHref } from '@/lib/cryptopedia-routes'
 import type { ContentEntry, EcosystemProject } from '@/lib/cryptopedia-types'
 
 /* 개념 페이지의 LIVE 연결 두 칸 — 본문: 이 개념의 최근 변화(개발 업데이트) · 오른쪽 칸: 이 개념을 쓰는 프로젝트.
@@ -70,18 +70,13 @@ export function ConceptRecentChanges({
       <ul className="mt-3 space-y-2.5">
         {recent.slice(0, UPDATE_LIMIT).map((update, index) => (
           <li key={update.id} className="text-sm">
-            {update.sourceUrl ? (
-              <a
-                href={update.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--editorial-ink)] underline decoration-[var(--editorial-line)] underline-offset-4 hover:text-[var(--editorial-accent)]"
-              >
-                {update.title} ↗
-              </a>
-            ) : (
-              <span className="text-[var(--editorial-ink)]">{update.title}</span>
-            )}
+            {/* 원문 대신 우리 요약(개발 업데이트 상세)으로 — 원문 링크는 그 상세에 있다 */}
+            <Link
+              href={updateHref(update.id)}
+              className="text-[var(--editorial-ink)] underline decoration-[var(--editorial-line)] underline-offset-4 hover:text-[var(--editorial-accent)]"
+            >
+              {update.title}
+            </Link>
             <span className="ml-2 text-xs text-[var(--editorial-muted)]">
               {[update.sourceName, update.version].filter(Boolean).join(' · ')}
             </span>

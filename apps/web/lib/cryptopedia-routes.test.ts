@@ -86,9 +86,6 @@ test('editorial URLs have individual Next.js route entry points', () => {
     '/knowledge/events/[id]',
     '/(ecosystem)/updates',
     '/(ecosystem)/builder-test',
-    '/(learn)/concepts',
-    '/(learn)/skills',
-    '/(learn)/academy',
     '/(learn)/concepts/[id]',
     '/(learn)/skills/[id]',
     '/(learn)/academy/[id]',
@@ -102,12 +99,23 @@ test('editorial URLs have individual Next.js route entry points', () => {
     )
     assert.ok(existsSync(routeFile), `missing route file: ${path}`)
   }
+  // LEARN 챕터 목록 화면은 없앴다 — next.config.mjs 가 대표 화면으로 넘긴다
+  for (const path of ['/(learn)/concepts', '/(learn)/skills', '/(learn)/academy']) {
+    const routeFile = fileURLToPath(new URL(`../app/(chainery)${path}/page.tsx`, import.meta.url))
+    assert.ok(!existsSync(routeFile), `chapter list page should stay removed: ${path}`)
+  }
 })
 
 test('the 행사·이벤트 menu opens the platform /events page', () => {
   assert.equal(navHref('events'), '/events')
   assert.equal(navHref('updates'), '/updates')
   assert.equal(navHref('ecosystem'), '/knowledge')
+})
+
+test('LEARN chapters open their main page, not a list page', () => {
+  assert.equal(navHref('fundamentals'), '/concepts/glossary')
+  assert.equal(navHref('academy'), '/academy/skill-graph')
+  assert.equal(navHref('builders'), '/skills/skill-library')
 })
 
 test('opening 행사·이벤트 from a chain preselects that chain, and only chain-shaped values are taken', () => {
