@@ -59,12 +59,14 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased" suppressHydrationWarning>
         {children}
-        {/* Google Tag Manager — 모든 페이지에 한 번 로드 */}
+        {/* Google Tag Manager + GA4(G-RFLH2THW0B) — 모든 페이지에 한 번 로드 */}
         <Script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K8KLDFTG" strategy="afterInteractive" />
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-RFLH2THW0B" strategy="afterInteractive" />
         <Script id="gtm-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
+gtag('js', new Date());
+gtag('config', 'G-RFLH2THW0B');`}
         </Script>
       </body>
     </html>
