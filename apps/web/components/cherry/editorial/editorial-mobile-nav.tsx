@@ -43,6 +43,7 @@ export function EditorialMobileNav({
           activeScreen={activeScreen}
           activeEntryId={activeEntryId}
           activeChainId={activeChainId}
+          navArea="mobile_menu"
           onSelect={(id: ScreenId) => {
             onSelect(id)
             setOpen(false)

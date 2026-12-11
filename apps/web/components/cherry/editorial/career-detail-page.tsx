@@ -23,6 +23,7 @@ import { useCareerPrefs } from '@/lib/career-account'
 import { AboutHeader } from './about-header'
 import { CareerStarButton } from './career-star-button'
 import { JobBadges } from './career-badges'
+import { track } from '@/lib/analytics'
 
 /* 채용 공고 상세 (/careers/[id]) — 목록과 같은 흰 바탕 화면.
    수집한 원문 공고를 AI 로 한국어 정리한 것(요약 · 주요 업무 · 자격 요건 · 우대 · 근무 조건)을 보이고,
@@ -56,6 +57,7 @@ export function CareerDetailPage({
   const starred = prefs.starredJobIds.includes(job.id)
   const toggleStar = () => {
     const rest = prefs.starredJobIds.filter((id) => id !== job.id)
+    track('career_star', { career_id: job.id, action: starred ? 'remove' : 'add' })
     void update({ starredJobIds: starred ? rest : [...rest, job.id] })
   }
 

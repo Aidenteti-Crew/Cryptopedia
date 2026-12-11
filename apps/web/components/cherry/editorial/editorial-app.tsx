@@ -48,6 +48,7 @@ import { getEditorialBreadcrumbs, menuEntryFor } from './editorial-breadcrumb'
 import { useEditorialChain } from './editorial-chain-provider'
 import { getChainTheme } from '@/lib/chain-theme'
 import { navHref, pathForEditorialView } from '@/lib/cryptopedia-routes'
+import { track } from '@/lib/analytics'
 
 export type EditorialView =
   | { kind: 'screen'; id: ScreenId }
@@ -466,6 +467,7 @@ export function EditorialApp({
       chainTheme={chainTheme}
       onLogoClick={() => router.push('/')}
       onSelectChain={(chain) => {
+        track('select_chain', { chain_id: chain.id })
         setActiveChain(chain)
         selectScreen('ecosystem')
       }}

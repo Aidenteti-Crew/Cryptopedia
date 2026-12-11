@@ -33,6 +33,7 @@ import { AboutHeader } from './about-header'
 import { JobBadges } from './career-badges'
 import { CareerProfileFields, Chip } from './career-fields'
 import { CareerStarButton } from './career-star-button'
+import { track } from '@/lib/analytics'
 
 /* 채용 (/careers) — 블록체인 지식과 같은 흰 바탕 화면(읽기 쉬움이 우선). 깊이 없이 한 화면:
    왼쪽 = 내 조건(체크하는 즉시 반영), 오른쪽 = 검색 + 공고 목록.
@@ -106,6 +107,7 @@ export function CareersPage({ data, pinned = [] }: { data: CareersData; pinned?:
 
   const toggleStar = (id: string) => {
     const next = starred.includes(id) ? starred.filter((item) => item !== id) : [...starred, id]
+    track('career_star', { career_id: id, action: starred.includes(id) ? 'remove' : 'add' })
     void savePrefs({ starredJobIds: next })
   }
 

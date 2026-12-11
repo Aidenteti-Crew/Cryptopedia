@@ -13,6 +13,7 @@ import { AccountControl } from '@/components/auth/account-control'
 
 import { EditorialBrand } from './editorial-brand'
 import styles from './about-page.module.css'
+import { track } from '@/lib/analytics'
 
 /* 플랫폼 헤더 — 입구(/)와 채용·행사 페이지가 함께 쓰는, 화면 위에 떠 있는 가로 헤더.
    왼쪽: 로고 + 플랫폼 메뉴(채용 · 행사/이벤트 · 블록체인 지식), 오른쪽: 비워 둔 자리(나중에 로그인·내 정보).
@@ -91,6 +92,7 @@ export function AboutHeader({ light = false }: { light?: boolean } = {}) {
               <Link
                 href={menu.href}
                 {...tabProps(menu.newTab)}
+                onClick={() => track('nav_click', { nav_area: 'home_header', nav_group: menu.id, nav_item: menu.id })}
                 className={styles.headerLink}
                 data-open={menu.id === openMenuId || undefined}
                 aria-expanded={menu.id === openMenuId}
@@ -109,7 +111,10 @@ export function AboutHeader({ light = false }: { light?: boolean } = {}) {
                       href={child.href}
                       {...tabProps(shownMenu.newTab)}
                       className={styles.submenuLink}
-                      onClick={() => setOpenMenuId(null)}
+                      onClick={() => {
+                        track('nav_click', { nav_area: 'home_header', nav_group: shownMenu.id, nav_item: child.href })
+                        setOpenMenuId(null)
+                      }}
                     >
                       {child.label}
                     </Link>
@@ -156,7 +161,10 @@ function PlatformMobileNav() {
               <Link
                 href={menu.href}
                 {...tabProps(menu.newTab)}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  track('nav_click', { nav_area: 'home_mobile', nav_group: menu.id, nav_item: menu.id })
+                  setOpen(false)
+                }}
                 className="block px-3 py-2 text-[15px] text-[var(--editorial-ink)] hover:bg-[var(--editorial-hover)]"
               >
                 {menu.label}
@@ -166,7 +174,10 @@ function PlatformMobileNav() {
                   key={child.href}
                   href={child.href}
                   {...tabProps(menu.newTab)}
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    track('nav_click', { nav_area: 'home_mobile', nav_group: menu.id, nav_item: child.href })
+                    setOpen(false)
+                  }}
                   className="block py-1.5 pl-6 pr-3 text-[13.5px] text-[var(--editorial-muted)] hover:text-[var(--editorial-ink)]"
                 >
                   {child.label}
