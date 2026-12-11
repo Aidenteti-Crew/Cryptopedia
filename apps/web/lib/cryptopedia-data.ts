@@ -278,7 +278,7 @@ export function createCryptopediaRepository(
       const fetchStatus = async (eventStatus: string) => {
         const first = await loadJson(
           liveFetch,
-          `${apiBase}/events?chain=${encodeURIComponent(chainId)}&status=${eventStatus}&limit=100`,
+          `${apiBase}/events?scope=${encodeURIComponent(chainId)}&status=${eventStatus}&limit=100`,
           eventFeedResponseSchema
         )
         const items = [...first.items]
@@ -290,7 +290,7 @@ export function createCryptopediaRepository(
           seen.add(cursor)
           const page = await loadJson(
             liveFetch,
-            `${apiBase}/events?chain=${encodeURIComponent(chainId)}&status=${eventStatus}&limit=100&cursor=${encodeURIComponent(cursor)}`,
+            `${apiBase}/events?scope=${encodeURIComponent(chainId)}&status=${eventStatus}&limit=100&cursor=${encodeURIComponent(cursor)}`,
             eventFeedResponseSchema
           )
           items.push(...page.items)

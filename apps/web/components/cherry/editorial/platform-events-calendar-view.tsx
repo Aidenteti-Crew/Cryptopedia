@@ -42,7 +42,7 @@ export function PlatformEventsCalendarView({
           </div>
         ) : (
           <p className="mt-3 border border-[var(--editorial-line)] p-5 text-sm text-[var(--editorial-muted)]">
-            이 날은 예정된 행사가 없어요.
+            {day < today ? '이 날은 행사가 없었어요.' : '이 날은 예정된 행사가 없어요.'}
           </p>
         )}
       </section>

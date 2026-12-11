@@ -2,6 +2,7 @@ import type { EventStatus } from './event-query';
 import type { RegistrationStatus } from './registration-status';
 import type { UpdateEvidence } from './update-evidence';
 import type { ProtocolStageView } from './protocol-stage';
+import type { ChangeLine } from './update-explanation';
 
 // Response shapes. EventEntry/EventFeedResponse mirror apps/web/lib/cryptopedia-types.ts;
 // the ecosystem items extend the frontend ContentEntry with the extra fields the crawler knows.
@@ -75,6 +76,8 @@ export interface ContentFeedItem {
   activations?: UpdateEvidence['activations'];
   // Proposals (ACP) only: where the proposal stands, decided from its document, not by the LLM.
   protocolStage?: ProtocolStageView | null;
+  // Updates only: what changed, each line with the source it rests on.
+  whatChanged?: ChangeLine[];
   // Learning concepts (ontology ids) the classifier linked this item to; [] when none.
   conceptIds?: string[];
 }

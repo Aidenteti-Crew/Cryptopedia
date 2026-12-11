@@ -10,6 +10,7 @@ import { eventsChainParam } from '@/lib/cryptopedia-routes'
 import { calendarDay } from '@/lib/editorial-discovery'
 import { useEventBookmarks } from '@/lib/event-bookmarks'
 import {
+  calendarEvents,
   chainOptions,
   withSelectedChains,
   eventHref,
@@ -63,13 +64,16 @@ export function PlatformEventsPage() {
 
   const allEvents = state.status === 'ready' ? state.events : null
   const listed = useMemo(() => (allEvents ? listedEvents(allEvents) : []), [allEvents])
+  // The calendar also draws past events (faded); the list keeps only those not yet over.
+  const inCalendar = useMemo(() => (allEvents ? calendarEvents(allEvents) : []), [allEvents])
+  const pool = view === 'calendar' ? inCalendar : listed
   // 미리 고른 체인에 아직 행사가 없어도 칩은 보여야 풀 수 있다
-  const options = useMemo(() => withSelectedChains(chainOptions(listed), chains), [listed, chains])
+  const options = useMemo(() => withSelectedChains(chainOptions(pool), chains), [pool, chains])
   const savedIds = useMemo(() => new Set(bookmarks.ids), [bookmarks.ids])
-  const savedCount = listed.filter((event) => savedIds.has(event.id)).length
+  const savedCount = pool.filter((event) => savedIds.has(event.id)).length
   const shown = useMemo(
-    () => filterPlatformEvents(listed, { chains, savedIds: savedOnly ? savedIds : null }),
-    [listed, chains, savedOnly, savedIds]
+    () => filterPlatformEvents(pool, { chains, savedIds: savedOnly ? savedIds : null }),
+    [pool, chains, savedOnly, savedIds]
   )
   const groups = groupPlatformEvents(shown, now)
   const filtering = chains.length > 0 || savedOnly

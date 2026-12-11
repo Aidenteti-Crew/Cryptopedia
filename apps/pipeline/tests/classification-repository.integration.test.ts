@@ -118,10 +118,21 @@ describe.skipIf(!url)('classification-repository (real Postgres)', () => {
       activatedAt: null,
       importance: 3,
       publishedAt: new Date('2026-10-01T00:00:00Z'),
+      whatChanged: [{ text: '스냅샷이 빨라져요.', source: 1, evidence: 'Faster state sync snapshots' }],
+      unsupportedLines: 0,
       stage: null,
     }
     expect(await insertCategoryRecord(connection.query, articleId, tech)).toBe(true)
     expect(await insertCategoryRecord(connection.query, articleId, tech)).toBe(false)
+    const stored = await connection.query(
+      'SELECT what_changed FROM content.tech_update WHERE article_raw_id = $1 AND revoked_at IS NULL',
+      [articleId]
+    )
+    expect(stored.rows).toEqual([
+      {
+        what_changed: [{ text: '스냅샷이 빨라져요.', source: 1, evidence: 'Faster state sync snapshots' }],
+      },
+    ])
   })
 
   it('stores a GENERAL post once per article', async () => {

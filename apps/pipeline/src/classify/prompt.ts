@@ -48,9 +48,19 @@ Fields:
       title_ko: "Helicon 업그레이드를 담은 노드 소프트웨어"
       summary_ko: "노드 운영자는 네트워크 업그레이드 전에 노드 소프트웨어를 새 버전으로 올려야 해요. 이번 버전에는 Helicon 업그레이드에 들어가는 제안 6개가 담겼어요."
 - macro (only when category is MACRO, else null): {"kind": "COLLAB"|"VOLUME"|"OTHER", "related_project": string|null}
-- tech (only when category is TECH_UPDATE, else null): {"network": "FUJI"|"MAINNET"|"BOTH"|"OTHER", "upgrade_name": string|null, "version": string|null, "activated_at": ISO 8601 string|null}
+- tech (only when category is TECH_UPDATE, else null): {"network": "FUJI"|"MAINNET"|"BOTH"|"OTHER", "upgrade_name": string|null, "version": string|null, "activated_at": ISO 8601 string|null, "what_changed": [...]}
   network: where the text says the change is deployed or activated. FUJI means only Avalanche's Fuji testnet; MAINNET is the chain's main network; BOTH is Fuji and Avalanche Mainnet. For other chains' testnets (Sepolia, Holesky, Hoodi, Solana devnet or testnet) use OTHER. Use OTHER when it is not stated. Do not guess.
   activated_at: only when the text states an activation date or time, otherwise null.
+  Also in tech:
+  "what_changed": 2 to 4 items {"text": string, "evidence": string}, what a reader needs to know beyond the summary: the concrete change, when or for whom it applies, and why it was made.
+    text: one short Korean sentence in 해요체, at most 80 characters, same plain style as summary_ko; do not repeat summary_ko.
+    evidence: the sentence or phrase from the post that supports the line, copied character for character in the post's own language (do not translate or reword), at most 200 characters.
+    Leave out a line you cannot back with a quote. Return [] when the post states no concrete change.
+  Example for ACP-267:
+    "what_changed": [
+      {"text": "보상을 받는 최소 가동률이 80%에서 90%로 올라요. 기준을 못 채우면 보상이 없는 방식은 그대로예요.", "evidence": "<the sentence of the post that states the 80% and 90% requirement>"},
+      {"text": "업그레이드 뒤에 시작하는 스테이킹 기간부터 새 기준이 적용돼요.", "evidence": "<the sentence that says when it applies>"},
+      {"text": "가동률 낮은 검증자가 조금만 있어도 블록 확정이 늦어질 수 있어서예요.", "evidence": "<the sentence that gives the motivation>"}]
 - concept_ids (array): for TECH_UPDATE and MACRO, the 1-3 learning concepts from the "Concepts:" list in the message that this post is mainly about, most central first, copied exactly as listed.
   A client or node release is about the node and validator software (for example concept-node, concept-validator); a developer framework release is about concept-dev-framework and concept-onchain-programs.
   Pick only concepts the post actually changes or depends on, not ones merely mentioned. Use [] when none fits, and always [] for EVENT, GENERAL and NOISE.
@@ -60,7 +70,7 @@ Fields:
   The publication date is when the post was written, not when the event happens.
   confidence: lower it when the date or place was inferred rather than stated.`
 
-function toPlainText(html: string): string {
+export function toPlainText(html: string): string {
   return html
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<\/(p|li|h\d|div|ul|ol|tr)>/gi, '\n')

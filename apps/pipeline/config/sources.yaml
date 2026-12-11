@@ -265,6 +265,41 @@ sources:
       calendar_id: 'cal-5x1GA3vKpLS1cRG'
 
   # ── 국내 Web3 행사·공지 (feed scope web3-kr) ─────────────────────────────
+  # Luma crypto category searched around Seoul, kept to events held in Korea. Korean Web3 hosts
+  # mostly make one-off event pages rather than calendars, so the category listing (hosts tag
+  # their own events "crypto") is the one place they gather. Read through Luma's public web API
+  # (api.lu.ma, no robots rule against it); it is unpublished and may change. Luma's terms leave
+  # event content with the hosts: we keep the title, time, place and a short description and
+  # link every event back to its Luma page for registration (decided 2026-12-10).
+  - url: 'https://luma.com/crypto'
+    chain: 'web3-kr'
+    source_name: 'Luma: 국내 크립토 행사'
+    source_type: 'WEBSITE'
+    adapter: 'LUMA_DISCOVER'
+    content_kind: 'EVENT'
+    authority: 'THIRD_PARTY'
+    min_interval_hours: 23
+    luma_discover:
+      category_id: 'cat-crypto'
+      latitude: 37.5665
+      longitude: 126.978
+      country_code: 'KR'
+
+  # TokenPost event board: where Korean blockchain hosts list meetups, conferences and hackathons
+  # (Seoul, Busan and online), most with a sign-up link to Luma or Event-us. robots.txt allows
+  # every crawler. Reads the newest 3 list pages and each event page, 1s apart. A listing that a
+  # Luma calendar already holds (same Luma link, or same start and a matching title) is not
+  # stored, so the Luma source above stays the one shown. Kept: facts and a short description,
+  # linked back to TokenPost and the host's page (decided 2026-12-10).
+  - url: 'https://www.tokenpost.kr/event'
+    chain: 'web3-kr'
+    source_name: '토큰포스트 이벤트'
+    source_type: 'WEBSITE'
+    adapter: 'TOKENPOST_EVENTS'
+    content_kind: 'EVENT'
+    authority: 'THIRD_PARTY'
+    min_interval_hours: 23
+
   # KISA 공지사항: server-rendered board, no login. robots.txt answers 403 (none published);
   # read once a day, 2 list pages (~20 posts), ≥2s between requests. RSS (/rss/401) has only the
   # latest 10 titles and no body, so the board itself is read.

@@ -4,6 +4,7 @@ import test from 'node:test'
 import type { EventEntry } from './cryptopedia-types'
 import {
   calendarEntries,
+  calendarEvents,
   chainLabel,
   chainOptions,
   withSelectedChains,
@@ -209,7 +210,7 @@ test('filtering keeps events of any selected chain and, when asked, only the sav
   assert.deepEqual(ids([], new Set()), [])
 })
 
-test('the calendar lists events that are not over, whatever their day', () => {
+test('the list shows events that are not over; the calendar also keeps past ones, marked past', () => {
   const events = [
     event('up', '2026-11-11T09:00:00+09:00'),
     event('past', '2026-11-11T09:00:00+09:00', { status: 'PAST' }),
@@ -217,6 +218,11 @@ test('the calendar lists events that are not over, whatever their day', () => {
     event('postponed', '2026-11-11T09:00:00+09:00', { status: 'POSTPONED' }),
   ]
   assert.deepEqual(listedEvents(events).map((e) => e.id), ['up', 'postponed'])
+  assert.deepEqual(calendarEvents(events).map((e) => e.id), ['up', 'past', 'postponed'])
+  assert.deepEqual(
+    calendarEntries(calendarEvents(events)).map(({ id, past }) => [id, past ?? false]),
+    [['up', false], ['past', true], ['postponed', false]]
+  )
 })
 
 test('a multi-day event covers each of its days and an odd end date does not hide it', () => {

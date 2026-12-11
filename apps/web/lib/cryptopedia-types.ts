@@ -74,6 +74,11 @@ export const contentEntrySchema = z.object({
     })
     .nullable()
     .optional(),
+  // Updates only: what changed, each line with the number of the source it rests on (1 = the
+  // update's own source page) and the words there.
+  whatChanged: z
+    .array(z.object({ text: z.string().min(1), source: z.number().int().min(1), evidence: z.string().min(1) }))
+    .optional(),
   publishedAt: isoDateTimeSchema.optional(),
   collectedAt: isoDateTimeSchema.optional(),
   startsAt: isoDateTimeSchema.optional(),

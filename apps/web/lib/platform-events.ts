@@ -136,9 +136,14 @@ export function filterPlatformEvents(events: EventEntry[], filter: PlatformEvent
   )
 }
 
-// What the list and the calendar both show: not yet over, not cancelled.
+// What the list shows: not yet over, not cancelled.
 export function listedEvents(events: EventEntry[]): EventEntry[] {
   return events.filter((event) => LISTED.has(event.status))
+}
+
+// What the calendar shows: past events too (drawn faded), so a past month is not blank. Cancelled stay out.
+export function calendarEvents(events: EventEntry[]): EventEntry[] {
+  return events.filter((event) => event.status !== 'CANCELLED')
 }
 
 // First and last Seoul day of an event; an end that falls before the start is ignored.
@@ -153,12 +158,19 @@ export interface CalendarEntry {
   title: string
   day: string
   endDay?: string
+  past?: boolean
 }
 
 export function calendarEntries(events: EventEntry[]): CalendarEntry[] {
   return events.map((event) => {
     const { first, last } = eventSpan(event)
-    return { id: event.id, title: eventTitle(event.title), day: first, ...(last > first ? { endDay: last } : {}) }
+    return {
+      id: event.id,
+      title: eventTitle(event.title),
+      day: first,
+      ...(last > first ? { endDay: last } : {}),
+      ...(event.status === 'PAST' ? { past: true } : {}),
+    }
   })
 }
 

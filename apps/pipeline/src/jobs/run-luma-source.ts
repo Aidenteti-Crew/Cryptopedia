@@ -1,6 +1,16 @@
-import { LumaCalendarAdapter } from '../adapters/luma-calendar-adapter.js'
+import { LumaCalendarAdapter, type CalendarCollectionResult } from '../adapters/luma-calendar-adapter.js'
+import { LumaDiscoverAdapter } from '../adapters/luma-discover-adapter.js'
+import { TokenPostEventAdapter } from '../adapters/tokenpost-event-adapter.js'
+import type { AdapterCursor } from '../ingestion/contracts.js'
 import type { SourceConfig } from '../config/source-config.js'
-import { absorbDuplicateEvents, upsertChainEvents } from '../db/chain-event-repository.js'
+import {
+  absorbBoardDuplicates,
+  absorbDuplicateEvents,
+  findCalendarDuplicate,
+  upsertChainEvents,
+} from '../db/chain-event-repository.js'
+import { isCalendarEventKey } from '../events/dedup.js'
+import type { ChainEventInput } from '../events/types.js'
 import type { QueryFn } from '../db/query.js'
 import {
   getOrCreateSource,
@@ -20,12 +30,37 @@ export interface RunLumaSourceResult {
   skipped: Record<string, number>
 }
 
+export interface EventFeedAdapter {
+  collect(source: SourceConfig, cursor?: AdapterCursor): Promise<CalendarCollectionResult>
+}
+
+function defaultAdapter(source: SourceConfig): EventFeedAdapter {
+  if (source.adapter === 'LUMA_DISCOVER') return new LumaDiscoverAdapter()
+  if (source.adapter === 'TOKENPOST_EVENTS') return new TokenPostEventAdapter()
+  return new LumaCalendarAdapter()
+}
+
+// Board listings a Luma calendar already holds are left out, so one event is stored once.
+async function withoutCalendarDuplicates(
+  query: QueryFn,
+  events: ChainEventInput[],
+  skipped: Record<string, number>
+): Promise<ChainEventInput[]> {
+  const kept: ChainEventInput[] = []
+  for (const event of events) {
+    if (!isCalendarEventKey(event.eventKey) && (await findCalendarDuplicate(query, event))) {
+      skipped['already on a Luma calendar'] = (skipped['already on a Luma calendar'] ?? 0) + 1
+    } else kept.push(event)
+  }
+  return kept
+}
+
 // Calendar events are structured already, so they go straight to content.chain_event with no
 // article row and no LLM step. Same source lifecycle as the other runners.
 export async function runLumaSource(
   query: QueryFn,
   source: SourceConfig,
-  adapter = new LumaCalendarAdapter()
+  adapter: EventFeedAdapter = defaultAdapter(source)
 ): Promise<RunLumaSourceResult> {
   const sourceRecord = await getOrCreateSource(query, {
     urlHandle: source.url,
@@ -39,7 +74,8 @@ export async function runLumaSource(
     if (result.status === 'NOT_MODIFIED') {
       // Posts classified since the last import may duplicate calendar events, so this runs even
       // when the calendar itself did not change.
-      const absorbed = await absorbDuplicateEvents(query, source.chain)
+      const absorbed =
+        (await absorbDuplicateEvents(query, source.chain)) + (await absorbBoardDuplicates(query))
       await recordSourceSuccess(query, sourceRecord.id)
       return {
         status: 'NOT_MODIFIED',
@@ -51,8 +87,10 @@ export async function runLumaSource(
       }
     }
 
-    const { inserted, updated } = await upsertChainEvents(query, result.events)
-    const absorbed = await absorbDuplicateEvents(query, source.chain)
+    const events = await withoutCalendarDuplicates(query, result.events, result.skipped)
+    const { inserted, updated } = await upsertChainEvents(query, events)
+    const absorbed =
+      (await absorbDuplicateEvents(query, source.chain)) + (await absorbBoardDuplicates(query))
     await setSourceCursor(query, sourceRecord.id, result.cursor)
     await recordSourceSuccess(query, sourceRecord.id)
     return {

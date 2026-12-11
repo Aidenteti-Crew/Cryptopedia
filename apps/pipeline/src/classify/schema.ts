@@ -41,11 +41,32 @@ const macroSchema = z.object({
   related_project: optionalText,
 })
 
+// Keeps the well-formed items of a list and drops the rest, so one bad line does not cost the
+// whole classification.
+function listOf<T extends z.ZodTypeAny>(item: T, max: number) {
+  return z
+    .array(z.unknown())
+    .catch([])
+    .transform((items) =>
+      items
+        .map((value) => item.safeParse(value))
+        .filter((r): r is z.SafeParseSuccess<z.infer<T>> => r.success)
+        .map((r) => r.data)
+        .slice(0, max)
+    )
+}
+
+const changeLineSchema = z.object({
+  text: z.string().trim().min(1).max(200),
+  evidence: z.string().trim().min(1).max(400),
+})
+
 const techSchema = z.object({
   network: z.enum(['FUJI', 'MAINNET', 'BOTH', 'OTHER']).catch('OTHER'),
   upgrade_name: optionalText,
   version: optionalText,
   activated_at: optionalDateTime,
+  what_changed: listOf(changeLineSchema, 4),
 })
 
 const eventSchema = z.object({
@@ -84,3 +105,4 @@ export const classificationSchema = z.object({
 
 export type Classification = z.infer<typeof classificationSchema>
 export type EventExtraction = z.infer<typeof eventSchema>
+export type ChangeLine = z.infer<typeof changeLineSchema>

@@ -45,8 +45,8 @@ export interface ClassifySummary {
   stoppedEarly?: string
 }
 
-function bump(counter: Record<string, number>, key: string): void {
-  counter[key] = (counter[key] ?? 0) + 1
+function bump(counter: Record<string, number>, key: string, by = 1): void {
+  counter[key] = (counter[key] ?? 0) + by
 }
 
 export async function runClassify(
@@ -103,6 +103,7 @@ export async function runClassify(
             publishedAt: article.publishedAt,
             contentKind: sourceInfo.contentKind,
             chain: sourceInfo.chain,
+            body: article.body,
           },
           outcome.classification,
           article.url
@@ -135,6 +136,9 @@ export async function runClassify(
           bump(summary.inserted, record.type)
         }
         if (skippedReason) bump(summary.skipped, skippedReason)
+        if (record?.type === 'TECH_UPDATE' && record.unsupportedLines) {
+          bump(summary.skipped, 'change line without a quote in the post', record.unsupportedLines)
+        }
         summary.succeeded++
         bump(summary.byCategory, outcome.classification.category)
       } catch (error) {

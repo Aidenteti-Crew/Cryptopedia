@@ -251,7 +251,7 @@ describe('runClassify', () => {
     })
 
     const insert = writes.find((w) => w.sql.startsWith('INSERT INTO content.tech_update'))
-    expect(insert?.params.slice(12)).toEqual([
+    expect(insert?.params.slice(12, 19)).toEqual([
       'PROPOSED',
       'Status: Proposed',
       acp.url,
@@ -262,12 +262,38 @@ describe('runClassify', () => {
     ])
   })
 
+  it('stores only the change lines whose quote is in the post', async () => {
+    const { query, writes } = fakeQuery([
+      { ...row('1', 'Release'), body: '<p>This release <b>removes</b> five deprecated APIs.</p>' },
+    ])
+    const lines = JSON.stringify({
+      category: 'TECH_UPDATE',
+      importance: 3,
+      summary_ko: '요약',
+      tech: {
+        network: 'MAINNET',
+        what_changed: [
+          { text: '쓰지 않던 API 5개가 없어져요.', evidence: 'This release removes five deprecated APIs' },
+          { text: '수수료가 내려가요.', evidence: 'Fees are reduced by half for all users' },
+        ],
+      },
+    })
+
+    const summary = await runClassify(query, llmByTitle({ Release: lines }), options)
+
+    const insert = writes.find((w) => w.sql.startsWith('INSERT INTO content.tech_update'))
+    expect(JSON.parse(String(insert?.params[19]))).toEqual([
+      { text: '쓰지 않던 API 5개가 없어져요.', source: 1, evidence: 'This release removes five deprecated APIs' },
+    ])
+    expect(summary.skipped).toEqual({ 'change line without a quote in the post': 1 })
+  })
+
   it('leaves the stage empty for releases and other non-proposal updates', async () => {
     const { query, writes } = fakeQuery([row('1', 'Release')])
 
     await runClassify(query, llmByTitle({ Release: tech }), options)
 
     const insert = writes.find((w) => w.sql.startsWith('INSERT INTO content.tech_update'))
-    expect(insert?.params.slice(12)).toEqual([null, null, null, null, null, null, null])
+    expect(insert?.params.slice(12, 19)).toEqual([null, null, null, null, null, null, null])
   })
 })

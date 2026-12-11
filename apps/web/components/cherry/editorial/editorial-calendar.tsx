@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
-export type CalendarItem = { id: string; title: string; day: string; endDay?: string }
+export type CalendarItem = { id: string; title: string; day: string; endDay?: string; past?: boolean }
 
 export const EDITORIAL_CALENDAR_LAYOUT =
   'grid items-start gap-7 xl:grid-cols-2 xl:[--editorial-list-height:688px]'
@@ -94,19 +94,24 @@ export function EditorialCalendar({
               />
             )
           const key = `${month}-${String(day).padStart(2, '0')}`
-          const events = items.filter((item) => item.day <= key && (item.endDay ?? item.day) >= key)
+          // Events not yet over come first, so a day with both shows the one still ahead.
+          const events = items
+            .filter((item) => item.day <= key && (item.endDay ?? item.day) >= key)
+            .sort((a, b) => Number(Boolean(a.past)) - Number(Boolean(b.past)))
+          const allPast = events.length > 0 && events.every((item) => item.past)
           const titles = events.map((item) => item.title).join(', ')
           return (
             <button
               key={key}
               type="button"
               onClick={() => onSelectDay(key)}
-              aria-label={`${monthNumber}월 ${day}일, ${events.length}건${events.length ? `, ${titles}` : ''}`}
+              aria-label={`${monthNumber}월 ${day}일, ${events.length}건${allPast ? ', 지난 행사' : ''}${events.length ? `, ${titles}` : ''}`}
               aria-pressed={selectedDay === key}
               aria-current={key === todayKey ? 'date' : undefined}
               data-weekday={index % 7}
               data-selected={selectedDay === key}
               data-occupied={events.length > 0}
+              data-past={allPast || undefined}
               data-selection-style={selectionStyle}
               title={events.length ? titles : undefined}
               className="editorial-calendar-cell flex h-[88px] min-w-0 flex-col items-start overflow-hidden px-1.5 py-1.5 text-left sm:h-24 sm:px-2 sm:py-2"
@@ -120,7 +125,7 @@ export function EditorialCalendar({
                 </span>
               </span>
               {events.length > 0 && (
-                <>
+                <span className={`flex w-full flex-col items-start ${allPast ? 'opacity-45' : ''}`}>
                   <span className="mt-1 flex w-full items-center justify-between gap-0.5">
                     <span
                       data-calendar-marker
@@ -133,7 +138,7 @@ export function EditorialCalendar({
                   <span className="mt-0.5 line-clamp-2 w-full break-words text-[10px] leading-4 text-[var(--editorial-muted)] sm:text-[11px]">
                     {events[0].title}
                   </span>
-                </>
+                </span>
               )}
             </button>
           )

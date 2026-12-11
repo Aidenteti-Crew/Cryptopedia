@@ -21,7 +21,9 @@ export function snapshotFileFor(url: string): string | null {
   if (!parsed.pathname.startsWith('/api/')) return null
   const file = fileName(parsed.pathname.slice('/api/'.length), parsed.searchParams)
   if (!file) return null
-  const chain = parsed.searchParams.get('chain') ?? DEFAULT_CHAIN
+  // 행사는 scope 로 묻는다 (scope=all 은 모든 체인 — 굳힌 파일은 체인별이라 기본 체인을 준다)
+  const asked = parsed.searchParams.get('chain') ?? parsed.searchParams.get('scope')
+  const chain = !asked || asked === 'all' ? DEFAULT_CHAIN : asked
   if (!/^[a-z0-9-]+$/.test(chain)) return null
   return `${chain}/${file}`
 }

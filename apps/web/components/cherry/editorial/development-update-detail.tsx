@@ -8,6 +8,7 @@ import { calendarDay } from '@/lib/editorial-discovery'
 import { CHANGE_LABELS, NETWORK_LABELS, updateDateTime } from '@/lib/development-discovery'
 import { UpdateBadges, UpdateSourceLink } from './development-update-row'
 import { ProtocolStageSection } from './protocol-stage-section'
+import { WhatChangedSection } from './update-explanation-section'
 
 export function DevelopmentUpdateDetail({
   entry,
@@ -62,6 +63,7 @@ export function DevelopmentUpdateDetail({
           {entry.summary || '요약이 제공되지 않았습니다. 공식 원문에서 변경 내용을 확인하세요.'}
         </p>
       </section>
+      <WhatChangedSection entry={entry} />
       {entry.protocolStage && <ProtocolStageSection stage={entry.protocolStage} />}
       {!!evidenceGroups.length && (
         <section className="mt-8 border-t border-[var(--editorial-line)] pt-6">
