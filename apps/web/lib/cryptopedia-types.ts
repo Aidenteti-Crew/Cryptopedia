@@ -38,6 +38,8 @@ export const contentEntrySchema = z.object({
   network: z.string().nullable().optional(),
   importance: z.number().min(1).max(5).nullable().optional(),
   importanceReason: z.string().nullable().optional(),
+  /** 분류기가 연결한 학습 개념(ontology id) — 개념 페이지의 "최근 변화" 칸이 쓴다 */
+  conceptIds: z.array(z.string()).optional(),
   prerelease: z.boolean().nullable().optional(),
   compareUrl: z.string().url().nullable().optional(),
   changeFlags: z

@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { filterHubForChain } from '@/lib/cryptopedia-hub'
 import { fullHub, publishedHub, readHubFile } from '@/lib/hub-test-data'
 import { CaseStudyPage } from './case-study-page'
+import { bodyPoints, positionLevels } from './concept-article'
 import { DevelopmentPatchNotes } from './development-patch-notes'
 import { EcosystemLandscape } from './ecosystem-landscape'
 import { HubDetailPage } from './hub-detail-page'
@@ -148,21 +149,90 @@ test('structured concept fields stay inside each concept\'s own sources and rela
   }
 })
 
-test('a concept page reads lede, prerequisites, cited points, status and audience in order', () => {
+test('a concept page reads lede, cited points and audience in order, with sources and no status box', () => {
   const html = renderToStaticMarkup(
     <HubDetailPage id="concept-validator" data={data} onOpen={noop} onOpenInGraph={noop} />
   )
-  const order = ['먼저 읽으면 좋아요', '핵심 포인트', '지금 상태', '누구에게 해당하나요'].map((label) =>
-    html.indexOf(label)
-  )
+  const main = html.slice(0, html.indexOf('aria-label="학습 행동과 근거"'))
+  const order = ['핵심 포인트', '누구에게 해당하나요'].map((label) => main.indexOf(label))
   order.forEach((index) => assert.ok(index > 0))
   assert.deepEqual([...order].sort((a, b) => a - b), order)
-  assert.match(html, /검증자는 합의에 참여하는 주체라서/)
+  // 지금 상태 · 연결 규칙은 뺐다. 앞뒤 개념은 본문이 아니라 오른쪽 위치 칸에만
+  assert.doesNotMatch(html, /지금 상태|연결 규칙|다음에 읽는 개념이에요/)
+  assert.doesNotMatch(main, /먼저 읽으면 좋아요|이어서 볼 개념/)
   assert.match(html, /href="#concept-source-2"/)
   assert.match(html, /id="concept-source-2"/)
   // 베타 런칭 동안 초안 표시는 숨긴다 (contentStatus 는 데이터에 남는다)
   assert.equal(data.concepts.find((item) => item.id === 'concept-validator')?.contentStatus, 'DRAFT')
   assert.doesNotMatch(html, /체이너리 초안|검토 중|내용 상태/)
+})
+
+test('the side column shows where the concept sits: before, this concept, after', () => {
+  const html = renderToStaticMarkup(
+    <HubDetailPage id="concept-validator" data={data} onOpen={noop} onOpenInGraph={noop} />
+  )
+  const aside = html.slice(html.indexOf('aria-label="학습 행동과 근거"'))
+  const box = aside.slice(aside.indexOf('학습 지도에서 위치'), aside.indexOf('학습 지도에서 위치 보기'))
+  const validator = data.concepts.find((item) => item.id === 'concept-validator')!
+  const titleOf = (id: string) => data.concepts.find((item) => item.id === id)!.title
+  const before = validator.relations.filter((item) => item.type === 'PREREQUISITE').map((item) => titleOf(item.id))
+  assert.ok(before.length > 0)
+  const beforeList = box.slice(box.indexOf('aria-label="먼저 읽으면 좋아요"'), box.indexOf('aria-current="location"'))
+  const afterList = box.slice(box.indexOf('aria-label="이어서 볼 개념"'))
+  for (const title of before) {
+    assert.ok(beforeList.includes(`>${title}</span></button>`), `${title} before`)
+    assert.ok(!afterList.includes(`>${title}</span></button>`), `${title} repeated after`)
+  }
+  // 먼저 → 지금 → 이어서 순서, 지금 개념이 표시된다
+  const marks = ['aria-label="먼저 읽으면 좋아요"', 'aria-current="location"', 'aria-label="이어서 볼 개념"'].map((m) => box.indexOf(m))
+  marks.forEach((index) => assert.ok(index > 0))
+  assert.deepEqual([...marks].sort((a, b) => a - b), marks)
+  assert.match(box, /aria-current="location"[^>]*>.*검증자/)
+  // 왜 먼저 읽는지는 마우스를 올리면
+  assert.match(beforeList, /검증자는 합의에 참여하는 주체라서/)
+  // 위치 칸이 근거보다 위
+  assert.ok(aside.indexOf('학습 지도에서 위치') < aside.indexOf('근거 '))
+})
+
+test('concepts in the same column that depend on each other get their own step and an arrow', () => {
+  const html = renderToStaticMarkup(
+    <HubDetailPage id="concept-validator" data={data} onOpen={noop} onOpenInGraph={noop} />
+  )
+  const before = html.slice(html.indexOf('aria-label="먼저 읽으면 좋아요"'), html.indexOf('aria-current="location"'))
+  // 합의 → 지분증명 → 검증자: 합의가 위, 그 사이에 화살표
+  const consensus = before.indexOf('>합의</span>')
+  const pos = before.indexOf('>지분증명</span>')
+  assert.ok(consensus > 0 && pos > consensus, `${consensus} < ${pos}`)
+  assert.match(before.slice(consensus, pos), /<svg/)
+
+  const pre: Record<string, string[]> = { b: ['a'], c: ['b'], d: [] }
+  const levels = positionLevels(
+    ['c', 'd', 'a', 'b'].map((id) => ({ id })),
+    (id) => pre[id] ?? []
+  )
+  assert.deepEqual(levels.map((level) => level.map((item) => item.id)), [['d', 'a'], ['b'], ['c']])
+})
+
+test('a concept page quiets the extras', () => {
+  const html = renderToStaticMarkup(
+    <HubDetailPage id="concept-validator" data={data} onOpen={noop} onOpenInGraph={noop} />
+  )
+  // 역할을 안 고른 사람 — 표는 접어 두고 고르기 링크
+  assert.match(html, /내 역할 고르기/)
+  assert.match(html, /<details[^>]*><summary[^>]*>역할별로 보기<\/summary>/)
+  // 연결 자료는 카드가 아니라 글자 링크, 근거는 오른쪽 칸 맨 아래에 펼친 채
+  const aside = html.slice(html.indexOf('aria-label="학습 행동과 근거"'))
+  assert.match(aside, /id="concept-source-1"/)
+  assert.doesNotMatch(html, /rounded-lg border[^"]*p-4 text-left/)
+})
+
+test('a concept without structured points still reads as short bullets', () => {
+  assert.deepEqual(bodyPoints('노드는 소프트웨어다. 상태를 저장한다! 정말?  끝'), [
+    '노드는 소프트웨어다.',
+    '상태를 저장한다!',
+    '정말?',
+    '끝',
+  ])
 })
 
 test('a concept page shows how the chosen chain differs, and nothing when it does not', () => {

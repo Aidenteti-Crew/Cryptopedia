@@ -75,6 +75,8 @@ export interface ContentFeedItem {
   activations?: UpdateEvidence['activations'];
   // Proposals (ACP) only: where the proposal stands, decided from its document, not by the LLM.
   protocolStage?: ProtocolStageView | null;
+  // Learning concepts (ontology ids) the classifier linked this item to; [] when none.
+  conceptIds?: string[];
 }
 
 export interface ContentFeedResponse {

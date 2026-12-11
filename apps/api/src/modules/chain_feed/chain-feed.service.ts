@@ -34,6 +34,7 @@ interface MacroRow {
 interface TechRow extends ProtocolStageColumns {
   content_raw: string | null;
   importance_reason: string | null;
+  concept_ids: unknown;
   id: string;
   kind: string;
   network: string;
@@ -74,6 +75,13 @@ interface ProjectRow {
   description: string | null;
   chains: string[] | null;
   source_url: string | null;
+}
+
+// raw_json->'concept_ids' as the classifier stored it — rows classified before it existed have none.
+export function conceptIdsOf(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((id): id is string => typeof id === 'string')
+    : [];
 }
 
 @Injectable()
@@ -252,6 +260,7 @@ export class ChainFeedService {
               t.lifecycle_stage, t.stage_evidence, t.stage_source_url, t.proposal_created_at,
               t.proposal_updated_at, t.included_in_release, t.included_release_url,
               c.raw_json->>'importance_reason' AS importance_reason,
+              c.raw_json->'concept_ids' AS concept_ids,
               s.name AS source_name
          FROM content.tech_update t
          JOIN content.article_raw a ON a.id = t.article_raw_id
@@ -301,6 +310,7 @@ export class ChainFeedService {
           collectedAt: r.created_at.toISOString(),
           importance: r.importance,
           importanceReason: r.importance_reason,
+          conceptIds: conceptIdsOf(r.concept_ids),
           network: r.network,
           upgradeName: r.upgrade_name,
           version: r.version,

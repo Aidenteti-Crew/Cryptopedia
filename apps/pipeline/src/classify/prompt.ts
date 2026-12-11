@@ -1,3 +1,4 @@
+import { conceptPromptLines } from './concept-catalog.js'
 import { IMPORTANCE_RUBRIC } from './rubric.js'
 
 const MAX_BODY_CHARS = 6000
@@ -50,6 +51,9 @@ Fields:
 - tech (only when category is TECH_UPDATE, else null): {"network": "FUJI"|"MAINNET"|"BOTH"|"OTHER", "upgrade_name": string|null, "version": string|null, "activated_at": ISO 8601 string|null}
   network: where the text says the change is deployed or activated. FUJI means only Avalanche's Fuji testnet; MAINNET is the chain's main network; BOTH is Fuji and Avalanche Mainnet. For other chains' testnets (Sepolia, Holesky, Hoodi, Solana devnet or testnet) use OTHER. Use OTHER when it is not stated. Do not guess.
   activated_at: only when the text states an activation date or time, otherwise null.
+- concept_ids (array): for TECH_UPDATE and MACRO, the 1-3 learning concepts from the "Concepts:" list in the message that this post is mainly about, most central first, copied exactly as listed.
+  A client or node release is about the node and validator software (for example concept-node, concept-validator); a developer framework release is about concept-dev-framework and concept-onchain-programs.
+  Pick only concepts the post actually changes or depends on, not ones merely mentioned. Use [] when none fits, and always [] for EVENT, GENERAL and NOISE.
 - event (only when category is EVENT, else null): {"name": string|null, "starts_at": ISO 8601 string|null, "ends_at": ISO 8601 string|null, "timezone": IANA name|null, "all_day": boolean, "organizer": string|null, "venue_name": string|null, "venue_address": string|null, "city": string|null, "country": ISO 3166-1 alpha-2|null, "is_online": boolean, "registration_url": string|null, "category": "COMMUNITY"|"CONFERENCE"|"HACKATHON"|"TRADING_CONTEST"|"OTHER", "tags": string[], "status": "CANCELLED"|"POSTPONED"|null, "confidence": number between 0 and 1}
   Dates use an ISO 8601 UTC offset, for example "2026-11-28T14:00:00+09:00". If only a date is known, give that date at 00:00 in the event's local time and set all_day to true.
   Never invent a date, city or country that the text does not support. The publication date is given so that a month and day without a year can be resolved; if the text does not give an explicit month and day, starts_at must be null.
@@ -82,6 +86,8 @@ export function buildUserMessage(article: PromptArticle): string {
     `Author: ${article.author ?? 'unknown'}`,
     `Title: ${article.title}`,
     `URL: ${article.url}`,
+    'Concepts:',
+    conceptPromptLines(article.chain),
     '---',
     clipped,
   ].join('\n')

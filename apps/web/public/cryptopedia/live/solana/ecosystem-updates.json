@@ -13,6 +13,10 @@
       "collectedAt": "2026-12-09T14:02:50.717Z",
       "importance": 4,
       "importanceReason": "Solana 검증자·노드 운영자가 따라야 할 안정 버전 정식 릴리스라 의미가 크지만, 주요 변경이 보안 감사 예외 처리 등 소규모 수정에 그쳐요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v4.5.0",
@@ -35,6 +39,10 @@
       "collectedAt": "2026-12-09T14:02:51.405Z",
       "importance": 2,
       "importanceReason": "차기 메이저 버전의 첫 알파라서 방향은 의미 있지만, 운영망 배포 금지 사전 출시라 실무 영향은 아직 작아요. 노드 운영자는 지금 당장 조치할 필요가 없어요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v5.0.0-alpha.2",
@@ -57,6 +65,10 @@
       "collectedAt": "2026-12-09T13:56:43.648Z",
       "importance": 4,
       "importanceReason": "Firedancer 메인넷용 새 릴리스로 노드 운영자에게 실무적으로 중요하지만, 변경이 기능 키 갱신 등 제한적이라 4점이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v26.11.3",
@@ -79,6 +91,10 @@
       "collectedAt": "2026-12-09T14:02:50.759Z",
       "importance": 4,
       "importanceReason": "메인넷 업그레이드 후보 릴리스로 검증자 운영자에게 중요하지만, 아직 rc 단계라 확정성은 부족해요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v4.5.0-rc.1",
@@ -101,6 +117,10 @@
       "collectedAt": "2026-12-09T14:02:50.989Z",
       "importance": 3,
       "importanceReason": "일반 채택 권장 안정판 릴리스지만 보안 크레이트 업데이트와 사소한 수정 위주라 긴급성은 낮아요. 노드 운영자에게는 알아둘 가치가 있어요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v4.4.2",
@@ -123,6 +143,10 @@
       "collectedAt": "2026-12-09T14:03:35.478Z",
       "importance": 3,
       "importanceReason": "검증자 소프트웨어의 새 베타 릴리스로 SIMD 여러 건이 포함되지만 아직 테스트넷 단계라 긴급성은 낮아요. 노드 운영자와 개발자에게는 알아둘 가치가 있어요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v4.5.0-beta.0",
@@ -145,6 +169,10 @@
       "collectedAt": "2026-12-09T14:03:04.100Z",
       "importance": 3,
       "importanceReason": "메인넷 업그레이드 후보 버전이 나와 노드 운영자에게 의미 있지만, 아직 RC 단계라 긴급성과 확정성은 떨어져요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v4.5.0-rc.0",
@@ -167,6 +195,11 @@
       "collectedAt": "2026-12-09T13:56:50.730Z",
       "importance": 4,
       "importanceReason": "Firedancer 메인넷용 정식 릴리스로 메모리 사용량 감소, Alpenglow 전용 전환, 장애 조치 기능 추가 등 운영자에게 중요한 변화가 많아요. 다만 노드 운영자 외 일반 사용자 영향은 제한적이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-consensus"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v26.11.1",
@@ -189,6 +222,11 @@
       "collectedAt": "2026-12-09T14:03:35.656Z",
       "importance": 3,
       "importanceReason": "차기 메이저 버전 5.0의 첫 알파 릴리스로 SIMD 504 셰드 포맷 등 주요 변경이 포함됐지만, 운영 배포용이 아닌 테스트 전용이라 긴급성은 낮아요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-network-upgrade"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v5.0.0-alpha.1",
@@ -211,6 +249,10 @@
       "collectedAt": "2026-12-09T13:56:43.030Z",
       "importance": 2,
       "importanceReason": "Anchor 프레임워크의 릴리스 후보 버전으로 개발자에게 의미가 있지만, 노트에 구체적 변경 사항이 없어 영향 범위를 알기 어려워요. 정식 릴리스가 아니라 실무 영향은 제한적이에요.",
+      "conceptIds": [
+        "concept-dev-framework",
+        "concept-onchain-programs"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v2.0.0-rc.4",
@@ -233,6 +275,10 @@
       "collectedAt": "2026-12-09T13:56:51.763Z",
       "importance": 3,
       "importanceReason": "솔라나 대표 개발 프레임워크 Anchor의 새 릴리스 후보 버전이라 개발자에게 의미가 있어요. 다만 내용이 짧고 정식 릴리스 전 단계라 긴급성은 낮아요.",
+      "conceptIds": [
+        "concept-dev-framework",
+        "concept-onchain-programs"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v2.0.0-rc.3",
@@ -255,6 +301,10 @@
       "collectedAt": "2026-12-09T13:56:50.460Z",
       "importance": 4,
       "importanceReason": "메인넷에서 사용 가능한 새 노드 릴리스로 검증자 운영자에게 성능 개선과 버그 수정을 제공해요. 다만 필수 업그레이드 여부나 긴급성은 명시되지 않았어요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v26.10.8",
@@ -277,6 +327,11 @@
       "collectedAt": "2026-12-09T13:56:55.336Z",
       "importance": 4,
       "importanceReason": "Firedancer 테스트넷 릴리스로 Alpenglow 합의 전환과 솔라나 4.4 기능 지원 등 주요 변화가 담겼어요. 메인넷용은 아니어서 긴급성은 낮지만 검증자 운영자에게 의미가 커요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-consensus"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v26.11.0",
@@ -299,6 +354,10 @@
       "collectedAt": "2026-12-09T13:57:06.898Z",
       "importance": 2,
       "importanceReason": "버전 번호만 올린 사소한 릴리스라 실무 영향은 작지만, 노드 운영자는 최신 버전을 알아두면 좋아요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v26.10.7",
@@ -321,6 +380,10 @@
       "collectedAt": "2026-12-09T13:57:32.937Z",
       "importance": 4,
       "importanceReason": "Firedancer의 메인넷용 새 릴리스로 loaderv3 관련 기능 지원이 추가돼요. 솔라나 검증자 운영에 직접 영향이 있지만 변경 범위가 제한적이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v26.10.6",
@@ -343,6 +406,10 @@
       "collectedAt": "2026-12-09T14:03:10.036Z",
       "importance": 3,
       "importanceReason": "일반 사용자 권장 안정 버전이지만 수정 사항이 사소한 패치 수준이라 긴급성은 낮아요. 노드 운영자에게는 알아둘 가치가 있어요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v4.4.1",
@@ -365,6 +432,10 @@
       "collectedAt": "2026-12-09T13:57:10.629Z",
       "importance": 2,
       "importanceReason": "앵커 프레임워크의 패치 릴리스지만 구체적 변경 내용이 공개되지 않아 실무 영향은 제한적이에요. 개발자에게는 최신 버전 확인 신호로 유용해요.",
+      "conceptIds": [
+        "concept-dev-framework",
+        "concept-onchain-programs"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v1.2.2",
@@ -387,6 +458,10 @@
       "collectedAt": "2026-12-09T13:57:37.798Z",
       "importance": 3,
       "importanceReason": "솔라나 개발 프레임워크 Anchor의 새 버전 출시로 개발자에게 유의미하지만, 구체적 변경 내용이 본문에 없어 범위가 제한적이에요.",
+      "conceptIds": [
+        "concept-dev-framework",
+        "concept-onchain-programs"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v0.30.3",
@@ -409,6 +484,10 @@
       "collectedAt": "2026-12-09T13:57:39.302Z",
       "importance": 3,
       "importanceReason": "솔라나 개발 프레임워크 앵커의 새 버전 릴리스로 개발자에게 유의미하지만, 세부 변경 내용이 명시되지 않아 영향 범위가 제한적이에요.",
+      "conceptIds": [
+        "concept-dev-framework",
+        "concept-onchain-programs"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v0.32.3",
@@ -431,6 +510,10 @@
       "collectedAt": "2026-12-09T13:57:46.685Z",
       "importance": 2,
       "importanceReason": "솔라나 개발 프레임워크 앵커의 패치 릴리스지만 구체적 변경 내용이 제시되지 않아 실무 영향은 릴리스 노트를 확인해야 알 수 있어요. 개발자에게는 참고할 만한 소식이지만 긴급성은 낮아요.",
+      "conceptIds": [
+        "concept-dev-framework",
+        "concept-onchain-programs"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v0.31.3",
@@ -453,6 +536,10 @@
       "collectedAt": "2026-12-09T14:03:18.218Z",
       "importance": 3,
       "importanceReason": "일반 채택 권장 안정 릴리스라 노드 운영자에게 유의미하지만, 주요 변경은 사소한 수정과 기능 키 재지정 수준이라 긴급성은 낮아요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v4.4.0",
@@ -475,6 +562,10 @@
       "collectedAt": "2026-12-09T13:58:16.741Z",
       "importance": 4,
       "importanceReason": "Firedancer 검증자 소프트웨어의 메인넷용 새 버전으로, 크래시 수정과 성능 개선이 포함되어 검증자 운영자에게 실무적 영향이 있어요. 다만 긴급한 네트워크 전체 변경은 아니에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v26.10.5",
@@ -497,6 +588,10 @@
       "collectedAt": "2026-12-09T14:03:29.698Z",
       "importance": 2,
       "importanceReason": "운영 환경에 배포할 수 없는 알파 테스트 버전이라 실무 영향은 작아요. 다만 다음 정식 릴리스에 들어갈 변경을 미리 확인할 수 있는 개발자용 소식이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v4.5.0-alpha.4",
@@ -519,6 +614,10 @@
       "collectedAt": "2026-12-09T13:59:34.420Z",
       "importance": 4,
       "importanceReason": "Firedancer 메인넷용 새 버전으로 고시 트래픽 문제와 수신 성능을 개선해 노드 운영자에게 실질적 영향이 있어요. 다만 긴급한 네트워크 중단 대응은 아니라 4점이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v26.10.4",
@@ -541,6 +640,11 @@
       "collectedAt": "2026-12-09T13:59:41.730Z",
       "importance": 4,
       "importanceReason": "메인넷 운영에 바로 쓸 수 있는 검증자 소프트웨어 릴리스라 노드 운영자에게 중요해요. 다만 성능 개선 위주라 전체 이용자 영향은 제한적이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-consensus"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v26.10.3",
@@ -563,6 +667,11 @@
       "collectedAt": "2026-12-09T14:00:20.577Z",
       "importance": 4,
       "importanceReason": "메인넷 운영에 바로 쓸 수 있는 검증자 소프트웨어 릴리스로 메모리·스냅샷 성능 개선이 커요. 다만 파이어댄서 도입자가 제한적이라 긴급성은 4점이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-consensus"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v26.10.2",
@@ -585,6 +694,10 @@
       "collectedAt": "2026-12-09T14:00:26.243Z",
       "importance": 2,
       "importanceReason": "Anchor 프레임워크의 릴리스 후보 버전으로, 개발자에게는 의미가 있지만 아직 정식 릴리스가 아니고 내용이 명시되지 않아 실무 영향이 제한적이에요.",
+      "conceptIds": [
+        "concept-dev-framework",
+        "concept-onchain-programs"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v2.0.0-rc.2",
@@ -607,6 +720,10 @@
       "collectedAt": "2026-12-09T14:00:55.189Z",
       "importance": 3,
       "importanceReason": "솔라나 개발자 프레임워크 앵커의 새 릴리스라 개발자에게는 유용하지만, 노트 내용이 짧아 영향 범위가 제한적이에요.",
+      "conceptIds": [
+        "concept-dev-framework",
+        "concept-onchain-programs"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v1.2.1",
@@ -629,6 +746,10 @@
       "collectedAt": "2026-12-09T14:01:13.545Z",
       "importance": 3,
       "importanceReason": "솔라나 대표 개발 프레임워크 Anchor의 새 릴리스라 개발자에게 유의미하지만, 노트 내용이 짧아 영향 범위는 제한적이에요.",
+      "conceptIds": [
+        "concept-dev-framework",
+        "concept-onchain-programs"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v0.32.2",
@@ -651,6 +772,10 @@
       "collectedAt": "2026-12-09T14:01:16.224Z",
       "importance": 3,
       "importanceReason": "솔라나 개발자 프레임워크 Anchor의 새 릴리스로 개발자에게 유의미하지만, 노드 운영이나 네트워크 전체에 미치는 영향은 제한적이에요.",
+      "conceptIds": [
+        "concept-dev-framework",
+        "concept-onchain-programs"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v0.31.2",
@@ -662,5 +787,5 @@
       "compareUrl": null
     }
   ],
-  "generatedAt": "2026-12-09T14:04:33.054Z"
+  "generatedAt": "2026-12-11T10:48:17.611Z"
 }

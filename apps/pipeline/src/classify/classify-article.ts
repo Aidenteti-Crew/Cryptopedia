@@ -1,3 +1,4 @@
+import { keepChainConcepts } from './concept-catalog.js'
 import type { LlmClient } from './llm-client.js'
 import { buildUserMessage, SYSTEM_PROMPT, type PromptArticle } from './prompt.js'
 import { classificationSchema, type Classification } from './schema.js'
@@ -21,13 +22,15 @@ export function extractJsonObject(text: string): Record<string, unknown> {
   return parsed as Record<string, unknown>
 }
 
-function parseReply(text: string): ClassificationOutcome {
+function parseReply(text: string, chain: string | undefined): ClassificationOutcome {
   const rawJson = extractJsonObject(text)
   const result = classificationSchema.safeParse(rawJson)
   if (!result.success) {
     const issues = result.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`)
     throw new Error(`reply does not match the schema: ${issues.join('; ')}`)
   }
+  // The API reads concept_ids straight from raw_json, so keep only real concepts of this chain.
+  rawJson.concept_ids = keepChainConcepts(rawJson.concept_ids, chain)
   return { classification: result.data, rawJson }
 }
 
@@ -40,7 +43,7 @@ export async function classifyArticle(
   const user = buildUserMessage(article)
   const first = await llm.complete(SYSTEM_PROMPT, user)
   try {
-    return parseReply(first)
+    return parseReply(first, article.chain)
   } catch (firstError) {
     const problem = firstError instanceof Error ? firstError.message : String(firstError)
     const second = await llm.complete(
@@ -48,7 +51,7 @@ export async function classifyArticle(
       `${user}\n\nYour previous reply was rejected: ${problem}. Reply again with ONE valid JSON object that follows the instructions.`
     )
     try {
-      return parseReply(second)
+      return parseReply(second, article.chain)
     } catch (secondError) {
       const message = secondError instanceof Error ? secondError.message : String(secondError)
       throw new Error(`classification failed twice: ${message}`)

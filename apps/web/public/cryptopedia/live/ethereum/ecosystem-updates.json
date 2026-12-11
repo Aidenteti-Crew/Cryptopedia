@@ -13,6 +13,10 @@
       "collectedAt": "2026-12-09T13:56:38.362Z",
       "importance": 4,
       "importanceReason": "후디 테스트넷 운영자는 12월 15일 전에 반드시 업그레이드해야 하는 실행 가능한 정보예요. 메인넷 필수 사항은 아니어서 4점이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-network-upgrade"
+      ],
       "network": "OTHER",
       "upgradeName": "Amsterdam",
       "version": "v1.17.11",
@@ -35,6 +39,11 @@
       "collectedAt": "2026-12-09T13:56:46.406Z",
       "importance": 3,
       "importanceReason": "후디 테스트넷 필수 업그레이드라 테스트넷 운영자에게는 중요하지만, 메인넷 일정이 정해지지 않아 영향 범위가 제한적이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-network-upgrade"
+      ],
       "network": "OTHER",
       "upgradeName": "Gloas",
       "version": "v8.4.0-rc.1",
@@ -57,6 +66,11 @@
       "collectedAt": "2026-12-09T13:57:05.448Z",
       "importance": 4,
       "importanceReason": "모든 Lighthouse 비컨 노드가 즉시 업그레이드해야 하는 보안 패치라 영향이 넓지만, 취약점 내용이 아직 공개되지 않았어요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-consensus"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v8.3.3",
@@ -79,6 +93,11 @@
       "collectedAt": "2026-12-09T13:58:50.929Z",
       "importance": 4,
       "importanceReason": "메인넷 사용자도 업그레이드가 권장되고 Gloas 포크 대비가 필요한 중요한 릴리스예요. 다만 메인넷 Gloas는 아직 예정되지 않아 긴급성은 Hoodi 운영자에 한정돼요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-network-upgrade"
+      ],
       "network": "OTHER",
       "upgradeName": "Gloas",
       "version": "v8.3.0",
@@ -101,6 +120,10 @@
       "collectedAt": "2026-12-09T13:58:22.726Z",
       "importance": 4,
       "importanceReason": "Hoodi 테스트넷 운영자는 지정일 전에 반드시 업그레이드해야 하는 긴급한 변경이에요. 메인넷 등 다른 네트워크는 영향이 없어 점수를 4로 줬어요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-network-upgrade"
+      ],
       "network": "OTHER",
       "upgradeName": "Amsterdam",
       "version": "v1.17.10",
@@ -123,6 +146,11 @@
       "collectedAt": "2026-12-09T13:58:48.688Z",
       "importance": 4,
       "importanceReason": "Hoodi 테스트넷 사용자는 기한 전 업그레이드가 필수라 즉각 조치가 필요하지만, 메인넷에는 영향이 없어요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-network-upgrade"
+      ],
       "network": "OTHER",
       "upgradeName": "Gloas",
       "version": "v8.3.2",
@@ -145,6 +173,11 @@
       "collectedAt": "2026-12-09T13:58:55.527Z",
       "importance": 2,
       "importanceReason": "실험용 릴리스 후보로 메인넷 검증자 사용이 금지되어 있고 기본값도 꺼져 있어 실무 영향이 아직 작아요. Gloas 이후 빌더 입찰 방식 개선을 미리 알아두는 정도의 가치가 있어요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-mev",
+        "concept-consensus"
+      ],
       "network": "OTHER",
       "upgradeName": "Gloas",
       "version": "v8.4.0-rc.0",
@@ -167,6 +200,10 @@
       "collectedAt": "2026-12-09T13:59:03.151Z",
       "importance": 4,
       "importanceReason": "손상된 인증서 대응을 위한 긴급 보안 업데이트로 모든 네트워크 사용자의 빠른 업그레이드가 권고돼요. Hoodi는 10월 26일까지 업그레이드 기한이 있어 실행 가능성이 높지만, 특정 네트워크 전체에 즉각적인 영향을 주는 수준은 아니에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": null,
       "version": "v8.3.1",
@@ -189,6 +226,11 @@
       "collectedAt": "2026-12-09T13:59:38.066Z",
       "importance": 4,
       "importanceReason": "후디 테스트넷의 Amsterdam 포크 일정과 권장 업그레이드라 테스트넷 운영자에게는 중요하지만, 메인넷이 아니어서 영향 범위가 제한적이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-network-upgrade",
+        "concept-evm"
+      ],
       "network": "OTHER",
       "upgradeName": "Amsterdam",
       "version": "v1.17.9",
@@ -211,6 +253,10 @@
       "collectedAt": "2026-12-09T13:59:51.708Z",
       "importance": 4,
       "importanceReason": "보안 취약점 수정이 포함된 메인넷 권장 업데이트라 검증자·노드 운영자에게 실질적 영향이 있어요. 다만 중간 우선순위로 긴급성은 다소 낮아요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v8.2.3",
@@ -233,6 +279,11 @@
       "collectedAt": "2026-12-09T14:00:18.572Z",
       "importance": 5,
       "importanceReason": "메인넷 비컨 노드의 보안 취약점을 수정하는 긴급 업그레이드라 모든 노드 운영자가 즉시 알아야 해요. 영향 범위가 넓고 실행 가능성이 높아요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-consensus"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v8.2.2",
@@ -255,6 +306,11 @@
       "collectedAt": "2026-12-09T14:00:20.209Z",
       "importance": 5,
       "importanceReason": "메인넷 비컨 노드 사용자 전원이 즉시 업그레이드해야 하는 보안 취약점 수정이에요. 영향 범위가 넓고 긴급하며 실행 가능성이 높아요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-validator",
+        "concept-consensus"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v8.2.1",
@@ -277,6 +333,10 @@
       "collectedAt": "2026-12-09T14:00:49.318Z",
       "importance": 4,
       "importanceReason": "모든 사용자에게 업그레이드를 권장하는 보안 릴리스라 영향이 넓지만, 취약점이 Amsterdam 포크 이후에만 발동해 긴급성은 다소 낮아요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-security-governance"
+      ],
       "network": "MAINNET",
       "upgradeName": "Amsterdam",
       "version": "v1.17.8",
@@ -299,6 +359,11 @@
       "collectedAt": "2026-12-09T14:00:51.910Z",
       "importance": 4,
       "importanceReason": "Sepolia 글로스 하드포크 지원과 FCR, 부분 데이터 컬럼 기본화 등 주요 기능이 담긴 릴리스 후보예요. 다만 메인넷에는 아직 권장되지 않아 긴급성과 범위가 제한적이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-network-upgrade",
+        "concept-validator"
+      ],
       "network": "OTHER",
       "upgradeName": "Gloas",
       "version": "v8.3.0-rc.0",
@@ -321,6 +386,10 @@
       "collectedAt": "2026-12-09T14:00:56.474Z",
       "importance": 3,
       "importanceReason": "노드 운영자에게 유용한 기능 추가와 여러 버그 수정이 담긴 릴리스지만, 긴급성은 낮고 Sepolia 검증자는 기존 버전도 사용 가능해요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-network-upgrade"
+      ],
       "network": "OTHER",
       "upgradeName": "Amsterdam",
       "version": "v1.17.7",
@@ -343,6 +412,10 @@
       "collectedAt": "2026-12-09T14:01:12.960Z",
       "importance": 4,
       "importanceReason": "세폴리아 하드포크 일정과 홀스키 제거 등 노드 운영자가 반드시 알아야 할 내용이지만, 메인넷 직접 영향은 아직 아니에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-network-upgrade"
+      ],
       "network": "OTHER",
       "upgradeName": "Amsterdam",
       "version": "v1.17.6",
@@ -365,6 +438,10 @@
       "collectedAt": "2026-12-09T14:01:20.633Z",
       "importance": 4,
       "importanceReason": "모든 Geth 노드 운영자에게 권장되는 유지보수 릴리스로 암스테르담 하드포크 구현이 담겨 중요하지만, 즉시 네트워크 동작이 바뀌는 것은 아니에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-network-upgrade"
+      ],
       "network": "OTHER",
       "upgradeName": "Amsterdam",
       "version": "v1.17.5",
@@ -387,6 +464,10 @@
       "collectedAt": "2026-12-09T14:01:32.509Z",
       "importance": 4,
       "importanceReason": "모든 Geth 노드 운영자가 업그레이드해야 하는 유지보수 릴리스로 Amsterdam 하드포크 구현이 진전돼요. 다만 아직 활성화 시점이 정해지지 않아 긴급성은 낮아요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-network-upgrade"
+      ],
       "network": "OTHER",
       "upgradeName": "Amsterdam",
       "version": "v1.17.4",
@@ -409,6 +490,10 @@
       "collectedAt": "2026-12-09T14:01:39.189Z",
       "importance": 4,
       "importanceReason": "노드 운영자에게 트레이싱 API 호환성 변경과 ETH/70 적용은 바로 확인이 필요하지만, 일반 사용자 영향은 제한적이에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-network-upgrade"
+      ],
       "network": "MAINNET",
       "upgradeName": "Amsterdam",
       "version": "v1.17.3",
@@ -431,6 +516,11 @@
       "collectedAt": "2026-12-09T14:01:35.137Z",
       "importance": 4,
       "importanceReason": "debug_executionWitness 데이터 손상 버그 수정은 해당 RPC 사용 노드에 즉각적인 업그레이드가 필요한 중요 변경이에요. 다만 영향 범위가 특정 엔드포인트 사용자에 한정돼 만점은 아니에요.",
+      "conceptIds": [
+        "concept-node",
+        "concept-rpc",
+        "concept-state"
+      ],
       "network": "MAINNET",
       "upgradeName": null,
       "version": "v1.17.2",
@@ -442,5 +532,5 @@
       "compareUrl": null
     }
   ],
-  "generatedAt": "2026-12-09T14:04:32.842Z"
+  "generatedAt": "2026-12-11T10:48:17.517Z"
 }

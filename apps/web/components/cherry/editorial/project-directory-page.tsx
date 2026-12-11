@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ExternalLink, LayoutGrid, List, X } from 'lucide-react'
 import type { EcosystemProject, EcosystemProjectsResponse } from '@/lib/cryptopedia-types'
+import { categoriesForConcept } from '@/lib/concept-ecosystem'
 import { filterProjects } from '@/lib/editorial-discovery'
 import { EditorialEmpty } from './editorial-states'
 import { HUB_PAGE_CLASS } from './hub-shared'
@@ -134,12 +135,26 @@ export function ProjectDirectoryPage({
   const [categorySearch, setCategorySearch] = useState('')
   const [filterOpen, setFilterOpen] = useState(false)
   useEffect(() => {
-    const category = new URLSearchParams(window.location.search).get('category')
+    const params = new URLSearchParams(window.location.search)
+    const category = params.get('category')
     if (category && data.items.some((project) => project.category === category)) {
       setSelected([category])
       setVisible(24)
+      return
     }
-  }, [data, setSelected, setVisible])
+    // 개념 페이지의 "전체 보기" — 그 개념에 연결된 분야들을 고르고 중요도 순으로
+    const concept = params.get('concept')
+    const present = concept
+      ? categoriesForConcept(concept).filter((name) =>
+          data.items.some((project) => project.category === name)
+        )
+      : []
+    if (present.length) {
+      setSelected(present)
+      setSort('importance')
+      setVisible(24)
+    }
+  }, [data, setSelected, setSort, setVisible])
   const categories = useMemo(
     () =>
       data.categories
@@ -164,9 +179,11 @@ export function ProjectDirectoryPage({
   const choose = (values: string[]) => {
     setSelected(values)
     setVisible(24)
-    if (new URLSearchParams(window.location.search).has('category')) {
+    const params = new URLSearchParams(window.location.search)
+    if (params.has('category') || params.has('concept')) {
       const url = new URL(window.location.href)
       url.searchParams.delete('category')
+      url.searchParams.delete('concept')
       window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}`)
     }
   }

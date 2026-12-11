@@ -50,7 +50,8 @@ describe('classifyArticle', () => {
 
     expect(outcome.classification).toMatchObject({ category: 'TECH_UPDATE', importance: 3 })
     expect(outcome.classification.tech?.network).toBe('MAINNET')
-    expect(outcome.rawJson).toEqual(valid)
+    // concept_ids is cleaned to the chain's real concepts (none were given here)
+    expect(outcome.rawJson).toEqual({ ...valid, concept_ids: [] })
   })
 
   it('strips HTML from the body and tells the model the publication date', async () => {
@@ -110,7 +111,8 @@ describe('classifyArticle', () => {
     await classifyArticle(llm, { ...article, body: `<p>${'x'.repeat(20_000)}</p>` })
 
     const user = llm.complete.mock.calls[0]?.[1] as string
-    expect(user.length).toBeLessThan(7000)
+    // 6000 body characters plus the header lines and the chain's concept list
+    expect(user.split('\n---\n')[1]?.length).toBeLessThan(6100)
     expect(user).toContain('[truncated]')
   })
 })
