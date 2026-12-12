@@ -79,6 +79,25 @@ export function releaseStage(entry: ContentEntry): 'stable' | 'prerelease' | 'un
   if (entry.prerelease === false) return 'stable'
   return 'unknown'
 }
+/* 개선 제안(subKind 'ACP')이 어느 체계의 것인지 — 문서 주소로 안다 (12/12: EIP · ERC · SIMD 추가).
+   DB 의 종류 값은 그대로 'ACP'(= 제안) 하나라, 화면 이름만 문서에 맞춰 바꾼다 */
+export type ProposalKind = 'ACP' | 'EIP' | 'ERC' | 'SIMD'
+
+export function proposalKind(url: string | null | undefined): ProposalKind {
+  if (!url) return 'ACP'
+  if (/github\.com\/ethereum\/EIPs\//i.test(url)) return 'EIP'
+  if (/github\.com\/ethereum\/ERCs\//i.test(url)) return 'ERC'
+  if (/github\.com\/solana-foundation\/solana-improvement-documents\//i.test(url)) return 'SIMD'
+  return 'ACP'
+}
+
+/** 개발 업데이트의 '제안' 탭 이름 — 체인마다 부르는 이름이 다르다 */
+export function proposalTabLabel(entries: Pick<ContentEntry, 'subKind' | 'sourceUrl'>[]): string {
+  const kinds = [...new Set(entries.filter((e) => e.subKind === 'ACP').map((e) => proposalKind(e.sourceUrl)))]
+  const order: ProposalKind[] = ['ACP', 'EIP', 'ERC', 'SIMD']
+  return kinds.length ? order.filter((k) => kinds.includes(k)).join('·') : 'ACP'
+}
+
 export function updateKindLabel(entry: ContentEntry) {
   if (entry.subKind === 'RELEASE')
     return releaseStage(entry) === 'stable'
@@ -86,7 +105,7 @@ export function updateKindLabel(entry: ContentEntry) {
       : releaseStage(entry) === 'prerelease'
         ? '출시 후보·프리릴리스'
         : '릴리스'
-  return entry.subKind === 'BLOG' ? '기술 아티클' : entry.subKind === 'ACP' ? 'ACP' : '기타'
+  return entry.subKind === 'BLOG' ? '기술 아티클' : entry.subKind === 'ACP' ? proposalKind(entry.sourceUrl) : '기타'
 }
 export function sourceLinkLabel(entry: ContentEntry) {
   try {
@@ -94,6 +113,8 @@ export function sourceLinkLabel(entry: ContentEntry) {
     if (url.hostname === 'github.com' && /\/releases\/tag\//.test(url.pathname))
       return 'GitHub 릴리스'
     if (url.hostname === 'github.com' && /\/ACPs\//i.test(url.pathname)) return 'ACP 문서'
+    if (entry.subKind === 'ACP' && proposalKind(entry.sourceUrl) !== 'ACP')
+      return `${proposalKind(entry.sourceUrl)} 문서`
     if (['build.avax.network', 'builders.avax.network'].includes(url.hostname))
       return '공식 기술 블로그'
     return url.hostname

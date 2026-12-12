@@ -55,12 +55,26 @@ test('every project category points at concepts every chain shows', () => {
 
 test('most Avalanche directory projects reach a concept through their category', () => {
   const projects = snapshot<EcosystemProject>('avalanche', 'ecosystem-projects.json')
-  const categories = new Set(projects.map((item) => item.category))
-  // 표의 카테고리 이름이 실제 디렉터리 이름과 같다 (오타로 아무 프로젝트도 안 붙는 일 방지)
+  // 표의 카테고리 이름이 실제 디렉터리 이름과 같다 (오타로 아무 프로젝트도 안 붙는 일 방지).
+  // Avalanche 는 Builder Hub 이름, Ethereum · Solana 는 DefiLlama 이름 — 어느 체인에든 있으면 된다
+  const categories = new Set(
+    ['avalanche', 'ethereum', 'solana'].flatMap((chain) =>
+      snapshot<EcosystemProject>(chain, 'ecosystem-projects.json').map((item) => item.category)
+    )
+  )
   for (const category of Object.keys(PROJECT_CATEGORY_CONCEPTS))
     assert.ok(categories.has(category), category)
   const linked = projects.filter((item) => PROJECT_CATEGORY_CONCEPTS[item.category ?? ''])
   assert.ok(linked.length / projects.length > 0.7, `${linked.length} / ${projects.length}`)
+})
+
+test('Ethereum and Solana projects (DefiLlama) also reach concepts through their category', () => {
+  for (const chain of ['ethereum', 'solana']) {
+    const projects = snapshot<EcosystemProject>(chain, 'ecosystem-projects.json')
+    assert.ok(projects.length >= 100, `${chain}: ${projects.length} projects`)
+    const linked = projects.filter((item) => PROJECT_CATEGORY_CONCEPTS[item.category ?? ''])
+    assert.ok(linked.length / projects.length > 0.5, `${chain}: ${linked.length} / ${projects.length}`)
+  }
 })
 
 test('projects for a concept come by importance, then name', () => {
@@ -143,7 +157,14 @@ test('the side column shows the three most important projects and links to the f
   assert.deepEqual(shown, ['E', 'D', 'C'])
   assert.match(html, /href="\/projects\?concept=concept-validator"/)
   assert.match(html, /관련 프로젝트 5개 전체 보기/)
-  assert.deepEqual(categoriesForConcept('concept-validator'), ['Validator Infrastructure', 'Validator Marketplace'])
+  assert.deepEqual(categoriesForConcept('concept-validator'), [
+    'Validator Infrastructure',
+    'Validator Marketplace',
+    // Ethereum · Solana(DefiLlama) 의 스테이킹 분야
+    'Liquid Staking',
+    'Staking Pool',
+    'Restaking',
+  ])
   assert.equal(
     renderToStaticMarkup(<ConceptProjectsAside conceptId="concept-pda" chainName="Solana" projects={projects} />),
     ''

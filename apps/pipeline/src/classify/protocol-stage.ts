@@ -50,6 +50,72 @@ export function parseAcpHeader(body: string): AcpHeader | null {
   }
 }
 
+/* ── EIP · ERC · SIMD (GitProposalsAdapter) — 문서의 상태를 같은 네 단계로 ── */
+
+export type ProposalPrefix = 'EIP' | 'ERC' | 'SIMD'
+
+/** 문서 상태 → 단계. 모르는 상태는 null (단계 칸을 그리지 않는다)
+ *  EIP · ERC: Draft · Review · Last Call = 제안, Final = 확정(Core · Networking EIP 는 메인넷 적용까지 마친 것이라 적용),
+ *  Living = 확정, Stagnant · Withdrawn = 중단.
+ *  SIMD: Idea · Draft · Review = 제안, Accepted · Implemented · Living = 확정, Activated = 적용, Stagnant · Withdrawn = 중단. */
+export function stageOfProposal(
+  prefix: ProposalPrefix,
+  status: string,
+  category: string | null
+): LifecycleStage | null {
+  const s = status.trim().toLowerCase()
+  if (prefix === 'SIMD') {
+    if (['idea', 'draft', 'review'].includes(s)) return 'PROPOSED'
+    if (['accepted', 'implemented', 'living'].includes(s)) return 'ACCEPTED'
+    if (s === 'activated') return 'ACTIVATED'
+    if (['stagnant', 'withdrawn'].includes(s)) return 'STALE'
+    return null
+  }
+  if (['draft', 'review', 'last call'].includes(s)) return 'PROPOSED'
+  if (s === 'final') {
+    const protocolLevel = prefix === 'EIP' && ['core', 'networking'].includes((category ?? '').toLowerCase())
+    return protocolLevel ? 'ACTIVATED' : 'ACCEPTED'
+  }
+  if (s === 'living') return 'ACCEPTED'
+  if (['stagnant', 'withdrawn'].includes(s)) return 'STALE'
+  return null
+}
+
+export interface ProposalHeader {
+  /** EIP-7928, SIMD-0326 */
+  label: string
+  status: string
+  stage: LifecycleStage
+  createdAt: string | null
+  updatedAt: string | null
+}
+
+// Reads the header lines GitProposalsAdapter writes above every proposal document.
+export function parseProposalHeader(body: string): ProposalHeader | null {
+  const label = headerLine(body, 'Proposal')
+  const status = headerLine(body, 'Status')
+  const stage = LIFECYCLE_STAGES.find((s) => s === headerLine(body, 'Stage'))
+  if (!label || !/^(EIP|ERC|SIMD)-\d+$/.test(label) || !status || !stage) return null
+  return {
+    label,
+    status,
+    stage,
+    createdAt: headerLine(body, 'Created') ?? null,
+    updatedAt: headerLine(body, 'Updated') ?? null,
+  }
+}
+
+export function protocolStageFromProposal(header: ProposalHeader, documentUrl: string): ProtocolStage {
+  return {
+    stage: header.stage,
+    evidence: `Status: ${header.status}`,
+    sourceUrl: documentUrl,
+    proposalCreatedAt: header.createdAt,
+    proposalUpdatedAt: header.updatedAt,
+    includedIn: null,
+  }
+}
+
 export function protocolStageFromAcp(
   header: AcpHeader,
   documentUrl: string,

@@ -125,6 +125,17 @@ describe('OpenAiCompatibleClient', () => {
     expect(fetchFn).toHaveBeenCalledTimes(3)
   })
 
+  it('stops the run when still rate-limited after every attempt (quota used up, not this article)', async () => {
+    const { llm } = client([
+      new Response('', { status: 429 }),
+      new Response('', { status: 429 }),
+      new Response('', { status: 429 }),
+    ])
+    const error = await llm.complete('s', 'u').catch((e: unknown) => e)
+    expect(error).toBeInstanceOf(LlmFatalError)
+    expect(String(error)).toMatch(/rate limit \(429\)/)
+  })
+
   it('treats a bad key or unknown model as fatal without retrying', async () => {
     const auth = client([new Response('', { status: 401 })])
     await expect(auth.llm.complete('s', 'u')).rejects.toBeInstanceOf(LlmFatalError)

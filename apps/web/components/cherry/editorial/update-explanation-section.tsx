@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 
 import type { ContentEntry } from '@/lib/cryptopedia-types'
+import { proposalKind } from '@/lib/development-discovery'
 
 type ChangeLine = NonNullable<ContentEntry['whatChanged']>[number]
 
@@ -8,7 +9,12 @@ type ChangeLine = NonNullable<ContentEntry['whatChanged']>[number]
 // own page (1).
 function sourceOf(entry: ContentEntry, n: number): { label: string; url: string } | null {
   if (n !== 1 || !entry.sourceUrl) return null
-  const label = entry.subKind === 'ACP' ? 'ACP 원문' : entry.subKind === 'RELEASE' ? '릴리스 노트' : '원문'
+  const label =
+    entry.subKind === 'ACP'
+      ? `${proposalKind(entry.sourceUrl)} 원문`
+      : entry.subKind === 'RELEASE'
+        ? '릴리스 노트'
+        : '원문'
   return { label, url: entry.sourceUrl }
 }
 

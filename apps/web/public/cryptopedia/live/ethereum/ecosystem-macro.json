@@ -1,5 +1,62 @@
 {
   "nextCursor": null,
-  "items": [],
-  "generatedAt": "2026-12-11T10:48:17.475Z"
+  "items": [
+    {
+      "id": "01a267b3-ced0-7589-bf70-1b94a46d5ebc",
+      "title": "BN254 곡선을 안전하지 않은 것으로 분류",
+      "summary": "BN254는 일부 영지식 증명 앱이 증명 검증에 쓰는 타원 곡선이에요. 이 곡선을 고전적 공격자 기준으로 안전하지 않은 것으로 분류했고, Tornado Cash 이용자는 자금을 인출해야 해요.",
+      "kind": "MACRO",
+      "subKind": "OTHER",
+      "sourceName": "Ethereum Foundation X",
+      "sourceUrl": "https://x.com/ethereumfndn/status/2129579712187949567",
+      "publishedAt": "2026-12-06T14:12:23.000Z",
+      "collectedAt": "2026-12-12T00:42:46.863Z",
+      "importance": 4,
+      "importanceReason": "BN254 곡선이 고전적 공격자에게 안전하지 않다고 판정돼 관련 영지식 증명 앱 사용자가 즉시 조치해야 하는 보안 경보예요. 이더리움 L1 자체는 안전하지만 Tornado Cash 등 일부 앱 이용자에게 영향이 큽니다.",
+      "relatedProject": "Tornado Cash"
+    },
+    {
+      "id": "01a267bf-46b9-771c-a401-5fb536480b0a",
+      "title": "BN254 곡선 보안 경고, 더 이상 안전하지 않아",
+      "summary": "Tornado Cash 등 여러 SNARK 시스템이 BN254 곡선에 의존해 왔어요. 이제 BN254는 양자 공격이 아닌 일반 공격자에게도 안전하지 않은 것으로 봐야 해요.",
+      "kind": "MACRO",
+      "subKind": "OTHER",
+      "sourceName": "Ethereum Foundation Blog",
+      "sourceUrl": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+      "publishedAt": "2026-12-06T00:00:00.000Z",
+      "collectedAt": "2026-12-12T00:55:18.457Z",
+      "importance": 4,
+      "importanceReason": "BN254 기반 시스템 전반에 즉각적인 보안 조치가 필요한 경고예요. 다만 이더리움 L1과 일반 지갑 자산은 안전해서 영향 범위가 제한적이에요.",
+      "relatedProject": null
+    },
+    {
+      "id": "01a267b3-d888-746e-b21c-f5015afe35a0",
+      "title": "이더리움재단, 2027년까지 양자내성 암호 전환 추진",
+      "summary": "양자컴퓨터가 기존 암호를 깨뜨릴 수 있어 이더리움도 양자내성 암호로의 전환이 과제예요. 이더리움재단이 2027년 말까지 보안성·탈중앙화를 유지하며 전환을 지원하겠다고 밝혔어요.",
+      "kind": "MACRO",
+      "subKind": "OTHER",
+      "sourceName": "Ethereum Foundation X",
+      "sourceUrl": "https://x.com/ethereumfndn/status/2128199550837948711",
+      "publishedAt": "2026-12-02T18:48:07.000Z",
+      "collectedAt": "2026-12-12T00:42:49.353Z",
+      "importance": 4,
+      "importanceReason": "재단이 공식적으로 양자내성 전환 목표를 선언해 생태계 전반의 로드맵에 영향이 크지만, 구체적 기술 변경이나 일정은 제시되지 않았어요.",
+      "relatedProject": "Ethereum Foundation"
+    },
+    {
+      "id": "01a267b2-fbad-770c-ba34-2b7a2cc8a862",
+      "title": "이더리움 재단, AI 추론 검증 벤치마크 참여",
+      "summary": "AI가 만든 답변이 어떤 모델에서 나왔는지 증명하기 어려워요. 루시드가 주도하는 인퍼런스 프루프스 벤치마크에 이더리움 재단 dAI 팀이 기술 검토와 테스트로 참여해요.",
+      "kind": "MACRO",
+      "subKind": "COLLAB",
+      "sourceName": "Ethereum Foundation X",
+      "sourceUrl": "https://x.com/ethereumfndn/status/2127787320703418763",
+      "publishedAt": "2026-12-01T15:30:04.000Z",
+      "collectedAt": "2026-12-12T00:41:52.838Z",
+      "importance": 3,
+      "importanceReason": "이더리움 재단 dAI 팀이 AI 검증 이니셔티브에 공식 참여해 생태계의 AI 확장 방향을 읽는 데 도움이 돼요. 다만 당장 네트워크나 이용자에게 실행 가능한 변화는 아니에요.",
+      "relatedProject": "Lucid"
+    }
+  ],
+  "generatedAt": "2026-12-12T02:02:12.027Z"
 }

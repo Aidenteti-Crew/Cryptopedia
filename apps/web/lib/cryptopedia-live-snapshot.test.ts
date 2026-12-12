@@ -47,9 +47,11 @@ test('without an API server every LIVE screen loads from the snapshot', async ()
 test('Ethereum and Solana have their own snapshot with release updates', async () => {
   const repository = createCryptopediaRepository(createSnapshotFetch(publicFetch), '')
   // 다른 체인의 소식이 섞이지 않는다 — 소스(sources.yaml)로 확인
+  // 릴리스 + 개선 제안(EIP · ERC · SIMD, 12/12) + 공식 블로그·X 에서 나온 기술 소식
   const sources: Record<string, RegExp> = {
-    ethereum: /^(Geth|Lighthouse) Releases$/,
-    solana: /^(Agave|Firedancer|Anchor) Releases$/,
+    ethereum:
+      /^((Geth|Lighthouse) Releases|Ethereum Improvement Proposals|Ethereum Request for Comments|Ethereum Foundation (Blog|X)|Ethereum X)$/,
+    solana: /^((Agave|Firedancer|Anchor) Releases|Solana Improvement Documents|Solana X|Superteam Korea X)$/,
   }
   for (const [chain, from] of Object.entries(sources)) {
     const updates = await repository.getUpdates(chain)

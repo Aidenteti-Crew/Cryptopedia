@@ -11,6 +11,7 @@ import {
   NETWORK_LABELS,
   deduplicateUpdates,
   majorUpdates,
+  proposalTabLabel,
   selectDevelopmentUpdates,
   selectedFilterValues,
   updateProducts,
@@ -237,7 +238,8 @@ export function DevelopmentUpdatesPage({
                 { value: 'all', label: '전체' },
                 { value: 'RELEASE', label: '릴리스' },
                 { value: 'BLOG', label: '기술 아티클' },
-                { value: 'ACP', label: 'ACP' },
+                // 체인마다 부르는 이름이 다르다 — Avalanche ACP · Ethereum EIP·ERC · Solana SIMD
+                { value: 'ACP', label: proposalTabLabel(all) },
                 { value: 'OTHER', label: '기타' },
               ].filter(
                 (item) =>

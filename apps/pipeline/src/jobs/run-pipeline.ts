@@ -85,7 +85,9 @@ export async function runPipeline(
         }
       }
       switch (source.adapter) {
-        case 'ATOM': {
+        // RSS 2.0 feeds go through the same feed runner (AtomAdapter reads both)
+        case 'ATOM':
+        case 'RSS': {
           const result = await atomRunner(query, source)
           summaries.push({
             sourceName: source.sourceName,
@@ -95,7 +97,8 @@ export async function runPipeline(
           })
           break
         }
-        case 'GITHUB_API': {
+        case 'GITHUB_API':
+        case 'GIT_PROPOSALS': {
           const result = await acpRunner(query, source)
           summaries.push({
             sourceName: source.sourceName,
@@ -115,7 +118,8 @@ export async function runPipeline(
           })
           break
         }
-        case 'GITHUB_DIRECTORY': {
+        case 'GITHUB_DIRECTORY':
+        case 'DEFILLAMA_PROTOCOLS': {
           const result = await ecoProjectRunner(query, source)
           summaries.push({
             sourceName: source.sourceName,
@@ -170,7 +174,6 @@ export async function runPipeline(
         case 'CRAWL4AI':
         case 'DISCOURSE_API':
         case 'BROWSER_USE':
-        case 'RSS':
           summaries.push({
             sourceName: source.sourceName,
             adapter: source.adapter,

@@ -29,6 +29,10 @@ export const SOURCE_ADAPTERS = [
   'X_API',
   'BROWSER_USE',
   'HTML_BOARD',
+  // DefiLlama 공개 프로토콜 목록 (api.llama.fi/protocols) — 체인별 프로젝트 디렉터리
+  'DEFILLAMA_PROTOCOLS',
+  // 개선 제안 저장소(EIP · ERC · SIMD)를 git 으로 읽는다 — GitHub API 호출 한도에 묶이지 않게
+  'GIT_PROPOSALS',
 ] as const
 
 export const CONTENT_KINDS = [
@@ -80,6 +84,33 @@ export interface LumaDiscoverLocation {
 
 // Where things are on a server-rendered notice board. A selector ending in "@attr" reads that
 // attribute instead of the text (e.g. "td.sbj a@href").
+// A DefiLlama chain (its name in the protocol list, e.g. "Ethereum") and how many of its largest
+// protocols (by TVL on that chain, one per parent protocol) to keep as projects.
+// An improvement-proposal repository with one Markdown file per proposal and YAML frontmatter
+// (ethereum/EIPs, ethereum/ERCs, solana-foundation/solana-improvement-documents).
+export interface ProposalRepoLocation {
+  repoUrl: string
+  branch: string
+  folder: string
+  /** EIP · ERC · SIMD — the label in titles and on the page */
+  prefix: 'EIP' | 'ERC' | 'SIMD'
+  /** frontmatter field holding the number (eip, simd) */
+  numberField: string
+  /** keep only these categories (frontmatter category); empty = all */
+  categories: string[]
+  /** keep only these statuses; empty = all but excluded */
+  statuses: string[]
+  excludeStatuses: string[]
+  /** first run: proposals changed in this many days */
+  initialWindowDays: number
+}
+
+export interface DefiLlamaLocation {
+  chainName: string
+  limit: number
+  excludeCategories: string[]
+}
+
 export interface BoardLayout {
   listItem: string
   title: string
@@ -127,6 +158,8 @@ export interface SourceConfig {
   apify?: ApifyLocation
   luma?: LumaLocation
   lumaDiscover?: LumaDiscoverLocation
+  defillama?: DefiLlamaLocation
+  proposals?: ProposalRepoLocation
   board?: BoardLayout
   keywords?: KeywordFilter
 }
@@ -176,6 +209,26 @@ const SourceEntrySchema = z
         latitude: z.number().min(-90).max(90),
         longitude: z.number().min(-180).max(180),
         country_code: z.string().regex(/^[A-Z]{2}$/),
+      })
+      .optional(),
+    proposals: z
+      .object({
+        repo_url: z.string().regex(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\.git$/),
+        branch: z.string().regex(/^[\w./-]+$/),
+        folder: z.string().regex(/^[\w-]+$/),
+        prefix: z.enum(['EIP', 'ERC', 'SIMD']),
+        number_field: z.string().regex(/^[a-z]+$/),
+        categories: z.array(z.string().min(1)).default([]),
+        statuses: z.array(z.string().min(1)).default([]),
+        exclude_statuses: z.array(z.string().min(1)).default([]),
+        initial_window_days: z.number().int().min(1).max(365).default(30),
+      })
+      .optional(),
+    defillama: z
+      .object({
+        chain_name: z.string().min(1),
+        limit: z.number().int().min(1).max(1000),
+        exclude_categories: z.array(z.string().min(1)).default([]),
       })
       .optional(),
     apify: z
@@ -247,6 +300,20 @@ const SourceEntrySchema = z
         message: 'luma_discover {category_id, latitude, longitude, country_code} is required for adapter LUMA_DISCOVER',
       })
     }
+    if (entry.adapter === 'GIT_PROPOSALS' && !entry.proposals) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['proposals'],
+        message: 'proposals {repo_url, branch, folder, prefix, number_field} is required for adapter GIT_PROPOSALS',
+      })
+    }
+    if (entry.adapter === 'DEFILLAMA_PROTOCOLS' && !entry.defillama) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['defillama'],
+        message: 'defillama {chain_name, limit} is required for adapter DEFILLAMA_PROTOCOLS',
+      })
+    }
     if (entry.adapter === 'HTML_BOARD' && !entry.board) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -303,6 +370,22 @@ function toSourceConfig(raw: z.infer<typeof SourceEntrySchema>): SourceConfig {
       latitude: raw.luma_discover.latitude,
       longitude: raw.luma_discover.longitude,
       countryCode: raw.luma_discover.country_code,
+    },
+    proposals: raw.proposals && {
+      repoUrl: raw.proposals.repo_url,
+      branch: raw.proposals.branch,
+      folder: raw.proposals.folder,
+      prefix: raw.proposals.prefix,
+      numberField: raw.proposals.number_field,
+      categories: raw.proposals.categories,
+      statuses: raw.proposals.statuses,
+      excludeStatuses: raw.proposals.exclude_statuses,
+      initialWindowDays: raw.proposals.initial_window_days,
+    },
+    defillama: raw.defillama && {
+      chainName: raw.defillama.chain_name,
+      limit: raw.defillama.limit,
+      excludeCategories: raw.defillama.exclude_categories,
     },
     apify: raw.apify && {
       actor: raw.apify.actor,

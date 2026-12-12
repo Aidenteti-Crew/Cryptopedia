@@ -48,7 +48,7 @@ export async function runScore(
       const batch = batches[next++]
       if (!batch) return
       try {
-        const scores = await scoreBatch(llm, options.kind, batch)
+        const scores = await scoreBatch(llm, options.kind, batch, options.chain)
         for (const item of batch) {
           const score = scores.get(item.id)
           if (!score) {

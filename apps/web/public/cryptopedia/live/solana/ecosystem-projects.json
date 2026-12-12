@@ -1,7 +1,2537 @@
 {
   "nextCursor": null,
-  "items": [],
-  "categories": [],
-  "total": 0,
-  "generatedAt": "2026-12-11T10:48:17.572Z"
+  "items": [
+    {
+      "id": "01a26798-5a00-74ae-94f5-bb5a95be950f",
+      "key": "defillama:adrastea-validator",
+      "name": "Adrastea Validator",
+      "category": "Staking Pool",
+      "developer": null,
+      "websiteUrl": "https://adrastea.fi/",
+      "documentationUrl": null,
+      "description": "On-chain staking of user deposits with the Adrastea validator",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/adrastea-validator",
+      "importance": 2,
+      "importanceReason": "단일 검증인 기반의 소규모 스테이킹 풀로, 스테이킹 수익을 추구하는 일반 사용자에게 실무적 영향은 제한적이다. 대형 스테이킹 옵션이 많은 생태계에서 틈새 선택지에 가깝다."
+    },
+    {
+      "id": "01a26798-5a3e-75a1-891f-000973373e48",
+      "key": "defillama:aggrelend",
+      "name": "AggreLend",
+      "category": "Yield Aggregator",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "AggreLend is a decentralized lending aggregator, which simplifies DeFi by automatically optimizing user deposits across leading Solana platforms with the best yield, removing complexity and maximizing gains",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/aggrelend",
+      "importance": 2,
+      "importanceReason": "수익 최적화라는 기능 자체는 유용하나 프로젝트의 인지도와 검증된 사용량이 부족해 확실성이 떨어진다. 신규·소규모 애그리게이터로서 당장 모두가 알아야 할 긴급성은 없다."
+    },
+    {
+      "id": "01a26798-5a01-77ab-85d5-30f3e9287f50",
+      "key": "defillama:allez-labs",
+      "name": "Allez Labs",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Allez Labs is a DeFi risk firm. It curates lending vaults on Kamino and Exponent and sets risk parameters for lending protocols.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/allez-labs",
+      "importance": 3,
+      "importanceReason": "Kamino, Exponent 등 솔라나 주요 레딩 프로토콜의 볼트를 큐레이션하고 리스크 파라미터를 설정하는 주체로, DeFi 예치자의 자금 안전을 이해하는 배경 지식으로 가치가 있다. 다만 직접 실행 가능한 액션은 제한적이다."
+    },
+    {
+      "id": "01a26798-5a47-7298-9542-697e85f54903",
+      "key": "defillama:amulet-liquidity-staking",
+      "name": "Amulet Liquidity Staking",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Amulet's optimized staking algorithm enables users to earn PoS staking rewards on Solana without locking in their funds. Users can get instant liquidity for their staked $SOL and participate in DeFi with $amtSOL, Amulet's $SOL derivative.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/amulet-liquidity-staking",
+      "importance": 2,
+      "importanceReason": "액체 스테이킹은 솔라나의 핵심 카테고리지만 Amulet의 amtSOL은 Jito, Marinade 등 대형 LST 대비 규모와 유동성이 작다. 틈새 선택지로서 실무 영향이 크지 않다."
+    },
+    {
+      "id": "01a26798-5a31-754d-8cfe-4939252e536c",
+      "key": "defillama:archer-exchange",
+      "name": "Archer Exchange",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://archer.exchange/",
+      "documentationUrl": null,
+      "description": "The global trading engine for crypto, stocks & RWAs on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/archer-exchange",
+      "importance": 2,
+      "importanceReason": "주식·RWA까지 아우르는 트레이딩 엔진이라는 비전은 주목할 만하나, 검증된 거래량이나 생태계 내 입지에 대한 근거가 부족하다. RWA 트레이딩이라는 테마를 추적하는 수준의 정보다."
+    },
+    {
+      "id": "01a26798-5a39-70ee-9c82-a526e61fcce2",
+      "key": "defillama:armada",
+      "name": "Armada",
+      "category": "Liquidity Manager",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Armada's suite of tools revolutionizes how tokens are launched and managed, giving project treasuries the power to seamlessly unlock initial token distribution, liquidity, price discovery, and protocol revenue management",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/armada",
+      "importance": 2,
+      "importanceReason": "토큰 런칭과 트레저리 관리 도구는 프로젝트 팀에게는 유용할 수 있으나, 일반 생태계 팔로워에게는 B2B 틈새 도구에 해당한다. 광범위한 영향이나 긴급성은 없다."
+    },
+    {
+      "id": "01a26798-59f9-7259-be01-1dea86cfe149",
+      "key": "defillama:aster-bridge",
+      "name": "Aster Bridge",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://www.asterdex.com/",
+      "documentationUrl": null,
+      "description": "Aster is a decentralized perpetual exchange built for everyone. It offers MEV-free, one-click trading with up to 1001x leverage in Simple Mode, and full-featured, pro-grade tools in Pro Mode. Backed by YZi Labs, Aster is building the future of DeFi: fast, flexible, and community-first",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/aster-bridge",
+      "importance": 4,
+      "importanceReason": "YZi Labs의 지원을 받는 대형 퍼페추얼 DEX인 Aster가 솔라나로 확장한 것은 퍼펫 트레이딩 유동성과 사용자 유입 측면에서 의미가 크다. 트레이더에게 바로 실행 가능한 선택지가 되며 영향 범위가 넓다."
+    },
+    {
+      "id": "01a26798-5a2f-70cc-adbe-5f9592f680fe",
+      "key": "defillama:atrix",
+      "name": "Atrix",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "A Serum-based AMM on Solana allowing for permissionless liquidity and farming.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/atrix",
+      "importance": 1,
+      "importanceReason": "FTX 붕괴 이후 사실상 중단된 Serum 기반 AMM으로, 현재 활용 가치가 낮은 레거시 정보다. 최신 생태계 팔로워에게 실질적 가치가 없다."
+    },
+    {
+      "id": "01a26798-5a21-7491-a235-9271c7c19933",
+      "key": "defillama:backyard-finance",
+      "name": "Backyard Finance",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Backyard Finance lets yield providers and risk curators launch vaults on Solana, and users merge them into their own diversified strategies, managed manually or on autopilot from one dashboard.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/backyard-finance",
+      "importance": 2,
+      "importanceReason": "볼트 런칭과 다각화 전략을 지원하는 신규 플랫폼으로, DeFi 수익 추구자에게 흥미로울 수 있으나 검증된 트랙션과 규모가 아직 부족하다. 추적해볼 만한 초기 단계 프로젝트다."
+    },
+    {
+      "id": "01a26798-59e4-71d8-ba20-1d1e5d7da809",
+      "key": "defillama:binance-staked-sol",
+      "name": "Binance Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.binance.com/en/solana-staking",
+      "documentationUrl": null,
+      "description": "Stake SOL and get BNSOL as the tokenized representation on your staked SOL",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/binance-staked-sol",
+      "importance": 3,
+      "importanceReason": "바이낸스라는 최대 거래소의 BNSOL은 솔라나 스테이킹 및 LST 유동성 지형에서 무시할 수 없는 규모를 차지한다. 중앙화 거래소 스테이킹이 생태계에 미치는 영향을 이해하는 배경 지식으로 유용하다."
+    },
+    {
+      "id": "01a26798-59fc-72fd-8fa6-754cbcfb868a",
+      "key": "defillama:bisonfi",
+      "name": "BisonFi",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Prop AMM on Solana.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/bisonfi",
+      "importance": 2,
+      "importanceReason": "정보가 매우 제한적인 소규모 AMM으로, 생태계 전반에 미치는 검증된 영향이나 트랙션을 확인하기 어렵다. 틈새 DEX 수준이라 팔로워에게 시급하거나 광범위한 영향을 주지 않는다."
+    },
+    {
+      "id": "01a26798-5a03-7368-ae3a-737008bab9c3",
+      "key": "defillama:bitfi-basis",
+      "name": "BitFi Basis",
+      "category": "Basis Trading",
+      "developer": null,
+      "websiteUrl": "https://www.bitfi.one/",
+      "documentationUrl": null,
+      "description": "BitFi's bfBTC is a BTC yield token whose backing is held with Ceffu and on CEXs (Binance, OKX, Bybit) and deployed in basis and funding-rate strategies.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/bitfi-basis",
+      "importance": 2,
+      "importanceReason": "CEX 및 Ceffu 예치에 의존하는 BTC 베이시스 전략 상품으로, 솔라나로 BTC 유동성을 끌어오는 흐름과는 관련 있지만 커스터디얼 구조와 낮은 인지도 때문에 생태계 핵심 인프라로 보기는 어렵다."
+    },
+    {
+      "id": "01a26798-59f6-746e-a49a-66046468ab10",
+      "key": "defillama:bitget-sol",
+      "name": "Bitget SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.bitget.com/price/solana/staking",
+      "documentationUrl": null,
+      "description": "Earn daily profits without risking your principal! Your returns are based on on-chain staking, and if the on-chain ROI changes, the APR will adjust accordingly.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/bitget-sol",
+      "importance": 2,
+      "importanceReason": "Bitget 거래소가 제공하는 중앙화된 스테이킹 상품으로, 온체인 솔라나 DeFi 생태계 자체와의 연관성이 낮다. CEX 이용자에게는 유용하지만 생태계 팔로워에게 실무적 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-59ef-75a2-b520-db83dfd3b1a9",
+      "key": "defillama:blazestake",
+      "name": "BlazeStake",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://stake.solblaze.org/",
+      "documentationUrl": null,
+      "description": "BlazeStake is an innovative liquid staking protocol designed to support the Solana ecosystem. Delegators can choose to stake their SOL either through the standard delegation pool (which balances stake across hundreds of validators to support decentralization) or to any validators of their choice, all while receiving the liquid staking benefits of bSOL (access to instant unstake liquidity, increased staking yields through DeFi, Solana ecosystem token airdrops, and more).",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/blazestake",
+      "importance": 3,
+      "importanceReason": "bSOL을 발행하는 솔라나의 기존 액체 스테이킹 프로토콜로, 수백 개 밸리데이터에 분산 위임해 탈중앙화를 지원하는 점에서 알아둘 가치가 있다. 다만 Jito·Marinade 대비 규모와 영향력이 작아 4점에는 미치지 못한다."
+    },
+    {
+      "id": "01a26798-5a12-710e-9a77-a9548111900e",
+      "key": "defillama:bonk-staked-sol",
+      "name": "Bonk Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://bonkcoin.com/",
+      "documentationUrl": null,
+      "description": "Liquid staking on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/bonk-staked-sol",
+      "importance": 3,
+      "importanceReason": "솔라나 대표 밈코인 BONK 생태계의 액체 스테이킹 상품(bonkSOL)으로, 커뮤니티 주도 스테이킹 흐름을 이해하는 배경 지식으로 의미가 있다. TVL과 사용처가 주요 LST 대비 제한적이다."
+    },
+    {
+      "id": "01a26798-5a0a-7509-8b6a-b6f68d1234be",
+      "key": "defillama:bulk",
+      "name": "BULK",
+      "category": "Derivatives",
+      "developer": null,
+      "websiteUrl": "https://www.bulk.trade/",
+      "documentationUrl": null,
+      "description": "BULK is a specialized execution layer built for high-performance derivatives trading, combining low-latency order matching, portfolio margining and real-time risk management",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/bulk",
+      "importance": 2,
+      "importanceReason": "고성능 파생상품 실행 레이어를 표방하지만 검증된 트랙션이나 실제 거래량 정보가 부족하다. 파생상품 경쟁이 치열한 솔라나에서 아직 틈새 신규 프로젝트 수준이다."
+    },
+    {
+      "id": "01a26798-5a14-7472-bcd8-bb42463e6db4",
+      "key": "defillama:bumpin-trade",
+      "name": "Bumpin Trade",
+      "category": "Derivatives",
+      "developer": null,
+      "websiteUrl": "https://www.bumpin.trade/",
+      "documentationUrl": null,
+      "description": "Built on the Solana blockchain, Bumpin Exchange bridges the gap between traditional centralized exchanges (CEX) and decentralized exchanges (DEX). Not just a trading platform, but a full-featured decentralized finance ecosystem. With features like a unified account, coin-margined futures trading, wealth management, copy trading bots, and strategy bots, offer a one-stop solution for trading and asset management.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/bumpin-trade",
+      "importance": 2,
+      "importanceReason": "CEX-DEX 하이브리드를 표방하는 신규 거래 플랫폼으로, 카피트레이딩 봇 등 기능은 다양하지만 생태계 내 검증된 영향력이나 규모가 확인되지 않는다."
+    },
+    {
+      "id": "01a26798-59ee-729f-ab34-5c66f5e4f696",
+      "key": "defillama:bybit-staked-sol",
+      "name": "Bybit Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.bybit.com/en/web3/staking/BybitSOL",
+      "documentationUrl": null,
+      "description": "Liquid Staking SOL",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/bybit-staked-sol",
+      "importance": 2,
+      "importanceReason": "Bybit 거래소의 중앙화된 SOL 스테이킹 상품으로, 온체인 액체 스테이킹 생태계와의 직접적 연관성이 낮다. 거래소 이용자에게는 편의성이 있지만 생태계 팔로워에게는 배경 정보 수준이다."
+    },
+    {
+      "id": "01a26798-5a0b-7119-8a48-e9f727c163a4",
+      "key": "defillama:byreal",
+      "name": "Byreal",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://www.byreal.io/",
+      "documentationUrl": null,
+      "description": "Byreal is the ultimate liquidity layer built for real assets, delivering unmatched liquidity for users. It integrates DEX, Launch, and Vault into a unified smart routing architecture, forming a full-cycle growth engine that supports asset discovery, trading, and yield generation on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/byreal",
+      "importance": 3,
+      "importanceReason": "Bybit이 지원하는 솔라나 DEX·런치패드·볼트 통합 유동성 레이어로, CEX 자본의 온체인 진출이라는 솔라나 DeFi 트렌드에서 주목할 만하다. 다면 아직 초기 단계라 영향 범위가 확정되지 않았다."
+    },
+    {
+      "id": "01a26798-5a2b-721b-8f55-b539838078b9",
+      "key": "defillama:byzanlink-rwa-markets",
+      "name": "Byzanlink RWA Markets",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://markets.byzanlink.com/",
+      "documentationUrl": null,
+      "description": "Byzanlink RWA Markets is a decentralised, non-custodial RWA yield platform where users access curated tokenised real-world yield strategies through standardised onchain vaults.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/byzanlink-rwa-markets",
+      "importance": 2,
+      "importanceReason": "RWA 수익률 볼트를 제공하는 플랫폼으로, 솔라나의 RWA 확장 흐름과는 관련 있지만 인지도와 검증된 규모가 작아 현재로선 틈새 프로젝트다."
+    },
+    {
+      "id": "01a26798-59e6-73cb-8cd8-951ef6f3440a",
+      "key": "defillama:ccip",
+      "name": "CCIP",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://chain.link/cross-chain",
+      "documentationUrl": null,
+      "description": "Chainlink CCIP is a cross-chain interoperability protocol that lets apps and assets move tokens and messages across blockchains through Chainlink’s own secure messaging and transfer layer",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ccip",
+      "importance": 4,
+      "importanceReason": "Chainlink CCIP의 솔라나 진출은 주요 오라클 인프라를 통한 크로스체인 메시징·자산 이동을 열어주는 중요한 이정표로, 개발자와 사용자 모두에게 광범위한 파급력이 있습니다. 다만 즉각적인 긴급성은 상대적으로 낮아 4점입니다."
+    },
+    {
+      "id": "01a26798-5a19-7601-bdd7-a71fdead6a23",
+      "key": "defillama:crypto.com-liquid-staking",
+      "name": "Crypto.com Liquid Staking",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://crypto.com/staking",
+      "documentationUrl": null,
+      "description": "Liquid staking is available for ETH and Solana! Earn rewards and receive tradeable CDCETH and CDCSOL",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/crypto.com-liquid-staking",
+      "importance": 2,
+      "importanceReason": "대형 거래소의 CDCSOL 리퀴드 스테이킹은 기관·리테일 유입 측면에서 의미가 있지만, 생태계 팔로워 입장에서 실무 영향은 제한적인 교환소 부속 상품입니다."
+    },
+    {
+      "id": "01a26798-59fe-7639-b36d-8bd8adec047b",
+      "key": "defillama:definity-staked-sol",
+      "name": "Definity Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.definity.finance/",
+      "documentationUrl": null,
+      "description": "Stake SOL on Definity, receive definSOL tokens.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/definity-staked-sol",
+      "importance": 2,
+      "importanceReason": "definSOL은 소규모 리퀴드 스테이킹 제공자로, 기존 대형 LST 대비 인지도와 TVL이 낮아 틈새 선택지에 해당합니다."
+    },
+    {
+      "id": "01a26798-5a3f-7038-8d45-7f5b153a75d7",
+      "key": "defillama:defituna-lending",
+      "name": "DefiTuna Lending",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://defituna.com/",
+      "documentationUrl": null,
+      "description": "DefiTuna Lending is part of the DefiTuna ecosystem. Lending allows Liquidity providers to use leverage when providing liquidity to DefiTuna DEX / Orca DEX to increase capital efficiency",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/defituna-lending",
+      "importance": 2,
+      "importanceReason": "DefiTuna의 레버리지 LP용 렌딩은 DeFi 고급 사용자에게는 흥미롭지만, 신규 프로토콜의 틈새 기능이라 생태계 전반 영향은 아직 작습니다."
+    },
+    {
+      "id": "01a26798-5a38-76cd-aa6e-90217f6053b4",
+      "key": "defillama:deriverse",
+      "name": "Deriverse",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://deriverse.io/",
+      "documentationUrl": null,
+      "description": "Deriverse is a self-custodial, fully on-chain Solana DEX for spot and derivatives markets",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/deriverse",
+      "importance": 2,
+      "importanceReason": "완전 온체인 파생상품 DEX라는 방향성은 흥미롭지만 신생 프로젝트로 검증된 유동성·사용자 기반이 부족해 현재는 관찰 대상입니다."
+    },
+    {
+      "id": "01a26798-59e9-731e-95a2-785f56b56471",
+      "key": "defillama:dfdv-staked-sol",
+      "name": "DFDV Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://defidevcorp.com/?tab=dfdvSOLcom",
+      "documentationUrl": null,
+      "description": "dfdvSOL is a liquid staking token (LST) that represents staked SOL delegated to DFDV's validators.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/dfdv-staked-sol",
+      "importance": 2,
+      "importanceReason": "DFDV는 나스닥 상장 SOL 재무회사로 주목할 만하지만, dfdvSOL 자체는 해당 회사 밸리데이터에 한정된 틈새 LST입니다."
+    },
+    {
+      "id": "01a26798-5a35-7189-b26a-dab38ca30e20",
+      "key": "defillama:diversifi",
+      "name": "DiversiFi",
+      "category": "Indexes",
+      "developer": null,
+      "websiteUrl": "https://diversifi.trade/",
+      "documentationUrl": null,
+      "description": "DiversiFi provides onchain portfolio vaults that hold baskets of tokens and automatically rebalance them toward predefined target weights as prices move",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/diversifi",
+      "importance": 2,
+      "importanceReason": "자동 리밸런싱 포트폴리오 볼트는 편리한 기능이지만 검증된 실적이나 생태계 내 영향력이 확인되지 않는 틈새 인덱스 상품입니다."
+    },
+    {
+      "id": "01a26798-5a17-72cc-b1d0-58fbcbefa8b2",
+      "key": "defillama:dooar-v2",
+      "name": "DOOAR V2",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://beta.dooar.com/swap",
+      "documentationUrl": null,
+      "description": "DOOAR is a multi-chain DEX built by Find Satoshi Lab for STEPN users and beyond.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/dooar-v2",
+      "importance": 2,
+      "importanceReason": "STEPN으로 유명했던 Find Satoshi Lab의 DEX이나, STEPN 열기가 식은 이후 DOOAR의 활동성과 영향력은 크게 줄어든 상태입니다."
+    },
+    {
+      "id": "01a26798-5a34-700f-9f83-db69db3ac0c7",
+      "key": "defillama:doublezero-staked-sol",
+      "name": "DoubleZero Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://doublezero.xyz/",
+      "documentationUrl": null,
+      "description": "DoubleZero Staked SOL is a staking pool on the Solana network that allows users to stake their SOL and earn rewards.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/doublezero-staked-sol",
+      "importance": 2,
+      "importanceReason": "DoubleZero라는 인프라 프로젝트 자체는 주목되지만, 이 항목은 단순 스테이킹 풀로 밸리데이터 경제에 관심 있는 소수에게만 실무적입니다."
+    },
+    {
+      "id": "01a26798-59ea-7083-90ad-fe7f4e15e472",
+      "key": "defillama:drift-staked-sol",
+      "name": "Drift Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://app.drift.trade/",
+      "documentationUrl": null,
+      "description": "Liquid Staking token on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/drift-staked-sol",
+      "importance": 3,
+      "importanceReason": "솔라나 대표 퍼프 DEX인 Drift의 LST(dSOL)로, Drift 생태계 내 활용도가 있어 DeFi 팔로워에게 알아두면 좋은 배경 지식입니다."
+    },
+    {
+      "id": "01a26798-5a1e-7128-9bfe-34abbe9f45f4",
+      "key": "defillama:exceed-finance-exusdc",
+      "name": "Exceed Finance exUSDC",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://www.exceed.finance/",
+      "documentationUrl": null,
+      "description": "exUSDC is a digital note on a portfolio of secured loans and receivables, paying a fixed rate in US dollars. Interest credited daily, redemption every week",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/exceed-finance-exusdc",
+      "importance": 2,
+      "importanceReason": "담보대출·수취채권 포트폴리오에 기반한 고정금리 RWA 노트로, 솔라나 RWA 성장이라는 흐름을 보여주는 사례이지만 아직 인지도와 규모가 작은 틈새 상품이다. 일반 생태계 팔로워에게 즉각적 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-59f1-76a9-ad7f-bd1a98926218",
+      "key": "defillama:exponent-yield-exchange",
+      "name": "Exponent Yield Exchange",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://www.exponent.finance/",
+      "documentationUrl": null,
+      "description": "Exponent is a yield exchange protocol on Solana for fixed-rate and leveraged yield farming",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/exponent-yield-exchange",
+      "importance": 3,
+      "importanceReason": "솔라나에서 Pendle류의 고정금리·레버리지 수익 거래를 제공하는 대표적인 이자율 파생 프로토콜로, DeFi 수익 전략을 따라가는 사람에게 알아둘 가치가 있다. 다만 사용층이 수익 농사 참여자로 한정된다."
+    },
+    {
+      "id": "01a26798-5a46-7450-84eb-ed1174b4e25b",
+      "key": "defillama:flashtrade",
+      "name": "FlashTrade",
+      "category": "Derivatives",
+      "developer": null,
+      "websiteUrl": "https://www.flash.trade/",
+      "documentationUrl": null,
+      "description": "Asset backed trading with zero price impact and on demand liquidity",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/flashtrade",
+      "importance": 3,
+      "importanceReason": "가격 충격 없는 주문형 유동성을 내세우는 솔라나 선물·퍼펫 DEX로, Drift·Jupiter 등과 경쟁하는 파생 시장의 흐름을 파악하는 데 의미가 있다. 다만 점유율과 검증된 실적이 아직 크지 않아 4점에는 미치지 못한다."
+    },
+    {
+      "id": "01a26798-5a42-70a8-808a-f96db21ffdaa",
+      "key": "defillama:flipcash",
+      "name": "Flipcash",
+      "category": "Launchpad",
+      "developer": null,
+      "websiteUrl": "https://flipcash.com/",
+      "documentationUrl": null,
+      "description": "Flipcash lets anyone create a digital currency with guaranteed liquidity from day one. Each currency's fixed 21M supply is sold and bought back by the on-chain Reserve Contract along an exponential bonding curve, paid for in USDF.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/flipcash",
+      "importance": 2,
+      "importanceReason": "USDF 기반 본딩커브로 누구나 토큰을 발행하는 실험적 런치패드로, 밈코인·발행 플랫폼 경쟁 속에서 틈새 시도에 가깝다. 생태계 전반에 미치는 실무 영향은 현재로선 작다."
+    },
+    {
+      "id": "01a26798-5a1d-701c-ad15-3c7b1a098f0a",
+      "key": "defillama:fluxbeam",
+      "name": "FluxBeam",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Solana DEX, supporting innovation and Token-2022",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/fluxbeam",
+      "importance": 2,
+      "importanceReason": "Token-2022(토큰 익스텐션) 지원을 내세우는 소규모 DEX로, 토큰 익스텐션 확산이라는 주제 자체는 주목할 만하지만 이 프로토콜의 유동성과 영향력은 아직 제한적이다."
+    },
+    {
+      "id": "01a26798-59f8-770b-8489-f5e7a115873f",
+      "key": "defillama:forward-industries-sol",
+      "name": "Forward Industries SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.forwardindustries.com/",
+      "documentationUrl": null,
+      "description": "Staked SOL on Forward Industries, receive fwdSOL tokens.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/forward-industries-sol",
+      "importance": 3,
+      "importanceReason": "수십억 달러 규모의 대표 SOL 재무회사로 부상한 Forward Industries의 스테이킹 상품이라, 대형 기관 자금의 온체인 스테이킹 참여 흐름을 읽는 데 중요하다. 다만 상품 자체는 신규라 실제 채택 여부가 검증되지 않았다."
+    },
+    {
+      "id": "01a26798-5a2b-721b-8f55-b04399cf647f",
+      "key": "defillama:fragmetric",
+      "name": "Fragmetric",
+      "category": "Liquid Restaking",
+      "developer": null,
+      "websiteUrl": "https://fragmetric.xyz/",
+      "documentationUrl": null,
+      "description": "Fragmetric is a native liquid restaking protocol on Solana that aims to improve the economic potential and security of the Solana ecosystem. Fragmetric succeeded in carrying out NCN reward distribution by utilizing Solana's token extension. Additionally, Fragmetric created useful solutions, such as the Normalized Token Program, for utilizing various LSTs in restaking platforms. The goal of Fragmetric is to create a safe, open, and incredibly effective restaking system that empowers users and supports the stability of the Solana restaking ecosystem.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/fragmetric",
+      "importance": 4,
+      "importanceReason": "솔라나 네이티브 리스테이킹의 선두 프로토콜 중 하나로, NCN 보상 분배와 Normalized Token Program 등 인프라적 기여를 통해 리스테이킹 내러티브의 핵심 축이다. 이 부문을 따라가는 사람이라면 반드시 알아야 할 프로젝트다."
+    },
+    {
+      "id": "01a26798-5a02-7566-a091-b72e4476d372",
+      "key": "defillama:futarchy-amm",
+      "name": "Futarchy AMM",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://metadao.fi/",
+      "documentationUrl": null,
+      "description": "Raise money while putting ownership into the hands of your early users and believers.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/futarchy-amm",
+      "importance": 2,
+      "importanceReason": "퓨타키(예측 기반 거버넌스)를 활용한 자금 조달 AMM이라는 실험적 개념으로, Meta-DAO 계열의 거버넌스 실험 흐름을 보여주지만 아직 실사용·채택이 초기 단계다. 배경 지식 이상의 실무 영향은 작다."
+    },
+    {
+      "id": "01a26798-5a11-73ab-bb2a-60a40b297d98",
+      "key": "defillama:galaxy-curation",
+      "name": "Galaxy Curation",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://www.galaxy.com/",
+      "documentationUrl": null,
+      "description": "Galaxy is a global leader in digital assets and data center infrastructure, delivering solutions that accelerate progress in finance and artificial intelligence.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/galaxy-curation",
+      "importance": 3,
+      "importanceReason": "디지털 자산 대기업 Galaxy가 솔라나 온체인 볼트의 리스크 큐레이터로 참여한 사례로, 기관 인프라가 솔라나에 확장되고 있다는 신호를 읽는 데 의미가 있다. 다만 큐레이터 역할 자체는 특정 볼트 이용자에게 국한된다."
+    },
+    {
+      "id": "01a26798-5a0a-7509-8b6a-bb21398b12fd",
+      "key": "defillama:gamma-research",
+      "name": "Gamma Research",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://gammaresearch.xyz/",
+      "documentationUrl": null,
+      "description": "Gamma Research provides institutional risk management and strategy curation for on-chain vaults.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/gamma-research",
+      "importance": 2,
+      "importanceReason": "온체인 볼트를 위한 리스크 관리·전략 큐레이션을 제공하는 중소 기관으로, 볼트 기반 수익 상품 이용자에게는 참고가 되지만 생태계 전반의 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-59f4-75db-95ed-3b6206c72c57",
+      "key": "defillama:gate-sol",
+      "name": "Gate SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://app.sanctum.so/explore/gtSOL",
+      "documentationUrl": null,
+      "description": "gtSOL is a liquid staking token that earns SOL staking rewards while remaining usable across DeFi. As rewards accrue, each gtSOL becomes redeemable for more SOL, allowing continued yield generation in Gate products and other DeFi use cases.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/gate-sol",
+      "importance": 3,
+      "importanceReason": "주요 거래소 Gate.io의 솔라나 LST로, CEX 자금의 스테이킹 유입이라는 흐름을 보여주지만 개별 LST로서의 영향력은 아직 제한적이다."
+    },
+    {
+      "id": "01a26798-5a0f-74a9-8beb-671e13be1731",
+      "key": "defillama:gauntlet",
+      "name": "Gauntlet",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://www.gauntlet.xyz/",
+      "documentationUrl": null,
+      "description": "Our vaults provide risk-adjusted DeFi yields for institutional capital at scale. These strategies are optimized by our automated risk platform— designed by the most vigilant, quantitative minds in crypto.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/gauntlet",
+      "importance": 4,
+      "importanceReason": "Gauntlet은 카미노 등 솔라나 메이저 DeFi의 리스크 관리를 맡는 업계 최고 권위 기관으로, 기관 자금 유입과 볼트 전략에 실질적 영향을 준다."
+    },
+    {
+      "id": "01a26798-59ff-74bb-8d7a-f9ff197f740e",
+      "key": "defillama:gmx-solana",
+      "name": "GMX Solana",
+      "category": "Derivatives",
+      "developer": null,
+      "websiteUrl": "https://gmtrade.xyz/",
+      "documentationUrl": null,
+      "description": "GMTrade is a perpetual DEX built on Solana that supports both crypto and RWA markets. The protocol utilizes isolated liquidity pools combined with a cross-pool coordination system that optimizes liquidity utilization. It aims to provide a seamless trading experience with fast execution and low fees while maintaining security and decentralization.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/gmx-solana",
+      "importance": 3,
+      "importanceReason": "RWA 마켓까지 지원하는 퍼페추얼 DEX로 perps 경쟁이 치열한 솔라나에서 주목할 만하지만, Drift·Jupiter 대비 검증된 규모와 인지도가 부족하다."
+    },
+    {
+      "id": "01a26798-5a16-769a-ba1b-1354c36070b4",
+      "key": "defillama:goonfi",
+      "name": "GoonFi",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Prop AMM on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/goonfi",
+      "importance": 2,
+      "importanceReason": "Prop AMM이라는 신흥 카테고리의 초기 프로젝트로, 공개된 정보가 짧고 실사용·규모 근거가 부족해 지금은 틈새 관심사다."
+    },
+    {
+      "id": "01a26798-5a1c-7117-936c-ed074857c0ea",
+      "key": "defillama:hadronfi",
+      "name": "HadronFi",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "HadronFi is a Programmable Prop AMM on Solana. Each pool quotes around a price feed its operator pushes on-chain, so issuers and market makers can run markets for their own assets (tokenized stocks, gold, stablecoins, LSTs), routed through Jupiter, Titan and OKX.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/hadronfi",
+      "importance": 3,
+      "importanceReason": "토큰화된 주식·금 등 발행자 주도 시장을 Jupiter·OKX 라우팅으로 연결하는 prop AMM으로, 솔라나의 RWA·토큰화 트렌드를 이해하는 데 유용한 배경이다."
+    },
+    {
+      "id": "01a26798-5a33-737f-8c34-a09bb82eefba",
+      "key": "defillama:hawkfi",
+      "name": "HawkFi",
+      "category": "Liquidity Manager",
+      "developer": null,
+      "websiteUrl": "https://www.hawkfi.ag/",
+      "documentationUrl": null,
+      "description": "HawkFi is the leading analytics & automation platform for on-chain market makers to get the smartest yield on Solana memecoins and ecosystem tokens. HawkFi currently automates market making for Meteora DLMM (Dynamic Liquidity Market Making) and Orca CLMM (Concentrated Liquidity Market Making).",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/hawkfi",
+      "importance": 3,
+      "importanceReason": "Meteora DLMM과 Orca CLMM 유동성을 자동화하는 실용적 도구로, LP·마켓메이커에게 도움이 되지만 특정 유동성 공급자층에 한정된 영향력이다."
+    },
+    {
+      "id": "01a26798-59f6-746e-a49a-6bc47f326f20",
+      "key": "defillama:helius-staked-sol",
+      "name": "Helius Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.helius.dev/",
+      "documentationUrl": null,
+      "description": "Liquid staking on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/helius-staked-sol",
+      "importance": 4,
+      "importanceReason": "솔라나 핵심 인프라 기업 Helius가 내놓은 LST로, 검증자·인프라와 결합된 스테이킹 옵션이라 생태계 팔로워라면 알아둘 가치가 충분하다."
+    },
+    {
+      "id": "01a26798-5a28-75f9-9cf8-77122937ea3b",
+      "key": "defillama:hubble",
+      "name": "Hubble",
+      "category": "CDP",
+      "developer": null,
+      "websiteUrl": "https://hubbleprotocol.io/",
+      "documentationUrl": null,
+      "description": "Hubble's Phase 1 launches a Solana native crypto-backed stablecoin, USDH, that earns users a yield on their multi-asset collateral. Phases 2 and 3 will launch DeFi structured products and undercollateralized loans.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/hubble",
+      "importance": 2,
+      "importanceReason": "초기 솔라나 CDP로 역사적 의미는 있으나 현재 활동성과 TVL이 크게 줄었고, 최신 USDH 이슈와는 별개라 실무 영향이 작다."
+    },
+    {
+      "id": "01a26798-5a08-739e-a609-2d8936d385b4",
+      "key": "defillama:hubra-staked-sol",
+      "name": "Hubra Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.hubra.app/",
+      "documentationUrl": null,
+      "description": "SOL liquid staking on Hubra",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/hubra-staked-sol",
+      "importance": 2,
+      "importanceReason": "알려지지 않은 소규모 프로젝트 Hubra의 LST로, 정보가 거의 없고 기존 대형 LST 대비 선택 이유나 규모 근거가 부족하다."
+    },
+    {
+      "id": "01a26798-59e6-73cb-8cd8-981424b364f3",
+      "key": "defillama:huma",
+      "name": "Huma",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://app.huma.finance/",
+      "documentationUrl": null,
+      "description": "Permissionless DeFi yield, powered by real-world payment flows.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/huma",
+      "importance": 4,
+      "importanceReason": "실제 결제 금융 흐름을 담보로 하는 대표적 RWA·크레딧 프로토콜로, 솔라나 RWA 서사에서 규모와 인지도를 갖춘 주요 사례다."
+    },
+    {
+      "id": "01a26798-5a35-7189-b26a-ddc3ed61ab82",
+      "key": "defillama:humidifi",
+      "name": "HumidiFi",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://humidifi.xyz/",
+      "documentationUrl": null,
+      "description": "Prop AMM on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/humidifi",
+      "importance": 3,
+      "importanceReason": "HumidiFi는 솔라나 DEX에서 최상위권 거래량을 차지하는 대표 프로페셔널 마켓메이커로, 생태계 유동성 구조를 이해하는 데 중요한 배경 지식이다. 다만 일반 사용자가 직접 실행 가능한 수준은 아니다."
+    },
+    {
+      "id": "01a26798-59fa-720f-b796-443fc2dabee9",
+      "key": "defillama:hylo-protocol",
+      "name": "Hylo Protocol",
+      "category": "Dual-Token Stablecoin",
+      "developer": null,
+      "websiteUrl": "https://hylo.so/",
+      "documentationUrl": null,
+      "description": "Hylo splits yield-bearing assets into two complementary products: hyUSD - a stable USD-denominated asset with access to sustainable yield, and xSOL - leveraged SOL exposure with zero liquidation risk and no funding costs. Users can deposit LSTs to mint either asset",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/hylo-protocol",
+      "importance": 2,
+      "importanceReason": "hyUSD와 xSOL로 수익을 분리하는 이중 토큰 설계는 흥미롭지만 신규 프로토콜로 채택과 실적이 아직 검증되지 않았다. 스테이블코인 혁신을 추적하는 사람에게는 참고할 만한 틈새 정보다."
+    },
+    {
+      "id": "01a26798-5a25-7009-8066-a9206934e654",
+      "key": "defillama:international-stable-currency",
+      "name": "International Stable Currency",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "International Stable Currency (ISC) is yield-bearing stablecoin pegged to a basket of real world assets",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/international-stable-currency",
+      "importance": 2,
+      "importanceReason": "RWA 바스켓에 연동된 수익형 스테이블코인이라는 점에서 주제는 의미 있지만, 규모와 채택이 작아 솔라나 생태계 전반에 미치는 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-59f2-76dd-8721-cdc667094334",
+      "key": "defillama:jagpool-staked-sol",
+      "name": "JagPool Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.jagpool.xyz/",
+      "documentationUrl": null,
+      "description": "JagPool Staked SOL is a liquid staking protocol on Solana that allows users to stake their SOL and earn rewards.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/jagpool-staked-sol",
+      "importance": 2,
+      "importanceReason": "수많은 솔라나 스테이킹 풀 중 하나로, 상위 LST 대비 규모와 차별성이 작다. LST 시장 동향을 알 때 참고 수준이다."
+    },
+    {
+      "id": "01a26798-5a00-74ae-94f5-be1df44724c4",
+      "key": "defillama:japan-staked-sol",
+      "name": "Japan Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://japansol.com/",
+      "documentationUrl": null,
+      "description": "japanSOL is a Solana liquid staking token issued jointly by Allied Architects, Dawn Labs and DeFi Development Corp., built on Sanctum and tradable on Jupiter",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/japan-staked-sol",
+      "importance": 2,
+      "importanceReason": "Sanctum 기반 지역 특화 LST로 일본 시장 진출 사례 정도의 의미는 있으나, 생태계 전반에 즉각적인 영향을 주는 인프라는 아니다."
+    },
+    {
+      "id": "01a26798-59e0-756b-ac8e-ecc28e2247f4",
+      "key": "defillama:jito-liquid-staking",
+      "name": "Jito Liquid Staking",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://jito.network/",
+      "documentationUrl": null,
+      "description": "JitoSOL is the first liquid staking derivative on Solana to include MEV rewards. Tracks the price of SOL while accruing staking and MEV rewards. Yield is accrued in the price so it will steadily appreciate vs. SOL",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/jito-liquid-staking",
+      "importance": 5,
+      "importanceReason": "JitoSOL은 솔라나 최대 LST이자 MEV 인프라의 핵심으로, 스테이킹·DeFi·검증인 경제 전반에 영향이 넓고 지속적이다. 생태계를 따르는 사람이라면 반드시 알아야 하는 프로젝트다."
+    },
+    {
+      "id": "01a26798-59ed-7047-ab80-890347b09828",
+      "key": "defillama:jpool",
+      "name": "JPool",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://app.jpool.one/",
+      "documentationUrl": null,
+      "description": "JPool is a stake pool on the Solana blockchain network enabling safe, secure, high-yield rewards on your staked SOL.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/jpool",
+      "importance": 2,
+      "importanceReason": "운영되는 스테이크 풀이지만 Jito 등 상위 LST에 비해 규모와 점유율이 작아 실무적 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-59dc-713f-b92b-93b9b76cf0e3",
+      "key": "defillama:jupiter-lend",
+      "name": "Jupiter Lend",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://jup.ag/?ref=f6y1ryr2snn3",
+      "documentationUrl": null,
+      "description": "Jupiter Lend is Jupiter's DeFi platform for lending and borrowing crypto",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/jupiter-lend",
+      "importance": 4,
+      "importanceReason": "솔라나 최대 앱인 Jupiter의 공식 렌딩 플랫폼으로, 출시 자체가 생태계 유동성과 대출 시장 경쟁 구도에 큰 파장을 주는 이슈다. 다만 Kamino 등 기존 선점자와의 경쟁에서 확정성은 지켜봐야 한다."
+    },
+    {
+      "id": "01a26798-59d8-773f-a4ed-17323dda1865",
+      "key": "defillama:kamino-lend",
+      "name": "Kamino Lend",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://kamino.com/",
+      "documentationUrl": null,
+      "description": "Kamino Lend (K-Lend) is a novel peer-to-pool borrowing primitive designed as foundational infrastructure to power complex financial products with leverage and automation and as a decentralized matchmaker between borrowers and lenders",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/kamino-lend",
+      "importance": 5,
+      "importanceReason": "Kamino는 솔라나 최대 렌딩 프로토콜로 예치·대출·레버리지 전략의 핵심 인프라이며, TVL과 생태계 의존도가 커서 영향이 넓고 오래 간다."
+    },
+    {
+      "id": "01a26798-5a2c-76b8-9399-423efafe3ecc",
+      "key": "defillama:katana",
+      "name": "Katana",
+      "category": "Options Vault",
+      "developer": null,
+      "websiteUrl": "https://app.katana.so/",
+      "documentationUrl": null,
+      "description": "Katana is a yield generation protocol on Solana designed to generate sustainable yield from automated option strategies.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/katana",
+      "importance": 2,
+      "importanceReason": "옵션 볼트 기반 수익 상품은 틈새 시장에 속하고, 채택 규모와 검증된 실적이 작아 생태계 전반의 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-5a43-7131-a711-9fc4d8c197b4",
+      "key": "defillama:kestrel",
+      "name": "Kestrel",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://kestrel.finance/",
+      "documentationUrl": null,
+      "description": "Kestrel turns DeFi strategies into tokens on Solana. Users deposit an asset, receive a yield-bearing token, and redeem it later at the on-chain redemption price",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/kestrel",
+      "importance": 2,
+      "importanceReason": "DeFi 전략을 토큰화하는 수익 상품으로 흥미롭지만 아직 사용자 기반이 작고 생태계 전반에 미치는 영향은 제한적이다. 틈새 수요를 겨냥한 도구에 가깝다."
+    },
+    {
+      "id": "01a26798-5a08-739e-a609-30ddbba907d4",
+      "key": "defillama:kyros",
+      "name": "Kyros",
+      "category": "Liquid Restaking",
+      "developer": null,
+      "websiteUrl": "https://kyros.fi/",
+      "documentationUrl": null,
+      "description": "Kyros is a liquid restaking protocol built on Jito (Re)staking, offering uncapped yield potential through its liquid restaking token, kySOL. As a yield-bearing asset on Solana, kySOL consolidates staking rewards, MEV rewards, and restaking rewards into a single token for optimized returns.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/kyros",
+      "importance": 3,
+      "importanceReason": "Jito 기반 리스테이킹이라는 솔라나의 주요 내러티브에 속하고 kySOL은 MEV·스테이킹 수익을 통합해 주목할 만하다. 다만 규모와 검증된 실적 면에서 Jito 본체 대비 확실성이 떨어진다."
+    },
+    {
+      "id": "01a26798-5a37-7008-8017-36b90a896818",
+      "key": "defillama:laine-sol",
+      "name": "Laine SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://stake.laine.one/",
+      "documentationUrl": null,
+      "description": "Liquid Staking token on Solana chain",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/laine-sol",
+      "importance": 3,
+      "importanceReason": "Laine은 솔라나에서 잘 알려진 밸리데이터 운영사로 stSOL은 유동성 스테이킹 선택지 중 하나다. Jito나 Marinade만큼 지배적이지는 않아 배경 지식 수준의 가치다."
+    },
+    {
+      "id": "01a26798-5a26-71e9-b66b-bbd20dfbdcf4",
+      "key": "defillama:lantern-staked-sol",
+      "name": "Lantern Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.lantern.one/",
+      "documentationUrl": null,
+      "description": "Lantern Staked SOL is a liquid staking protocol on Solana that allows users to stake their SOL and earn rewards.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/lantern-staked-sol",
+      "importance": 2,
+      "importanceReason": "기본적인 유동성 스테이킹 기능을 제공하지만 생태계 내 인지도와 점유율이 낮아 실무 영향은 크지 않다."
+    },
+    {
+      "id": "01a26798-5a2f-70cc-adbe-5a321cd7f5af",
+      "key": "defillama:larix",
+      "name": "Larix",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "The first Metaverse based Finance Protocol on Solana.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/larix",
+      "importance": 2,
+      "importanceReason": "2021년 솔라나 대출 프로토콜로 한때 주목받았으나 현재는 활성도가 크게 줄었고 설명도 마케팅 문구에 불과하다. 과거 정보로서의 가치가 주를 이룬다."
+    },
+    {
+      "id": "01a26798-5a40-7242-b00b-1a5ce200bbfd",
+      "key": "defillama:lavarage",
+      "name": "Lavarage",
+      "category": "Derivatives",
+      "developer": null,
+      "websiteUrl": "https://lavarage.xyz/",
+      "documentationUrl": null,
+      "description": "Lavarage is a decentralized spot margin trading platform that enables leveraged token trading on DEXs, backed by stakers and lenders. While it supports a wide range of assets, Lavarage specializes in providing access to long-tail assets, such as memecoins, offering unique opportunities for traders seeking high-potential markets.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/lavarage",
+      "importance": 2,
+      "importanceReason": "밈코인 등 롱테일 자산에 레버리지를 제공하는 독특한 니치가 있지만 이용자 층이 좁고 리스크가 커서 생태계 전반의 필수 정보는 아니다."
+    },
+    {
+      "id": "01a26798-59fb-76d5-abeb-76b9c0dcae90",
+      "key": "defillama:layerzero-v2",
+      "name": "LayerZero V2",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://layerzero.network/",
+      "documentationUrl": null,
+      "description": "LayerZero is a technology that enables applications to move data across blockchains, uniquely supporting censorship-resistant messages and permissionless development through immutable smart contracts.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/layerzero-v2",
+      "importance": 4,
+      "importanceReason": "LayerZero V2의 솔라나 지원은 주요 체인과의 메시징·브리징 인프라를 열어준 것으로 자산 유입과 크로스체인 앱 개발에 폭넓게 영향을 미친다. 다만 솔라나 고유 인프라는 아니라는 점에서 5점에는 미치지 못한다."
+    },
+    {
+      "id": "01a26798-5a19-7601-bdd7-a00b82502390",
+      "key": "defillama:lido-liquid-staking",
+      "name": "Lido Liquid Staking",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://lido.fi/",
+      "documentationUrl": null,
+      "description": "Liquid staking for Ethereum and Polygon. Daily staking rewards, no lock ups.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/lido-liquid-staking",
+      "importance": 2,
+      "importanceReason": "Lido는 이미 솔라나 스테이킹 프로그램을 종료하고 이더리움·폴리곤으로 축소했으므로 솔라나 팔로워에게는 사실상 과거 정보다. stSOL 출금 이력 정도의 배경 지식만 남아 있다."
+    },
+    {
+      "id": "01a26798-59f1-76a9-ad7f-bb70eb427fb0",
+      "key": "defillama:loopscale-lending",
+      "name": "Loopscale Lending",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://loop.sl/",
+      "documentationUrl": null,
+      "description": "Loopscale is a modular lending platform for the next-generation of onchain assets. Markets for any asset, at the best rate, with less risk",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/loopscale-lending",
+      "importance": 3,
+      "importanceReason": "오더북 방식의 모듈러 대출이라는 새로운 접근으로 솔라나 DeFi 대출 경쟁에서 주목받는 신생 프로토콜이다. 다만 출시된 지 얼마 안 됐고 규모와 안정성 검증이 아직 부족하다."
+    },
+    {
+      "id": "01a26798-5a3b-76a0-9a38-418d395f5017",
+      "key": "defillama:loyal-earn",
+      "name": "Loyal Earn",
+      "category": "Yield Aggregator",
+      "developer": null,
+      "websiteUrl": "https://askloyal.com/",
+      "documentationUrl": null,
+      "description": "Loyal Earn is self-custodial USDC yield on Solana. Each user holds funds in their own Squads smart account; automated policies route idle USDC into Kamino Lend under on-chain constraints, without giving up keys or final authority on material actions. The stack is open source, launched and governed through MetaDAO futarchy, with a DAO multisig treasury and protocol fees returned on-chain.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/loyal-earn",
+      "importance": 2,
+      "importanceReason": "Squads 계정과 Kamino를 조합한 셀프커스터디 USDC 수익 상품으로 구조는 흥미롭지만 신규·틈새 서비스라 생태계 전체에 미치는 파급력은 작다."
+    },
+    {
+      "id": "01a26798-59fd-70bd-9eeb-ba5d2d916a0d",
+      "key": "defillama:lulo",
+      "name": "Lulo",
+      "category": "Yield Aggregator",
+      "developer": null,
+      "websiteUrl": "https://lulo.fi/",
+      "documentationUrl": null,
+      "description": "Lulo is a decentralized lending aggregator, which automatically optimizes users deposits by migrating their deposits to the lending pool with the best yield, while allowing for personalized risk settings",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/lulo",
+      "importance": 3,
+      "importanceReason": "솔라나 DeFi에서 예치금을 최적 수익 풀로 자동 이전해주는 실용적인 수익 애그리게이터로, 예치자에게 유용하지만 핵심 인프라 수준의 파급력은 아니다."
+    },
+    {
+      "id": "01a26798-5a09-724c-a608-1d76479814d9",
+      "key": "defillama:manifest-trade",
+      "name": "Manifest Trade",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://manifest.trade/",
+      "documentationUrl": null,
+      "description": "Manifest is the 3rd generation CLOB DEX on Solana, the spiritual successor to Openbook and Serum.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/manifest-trade",
+      "importance": 3,
+      "importanceReason": "Openbook/Serum의 계보를 잇는 CLOB DEX로 솔라나 온체인 오더북 인프라의 흐름을 이해하는 데 의미가 있으나, 아도PTION과 유동성은 아직 주요 DEX 대비 제한적이다."
+    },
+    {
+      "id": "01a26798-5a1b-73c9-86db-c15e0e3f81f7",
+      "key": "defillama:mansory",
+      "name": "Mansory",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://www.mansory.com/",
+      "documentationUrl": null,
+      "description": "Mansory Token (MNSRY) is a branded utility token empowering holders with tiered luxury benefits like VIP events, NFT-authenticated assets, and lifestyle rewards—anchored in the Mansory automotive world.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/mansory",
+      "importance": 2,
+      "importanceReason": "자동차 브랜드 마케팅 성격의 유틸리티 토큰으로, 솔라나 생태계의 기술적·금융적 발전에 미치는 영향이 사실상 없다."
+    },
+    {
+      "id": "01a26798-59fa-720f-b796-4925401ecc0f",
+      "key": "defillama:marginfi-lending",
+      "name": "marginfi Lending",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Connecting liquidity across DeFi.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/marginfi-lending",
+      "importance": 4,
+      "importanceReason": "marginfi는 솔라나 대표 대출 프로토콜 중 하나로 TVL과 생태계 연계성이 커서 DeFi 팔로워라면 반드시 추적해야 할 프로토콜이다."
+    },
+    {
+      "id": "01a26798-59e9-731e-95a2-752af474e3b5",
+      "key": "defillama:marinade-native",
+      "name": "Marinade Native",
+      "category": "Staking Pool",
+      "developer": null,
+      "websiteUrl": "https://app.marinade.finance/",
+      "documentationUrl": null,
+      "description": "Marinade Native is a fee-free, smart contract-independent staking alternative on Solana that allows users to maintain custody of their SOL",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/marinade-native",
+      "importance": 4,
+      "importanceReason": "최대 스테이킹 프로토콜 중 하나인 Marinade의 수수료 없는 네이티브 스테이킹 상품으로, SOL 보유자의 스테이킹 선택지와 네트워크 스테이킹 구조에 직접적 영향을 준다."
+    },
+    {
+      "id": "01a26798-59eb-7327-8c6a-2e72591d23ed",
+      "key": "defillama:meteora-dlmm",
+      "name": "Meteora DLMM",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://app.meteora.ag/",
+      "documentationUrl": null,
+      "description": "Meteora's DLMM introduces a zero-slippage, bin-based concentrated liquidity AMM on Solana, enhancing LP profitability with dynamic fees and enabling precise liquidity strategies and shapes for deeper market liquidity",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/meteora-dlmm",
+      "importance": 5,
+      "importanceReason": "Meteora DLMM은 솔라나 최대 규모 유동성 시장 중 하나로, 밈코인 트레이딩과 LP 전략의 중심이 되어 생태계 전반의 유동성과 거래량에 광범위하고 지속적인 영향을 미친다."
+    },
+    {
+      "id": "01a26798-5a1e-7128-9bfe-39e37cc00668",
+      "key": "defillama:mezzanine",
+      "name": "Mezzanine",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://mezz.finance/",
+      "documentationUrl": null,
+      "description": "Structured yield protocol offering senior and junior tranches with different risk and return profiles.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/mezzanine",
+      "importance": 2,
+      "importanceReason": "시니어/주니어 트랜치 구조의 구조화 상품은 틈새 수요를 겨냥한 것으로, 검증된 사용량과 생태계 파급력이 부족하다."
+    },
+    {
+      "id": "01a26798-5a2d-72c7-b0f1-b2f3c2d4ff06",
+      "key": "defillama:n1-exchange-bridge",
+      "name": "N1 Exchange Bridge",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://app.n1.xyz/",
+      "documentationUrl": null,
+      "description": "High-performance perpetual futures exchange built on N1",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/n1-exchange-bridge",
+      "importance": 2,
+      "importanceReason": "설명이 N1 체인 기반 거래소를 가리켜 솔라나 생태계와의 연관성이 불분명하고, 브리지 카테고리와의 불일치로 실무 참고 가치가 낮다."
+    },
+    {
+      "id": "01a26798-5a0f-74a9-8beb-6ae8dfd796f4",
+      "key": "defillama:near-bridge",
+      "name": "NEAR Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://near.org/",
+      "documentationUrl": null,
+      "description": "Effortlessly create and distribute innovative decentralized apps across any blockchain, while helping build a more open web, with the NEAR Blockchain Operating System (BOS).",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/near-bridge",
+      "importance": 2,
+      "importanceReason": "NEAR 연결 브리지는 특정 크로스체인 수요가 있을 때만 쓰이는 틈새 인프라로, 솔라나 생태계 전반에 미치는 영향이 작다."
+    },
+    {
+      "id": "01a26798-59fe-7639-b36d-8f20444f313b",
+      "key": "defillama:neutral-trade",
+      "name": "Neutral Trade",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://www.neutral.trade/",
+      "documentationUrl": null,
+      "description": "Neutral Trade is the on-chain multi-strategy hedge fund, built by experienced quants and traders from Goldman Sachs and Top Global Hedge Funds",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/neutral-trade",
+      "importance": 2,
+      "importanceReason": "온체인 멀티전략 헤지펀드라는 컨셉은 흥미롭지만 신규·틈새 상품으로 검증된 성과와 광범위한 영향력이 아직 없다."
+    },
+    {
+      "id": "01a26798-5a1b-73c9-86db-bd024da2a6ff",
+      "key": "defillama:nirvana-v2",
+      "name": "Nirvana V2",
+      "category": "Reserve Currency",
+      "developer": null,
+      "websiteUrl": "https://www.nirvana.finance/",
+      "documentationUrl": null,
+      "description": "Anchored by an algorithm-owned reserve, the Nirvana platform guarantees a floor price for ANA that permanently ascends with demand, while NIRV provides zero-risk credit. Together the pair harmonizes risk with reward, and transforms digital assets into durable wealth",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/nirvana-v2",
+      "importance": 2,
+      "importanceReason": "알고리즘 준비금 기반 예치통화 프로토콜로 솔라나 내에서 틈새적이며, 과거 해킹 이후 사용자 기반이 제한적이다. DeFi 실험 사례로 알아두는 수준이다."
+    },
+    {
+      "id": "01a26798-5a1f-73ca-9706-1eecd4adaef1",
+      "key": "defillama:nx-finance",
+      "name": "NX Finance",
+      "category": "Yield Aggregator",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "NX Finance is the first Solana composable leverage protocol that integrates PointFI & yield aggregator.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/nx-finance",
+      "importance": 2,
+      "importanceReason": "포인트 파밍과 레버리지를 결합한 신규 수익 집합 프로토콜이지만 사용 규모와 검증된 실적이 아직 작다. 특정 전략에 관심 있는 사용자에게만 의미가 있다."
+    },
+    {
+      "id": "01a26798-5a3a-70fc-a076-6cf665ba4260",
+      "key": "defillama:nysa",
+      "name": "Nysa",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://nysa.finance/",
+      "documentationUrl": null,
+      "description": "Nysa is the Credit Market Curator built to introduce an Open Standard for Curation: DAO-driven origination, open-source risk management, and transparency-first operations. Its first market enables USDC lending against Ondo USDY collateral on Solana, built on Kamino's lending infrastructure",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/nysa",
+      "importance": 2,
+      "importanceReason": "Kamino 위에 Ondo USDY 담보 대출을 여는 큐레이터로 RWA-DeFi 연계 흐름을 보여주는 사례지만, 아직 시장이 단일하고 영향 범위가 좁다."
+    },
+    {
+      "id": "01a26798-5a41-71ae-b5b4-40012e397133",
+      "key": "defillama:omnipair",
+      "name": "Omnipair",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://www.omnipair.fi/",
+      "documentationUrl": null,
+      "description": "Permissionless spot and margin trading protocol on Solana.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/omnipair",
+      "importance": 2,
+      "importanceReason": "솔라나의 신규 무허가 마진 거래 프로토콜로, 기존 대형 렌딩·마진 인프라에 비해 유동성과 채택이 초기 단계다."
+    },
+    {
+      "id": "01a26798-5a29-7250-925c-7dc1252cb02d",
+      "key": "defillama:openbook",
+      "name": "OpenBook",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "OpenBook is a community-led fork of the Serum V3 program. The CLOB formerly known as Serum V3.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/openbook",
+      "importance": 4,
+      "importanceReason": "Serum의 후속인 솔라나 대표 CLOB 인프라로 Jupiter 등 주요 애그리게이터에 통합되어 있어 생태계 구조를 이해하는 데 필수적이다. 다만 최근 신규 CLOB 경쟁으로 거래 점유율이 줄어 5점은 아니다."
+    },
+    {
+      "id": "01a26798-59e7-75fc-8853-9b89c1a4b4a8",
+      "key": "defillama:orca-dex",
+      "name": "Orca DEX",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://www.orca.so/",
+      "documentationUrl": null,
+      "description": "AMM",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/orca-dex",
+      "importance": 5,
+      "importanceReason": "Whirlpool 집중 유동성 기반의 솔라나 최상위 DEX 중 하나로, 스왑·LP·생태계 유동성 전반에 미치는 영향이 넓고 지속적이다. 생태계 팔로워라면 반드시 알아야 한다."
+    },
+    {
+      "id": "01a26798-5a16-769a-ba1b-0ccbbe893376",
+      "key": "defillama:orderly-bridge",
+      "name": "Orderly Bridge",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://orderly.network/",
+      "documentationUrl": null,
+      "description": "Orderly is an omnichain CLOB infrastructure.It’s the ultimate trading lego for seamless integration by any builder on any blockchain. Give your app the transparency and composability of DEXs, with the speed and performance of CEXs.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/orderly-bridge",
+      "importance": 2,
+      "importanceReason": "옴니체인 CLOB 인프라이지만 솔라나 내 발자국이 제한적이고, 주요 활동은 다른 생태계 중심이다. 솔라나 팔로워에게는 부수적 정보다."
+    },
+    {
+      "id": "01a26798-59fc-72fd-8fa6-73456163a8b4",
+      "key": "defillama:pacifica-bridge",
+      "name": "Pacifica Bridge",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://app.pacifica.fi/",
+      "documentationUrl": null,
+      "description": "Pacifica's Solana deposit and withdrawal bridge holds the assets backing user balances on the exchange",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/pacifica-bridge",
+      "importance": 2,
+      "importanceReason": "Pacifica 퍼펙스 거래소의 예치 자산을 담보하는 브리지 구성 요소로, 해당 거래소 이용자에게만 직접적 의미가 있다."
+    },
+    {
+      "id": "01a26798-5a10-7145-8ae1-07dd69e70208",
+      "key": "defillama:pancakeswap-amm-v3",
+      "name": "PancakeSwap AMM V3",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://pancakeswap.finance/swap",
+      "documentationUrl": null,
+      "description": "PancakeSwap V3: A More Efficient and User-Friendly DEX on BNB Chain",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/pancakeswap-amm-v3",
+      "importance": 3,
+      "importanceReason": "다중 체인 대형 DEX인 PancakeSwap의 솔라나 확장으로 유동성과 거래량에서 의미 있는 존재가 됐으나, 기존 솔라나 네이티브 DEX 경쟁 속에서 하나의 선택지라 4점에는 미치지 못한다."
+    },
+    {
+      "id": "01a26798-5a21-7491-a235-8ebea8be9aef",
+      "key": "defillama:pascal",
+      "name": "Pascal",
+      "category": "Prediction Market",
+      "developer": null,
+      "websiteUrl": "https://www.pascal.trade/",
+      "documentationUrl": null,
+      "description": "Pascal is a noncustodial prediction market exchange on Solana.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/pascal",
+      "importance": 2,
+      "importanceReason": "솔라나의 비수탁형 예측 시장으로 흥미로운 카테고리지만 아직 채택과 검증이 초기 단계여서 실무 영향이 작다."
+    },
+    {
+      "id": "01a26798-59f9-7259-be01-22e940d36968",
+      "key": "defillama:perena-vaults",
+      "name": "Perena Vaults",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://app.perena.org/?ref=ILPYAL",
+      "documentationUrl": null,
+      "description": "Perena Vaults are managed vaults on Solana; deposits are allocated into yield strategies by the vault managers, and TVL is the accounted value of every vault in the Perena vaults program.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/perena-vaults",
+      "importance": 3,
+      "importanceReason": "Perena는 솔라나 스테이블코인 인프라로 주목받는 신생 프로젝트이며, 볼트형 수익 상품은 성장 중이지만 아직 생태계 핵심 인프라로 자리잡은 단계는 아니다. 지켜볼 가치가 있는 배경 지식 수준이다."
+    },
+    {
+      "id": "01a26798-59ec-77f8-8c3d-268c518b2b8f",
+      "key": "defillama:phantom-sol",
+      "name": "Phantom SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://phantom.com/",
+      "documentationUrl": null,
+      "description": "With Phantom, you can easily stake your SOL natively or opt for liquid staking—whatever suits your strategy.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/phantom-sol",
+      "importance": 4,
+      "importanceReason": "Phantom은 솔라나 최대 지갑으로, 네이티브·리퀴드 스테이킹 진입로 역할이 매우 크다. 스테이킹 유통 구조를 이해하는 데 실무적으로 중요하지만 별도 프로토콜이라는 점에서 5점에는 미치지 못한다."
+    },
+    {
+      "id": "01a26798-59ee-729f-ab34-583bd3ca3627",
+      "key": "defillama:phase-delegation",
+      "name": "Phase Delegation",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "pdSOL is a multi-validator liquid staking pool on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/phase-delegation",
+      "importance": 2,
+      "importanceReason": "pdSOL은 다중 밸리데이터 LST라는 점은 의미 있으나, Jito 등 대형 LST에 비해 TVL과 인지도가 작은 틈새 상품이다."
+    },
+    {
+      "id": "01a26798-59f7-7715-8e3b-ff732decb956",
+      "key": "defillama:phoenix-perp",
+      "name": "Phoenix Perp",
+      "category": "Derivatives",
+      "developer": null,
+      "websiteUrl": "https://phoenix.trade/",
+      "documentationUrl": null,
+      "description": "Phoenix Perp is a decentralized perpetual futures market on Solana that is fully on-chain, non-custodial, and crankless.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/phoenix-perp",
+      "importance": 4,
+      "importanceReason": "Phoenix는 솔라나 대표 온체인 오더북 DEX이고, 크랭크리스 퍼페추얼은 Drift·Jupiter와 경쟁하는 주요 선물 인프라다. DeFi 트레이딩 트렌드를 따라가는 데 의미 있는 프로젝트다."
+    },
+    {
+      "id": "01a26798-5a2a-7008-8ece-8cd5ea60d462",
+      "key": "defillama:pico-staked-sol",
+      "name": "Pico Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://pico-sol.com/",
+      "documentationUrl": null,
+      "description": "pico.sol is a LST dashboard in Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/pico-staked-sol",
+      "importance": 2,
+      "importanceReason": "LST 대시보드는 비교·모니터링에 유용한 유틸리티지만, 실무 영향이 제한적인 틈새 도구다."
+    },
+    {
+      "id": "01a26798-5a45-73a5-b77e-b32fcaefc97f",
+      "key": "defillama:piggybank",
+      "name": "PiggyBank",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://piggybank.fi/",
+      "documentationUrl": null,
+      "description": "PiggyBank offers extra yield on tokenized stocks. Earn additional yield on digital assets through systematic strategies, compounded every 48 hours.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/piggybank",
+      "importance": 2,
+      "importanceReason": "토큰화된 주식에 대한 추가 수익은 트렌디한 주제지만, 프로젝트 규모가 작고 전략의 검증·리스크가 불확실해 틈새 정보 수준이다."
+    },
+    {
+      "id": "01a26798-59f5-76cc-ad55-99c90815ab98",
+      "key": "defillama:portal",
+      "name": "Portal",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://portalbridge.com/",
+      "documentationUrl": null,
+      "description": "A token bridge built on Wormhole.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/portal",
+      "importance": 4,
+      "importanceReason": "Portal은 Wormhole 기반 대표 토큰 브리지로, 솔라나로의 자산 유입 경로에서 오랫동안 핵심 역할을 해왔다. 다만 브리지 경쟁이 치열해져 긴급성은 다소 낮다."
+    },
+    {
+      "id": "01a26798-5a27-70d2-be28-0756a3b35d6c",
+      "key": "defillama:privacy-cash",
+      "name": "Privacy Cash",
+      "category": "Privacy",
+      "developer": null,
+      "websiteUrl": "https://privacycash.org/",
+      "documentationUrl": null,
+      "description": "Privacy Cash allows users to transfer SOL privately",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/privacy-cash",
+      "importance": 2,
+      "importanceReason": "프라이버시 송금은 특정 수요층에만 의미 있고, 규제 리스크와 낮은 사용량으로 생태계 전반의 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-59f4-75db-95ed-3c8b30d32e5b",
+      "key": "defillama:project-0-lending",
+      "name": "Project 0 Lending",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://app.0.xyz/",
+      "documentationUrl": null,
+      "description": "Project 0 is a DeFi-native prime brokerage that lets users borrow against their entire DeFi portfolio across multiple venues.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/project-0-lending",
+      "importance": 3,
+      "importanceReason": "DeFi 포트폴리오 전체를 담보로 빌리는 프라임 브로커리지는 솔라나에서 새로운 대출 프리미티브로 주목할 만하다. 다만 아직 초기 단계라 검증과 규모가 부족하다."
+    },
+    {
+      "id": "01a26798-5a38-76cd-aa6e-94db119d5aa5",
+      "key": "defillama:psyoptions",
+      "name": "PsyOptions",
+      "category": "Options",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Trade on-chain, asset settled, American style options for $BTC & $ETH",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/psyoptions",
+      "importance": 2,
+      "importanceReason": "PsyOptions는 솔라나 초기 옵션 프로토콜로 역사적 의미는 있으나, 현재 온체인 옵션 거래 활동이 크게 저조해 실무 영향이 작다."
+    },
+    {
+      "id": "01a26798-59e7-75fc-8853-9d5837b903d9",
+      "key": "defillama:pumpswap",
+      "name": "PumpSwap",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://swap.pump.fun/",
+      "documentationUrl": null,
+      "description": "The native dex for pump.fun",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/pumpswap",
+      "importance": 5,
+      "importanceReason": "pump.fun의 네이티브 DEX로, 솔라나 최대 트래픽원 중 하나인 pump.fun 생태계의 핵심 인프라다. 대량의 거래량이 이곳으로 흐르므로 생태계 팔로워라면 반드시 알아야 하며 즉시 활용 가능하다."
+    },
+    {
+      "id": "01a26798-5a13-7062-9842-dcd62610b45c",
+      "key": "defillama:quarry",
+      "name": "Quarry",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://quarry.so/",
+      "documentationUrl": null,
+      "description": "Quarry is an open protocol for launching liquidity mining programs.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/quarry",
+      "importance": 2,
+      "importanceReason": "한때 유동성 마이닝 인프라로 쓰였으나 현재는 활동성이 크게 줄어든 프로토콜이다. 실무 영향이 작은 틈새 도구 수준이다."
+    },
+    {
+      "id": "01a26798-5a03-7368-ae3a-773ced15f11e",
+      "key": "defillama:raiku-staked-sol",
+      "name": "Raiku Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://stake.raiku.com/",
+      "documentationUrl": null,
+      "description": "Raiku Staked SOL (rkuSOL) is the liquid staking token of Raiku, a Solana blockspace-auction network; stakers earn staking rewards + MEV + blockspace auction revenue.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/raiku-staked-sol",
+      "importance": 2,
+      "importanceReason": "블록스페이스 경매라는 신규 컨셉의 LST이지만 아직 규모와 검증이 부족하고 틈새적이다. 블록스페이스 경매 트렌드를 알아두는 배경 지식으로는 흥미롭다."
+    },
+    {
+      "id": "01a26798-5a26-71e9-b66b-b56e583a8b6e",
+      "key": "defillama:ratex-dex",
+      "name": "RateX DEX",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "World's 1st Leveraged Yield Exchange",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ratex-dex",
+      "importance": 2,
+      "importanceReason": "레버리지 수익률 거래라는 틈새 카테고리의 소규모 프로토콜로, TVL과 사용자 기반이 제한적이다. 해당 니즈가 있는 사람에게만 의미가 있다."
+    },
+    {
+      "id": "01a26798-59df-72e8-8ff4-c2a6c8ec61a5",
+      "key": "defillama:raydium-amm",
+      "name": "Raydium AMM",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://raydium.io/",
+      "documentationUrl": null,
+      "description": "An on-chain order book AMM powering the evolution of DeFi.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/raydium-amm",
+      "importance": 5,
+      "importanceReason": "솔라나 최대 규모 DEX 중 하나로, 특히 밈코인 시즌에 압도적인 거래량을 처리하는 핵심 DeFi 인프라다. 영향 범위가 넓고 지속적이며 누구나 바로 사용할 수 있다."
+    },
+    {
+      "id": "01a26798-5a02-7566-a091-b358055296f9",
+      "key": "defillama:re7-labs",
+      "name": "Re7 Labs",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://www.re7labs.xyz/",
+      "documentationUrl": null,
+      "description": "Investors and operators across decentralised ecosystems of digital assets",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/re7-labs",
+      "importance": 3,
+      "importanceReason": "솔라나 볼트 상품의 리스크 큐레이터로서 DeFi 수익 전략을 쓰는 사용자에게 참고할 만한 배경 지식이다. 다만 직접적·긴급한 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-5a05-7438-aefd-d613ac864293",
+      "key": "defillama:realms",
+      "name": "Realms",
+      "category": "Governance Incentives",
+      "developer": null,
+      "websiteUrl": "https://v2.realms.today/",
+      "documentationUrl": null,
+      "description": "SPL Governance is a program which provides core building blocks and primitives to create Decentralized Autonomous Organizations (DAOs) on the Solana blockchain. The program is DAO type and asset type agnostic and can be used to build any type of DAOs which can own and manage any type of assets",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/realms",
+      "importance": 3,
+      "importanceReason": "솔라나 SPL 거버넌스의 표준 도구로, 주요 DAO들이 이를 기반으로 운영되므로 거버넌스를 이해하는 데 유용한 배경 지식이다. 다만 일상적 실행 가능성은 낮다."
+    },
+    {
+      "id": "01a26798-5a28-75f9-9cf8-7ab2564c222f",
+      "key": "defillama:reflect-tranches",
+      "name": "Reflect Tranches",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://tranches.reflect.money/",
+      "documentationUrl": null,
+      "description": "Tranches splits a yield-bearing token into a senior tranche (protected, moderate yield) and a junior tranche (amplified yield, absorbs losses first) across the Reflect Proxy Program and the RLP insurance pool.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/reflect-tranches",
+      "importance": 2,
+      "importanceReason": "수익률 트랜치 분할이라는 전문적인 구조화 상품으로, 규모가 작고 특정 니즈가 있는 사용자에게만 해당된다. 추측성·틈새성이 강하다."
+    },
+    {
+      "id": "01a26798-5a1d-701c-ad15-418c6caf7670",
+      "key": "defillama:renzo",
+      "name": "Renzo",
+      "category": "Liquid Restaking",
+      "developer": null,
+      "websiteUrl": "https://app.renzoprotocol.com/restake",
+      "documentationUrl": null,
+      "description": "Renzo is an institutional-grade onchain platform for staking, restaking, and capital deployment, offering transparent, secure access to advanced yield strategies through modular products: Reserve Vaults, Staking Suite, and Enterprise Suite.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/renzo",
+      "importance": 3,
+      "importanceReason": "잘 알려진 리스테이킹 프로토콜의 솔라나 확장으로, 스테이킹·리스테이킹 트렌드를 따라가는 데 의미가 있다. 다만 솔라나 내 비중은 아직 핵심 수준은 아니다."
+    },
+    {
+      "id": "01a26798-5a42-70a8-808a-fca0e5f49553",
+      "key": "defillama:ribbon",
+      "name": "Ribbon",
+      "category": "Options Vault",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Structured products protocol",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ribbon",
+      "importance": 2,
+      "importanceReason": "옵션 볼트 구조화 상품으로, 솔라나에서의 활동성이 크게 줄어든 상태다. 과거 맥락으로는 알아둘 만하나 현재 실무 영향은 작다."
+    },
+    {
+      "id": "01a26798-5a36-72a8-ad66-135a9ab03644",
+      "key": "defillama:rise.rich",
+      "name": "Rise.rich",
+      "category": "Launchpad",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "RISE is the first floor-backed, permissionless token launchpad on Solana, enabling creators to launch tokens instantly while embedding capped downside risk mechanics and in-house lending from day one",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/rise.rich",
+      "importance": 2,
+      "importanceReason": "솔라나 내 수많은 런치패드 중 하나로, 플로어 백업 메커니즘은 흥미롭지만 아직 생태계 전반에 미치는 영향이나 검증된 실적이 부족하다."
+    },
+    {
+      "id": "01a26798-59f3-7269-a3e1-864ba4679acf",
+      "key": "defillama:rockawayx",
+      "name": "RockawayX",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://rockawayx.com/",
+      "documentationUrl": null,
+      "description": "On-chain asset manager. Risk curator on Morpho and other DeFi lending protocols. Market-neutral yield strategies for institutional and HNWI clients - stablecoins, ETH, BTC, SOL",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/rockawayx",
+      "importance": 3,
+      "importanceReason": "솔라나 DeFi 대출 프로토콜의 리스크 큐레이션·기관용 수익 전략이라는 신흥 카테고리에서 알아둘 만한 참여자이지만, 일반 사용자에게 즉각적인 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-5a13-7062-9842-e2c260713465",
+      "key": "defillama:saber",
+      "name": "Saber",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "The Saber AMM offers advanced automated market-making pools on Solana, enabling efficient trading between pegged assets such as USDC, USDT, SOL, mSOL and bSOL.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/saber",
+      "importance": 2,
+      "importanceReason": "한때 솔라나 대표 스테이블스왑이었으나 현재는 활동성과 유동성이 크게 줄어 실무적 영향이 작은 레거시 프로토콜이다."
+    },
+    {
+      "id": "01a26798-59de-70d7-ac9e-52016eae2e3d",
+      "key": "defillama:sanctum-validator-lsts",
+      "name": "Sanctum Validator LSTs",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.sanctum.so/",
+      "documentationUrl": null,
+      "description": "A Sanctum validator LST is a type of LST for which stake pools were deployed with the SanctumSPL Program.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/sanctum-validator-lsts",
+      "importance": 4,
+      "importanceReason": "Sanctum은 솔라나 LST 인프라의 핵심으로, 밸리데이터 LST는 스테이킹 생태계 구조를 이해하는 데 필수적이며 스테이커에게 실질적인 선택지를 제공한다."
+    },
+    {
+      "id": "01a26798-5a32-72eb-9534-c7e036304508",
+      "key": "defillama:sat-rush",
+      "name": "Sat Rush",
+      "category": "Gamified Mining",
+      "developer": null,
+      "websiteUrl": "https://satrush.io/",
+      "documentationUrl": null,
+      "description": "Gamified Bitcoin Mining on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/sat-rush",
+      "importance": 2,
+      "importanceReason": "솔라나 기반 게임화된 비트코인 채굴이라는 틈새 엔터테인먼트 성격이 강해 생태계 실무 영향은 미미하다."
+    },
+    {
+      "id": "01a26798-59f0-736b-b557-78907550007a",
+      "key": "defillama:save",
+      "name": "Save",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://www.save.finance/",
+      "documentationUrl": null,
+      "description": "Save (formerly Solend) is an algorithmic, decentralized protocol for lending and borrowing on Solana. Lending and borrowing has proven itself as being key in a DeFi ecosystem. However, current products are slow and expensive. On Solana, Solend can scale to being 100x faster and 100x cheaper. Solend aims to be the easiest to use and most secure solution on Solana.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/save",
+      "importance": 4,
+      "importanceReason": "구 Solend로 솔라나 최대 규모 대출 프로토콜 중 하나로, DeFi 핵심 인프라라 생태계 팔로워라면 반드시 알아야 하지만 경쟁 프로토콜이 늘어나며 상대 위상은 다소 하락했다."
+    },
+    {
+      "id": "01a26798-5a0e-7433-a490-7b317b9506f8",
+      "key": "defillama:scorch",
+      "name": "Scorch",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Scorch is a Prop AMM on Solana.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/scorch",
+      "importance": 2,
+      "importanceReason": "Prop AMM이라는 틈새 개념의 DEX로 정보가 제한적이며 현재로선 생태계에 미치는 검증된 영향이 작다."
+    },
+    {
+      "id": "01a26798-59e5-708c-9a32-38eadbdc623e",
+      "key": "defillama:sentora-curator",
+      "name": "Sentora Curator",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://sentora.com/",
+      "documentationUrl": null,
+      "description": "Sentora provides the institutional-grade foundation for powering the next generation of DeFi solutions. Sentora's vault platform unlocks access to DeFi through sophisticated strategies, robust risk management, and enterprise-grade security.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/sentora-curator",
+      "importance": 3,
+      "importanceReason": "기관 등급 볼트 플랫폼과 리스크 관리를 내세우는 큐레이터로 솔라나 기관화 흐름에서 배경 지식으로 유용하지만 광범위한 즉시 영향은 아직 부족하다."
+    },
+    {
+      "id": "01a26798-5a01-77ab-85d5-34c0a9265b2e",
+      "key": "defillama:serum",
+      "name": "Serum",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Serum is a decentralized exchange (DEX) and ecosystem that brings unprecedented speed and low transaction costs to decentralized finance.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/serum",
+      "importance": 3,
+      "importanceReason": "FTX 붕괴 이전 솔라나 DeFi의 중심이었던 역사적 DEX로, 생태계 흐름을 이해하는 배경 지식으로는 중요하지만 현재 실질 활동성은 사실상 없다."
+    },
+    {
+      "id": "01a26798-5a0d-718c-a44d-3b17c5654207",
+      "key": "defillama:solayer-restaking",
+      "name": "Solayer Restaking",
+      "category": "Restaking",
+      "developer": null,
+      "websiteUrl": "https://solayer.org/",
+      "documentationUrl": null,
+      "description": "sSOL is the universal liquidity layer for delegates [dApps] and LRTs on Solayer. Every unit of SOL can be perceived as a unit of blockspace lent towards dApps, securing network bandwidth and TPS.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/solayer-restaking",
+      "importance": 4,
+      "importanceReason": "솔라나 대표 리스테이킹 프로토콜로 높은 TVL과 블록스페이스 판매라는 독특한 내러티브를 이끌고 있어 스테이킹·리스테이킹 트렌드를 따르는 데 중요하다."
+    },
+    {
+      "id": "01a26798-5a2e-74ee-90d4-30287ffc3639",
+      "key": "defillama:solfi-v2",
+      "name": "SolFi V2",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://x.com/SolFiAMM",
+      "documentationUrl": null,
+      "description": "Prop AMM on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/solfi-v2",
+      "importance": 4,
+      "importanceReason": "SolFi는 솔라나 집합거래소(특히 Jupiter)에서 최상위 물량을 차지하는 대표 프롭 AMM으로, V2 출시는 스왑 실행과 유동성에 실질적 영향을 줍니다. 다만 일반 사용자가 직접 접하는 UI는 아니어서 4점입니다."
+    },
+    {
+      "id": "01a26798-5a04-71ee-9b2f-cc27fa981249",
+      "key": "defillama:solomon-usdv",
+      "name": "Solomon USDv",
+      "category": "Stablecoin Issuer",
+      "developer": null,
+      "websiteUrl": "https://solomonlabs.org/",
+      "documentationUrl": null,
+      "description": "Solomon USDv is a Solana-native digital dollar fully backed 1:1 by short-dated U.S. Treasuries and cash reserves. It remains liquid and composable across wallets and DeFi protocols without staking or wrapping",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/solomon-usdv",
+      "importance": 2,
+      "importanceReason": "미 국채 담보 스테이블코인은 솔라나에서 주목받는 분야지만 USDv는 신규·소규모 발행사로 검증된 트랙션과 유통량이 확인되지 않습니다. 경쟁 스테이블코인이 많아 실무 영향은 아직 제한적입니다."
+    },
+    {
+      "id": "01a26798-59e8-7483-8f07-883aec6452e3",
+      "key": "defillama:solstice",
+      "name": "Solstice",
+      "category": "Basis Trading",
+      "developer": null,
+      "websiteUrl": "https://solstice.finance/",
+      "documentationUrl": null,
+      "description": "Solstice is a synthetic stablecoin protocol built on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/solstice",
+      "importance": 3,
+      "importanceReason": "USX를 내세운 신디세틱 스테이블코인 프로토콜로 2025년 솔라나에서 TVL과 수익형 상품으로 주목받았습니다. 다만 전략 복잡성과 상대적으로 짧은 운영 이력으로 인해 확실성은 보수적으로 봐야 합니다."
+    },
+    {
+      "id": "01a26798-5a30-71a2-bc6e-78ff4d06f075",
+      "key": "defillama:solvbtc",
+      "name": "SolvBTC",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://app.solv.finance/solvbtc",
+      "documentationUrl": null,
+      "description": "SolvBTC is a universal Bitcoin reserve token that connects Bitcoin’s value across blockchains, backed 1:1 by a transparent, secure reserve. It empowers you to tap into DeFi and CeFi markets effortlessly, transforming idle Bitcoin into a dynamic asset for lending, trading, or yield generation—while keeping you in full control.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/solvbtc",
+      "importance": 3,
+      "importanceReason": "Solv는 주요 비트코인 유동성 프로토콜로, SolvBTC는 솔라나 데피에 BTC 담보 자산을 공급하는 통로 역할을 합니다. BTCfi 확장 관점에서 의미 있지만 솔라나 내 점유율은 아직 제한적입니다."
+    },
+    {
+      "id": "01a26798-5a24-7628-bcae-400e8c5936a5",
+      "key": "defillama:sosovalue-indexes",
+      "name": "SoSoValue Indexes",
+      "category": "Indexes",
+      "developer": null,
+      "websiteUrl": "https://ssi.sosovalue.com/share/MAG7.ssi/0TC050BY?tid=ssi-invite-share-0TC050BY",
+      "documentationUrl": null,
+      "description": "The SoSoValue Indexes(SSI) Protocol is a cutting-edge spot index solution designed to make crypto investments simple and secured",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/sosovalue-indexes",
+      "importance": 2,
+      "importanceReason": "SoSoValue의 현물 인덱스 프로토콜은 데이터 플랫폼 확장 사업으로, 솔라나 생태계 내 검증된 규모나 채택 사례가 아직 부족합니다. 알아두면 좋지만 당장의 실무 영향은 작습니다."
+    },
+    {
+      "id": "01a26798-5a2c-76b8-9399-3cdd52911fe7",
+      "key": "defillama:stakepoint",
+      "name": "StakePoint",
+      "category": "Token Locker",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "StakePoint is a non-custodial Solana platform for token locking, LP locking, vesting, staking pools and LP farms. Locks are held in Program Derived Addresses with no private keys and are publicly verifiable on Solscan. Supports SPL and Token-2022, including transfer fee and reflection tokens, and LP from Raydium AMM v4, Raydium CPMM, Meteora, Orca and PumpSwap",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/stakepoint",
+      "importance": 2,
+      "importanceReason": "토큰 락·베스팅·스테이킹 풀 도구는 프로젝트 운영자에게 유용하지만 이미 Streamflow 등 경쟁 도구가 많은 틈새 영역입니다. 생태계 전반의 파급력은 제한적입니다."
+    },
+    {
+      "id": "01a26798-5a33-737f-8c34-a60e913b9564",
+      "key": "defillama:standx-bridge",
+      "name": "StandX Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://standx.com/referral?code=defillama",
+      "documentationUrl": null,
+      "description": "StandX is a Perps DEX live on Mainnet across BNB and Solana, powered by its native yield bearing DUSD.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/standx-bridge",
+      "importance": 2,
+      "importanceReason": "StandX는 DUSD 수익형 스테이블코인으로 화제가 된 신규 퍼펙스 DEX이지만, 솔라나에서는 브리지 연결 형태로 참여 범위가 좁고 검증 기간이 짧습니다. 경쟁 퍼펙스 DEX가 많아 영향은 아직 틈새입니다."
+    },
+    {
+      "id": "01a26798-5a31-754d-8cfe-4c9262461ab9",
+      "key": "defillama:starke-staked-sol",
+      "name": "Starke Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://starke.finance/rksol",
+      "documentationUrl": null,
+      "description": "Starke Staked SOL is a liquid staking protocol on Solana that allows users to stake their SOL and earn rewards.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/starke-staked-sol",
+      "importance": 2,
+      "importanceReason": "수많은 LST 중 하나로, Starke의 규모·검증·채택이 확인되지 않아 Jito 등 지배적 LST 대비 실무 영향이 작습니다. 스테이킹 옵션 조사 시 참고 수준입니다."
+    },
+    {
+      "id": "01a26798-59f2-76dd-8721-d2a759bec18f",
+      "key": "defillama:steakhouse-financial",
+      "name": "Steakhouse Financial",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://www.steakhouse.financial/",
+      "documentationUrl": null,
+      "description": "We build transparent, efficient, and accessible financial primitives to power the next generation of capital markets on public blockchains",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/steakhouse-financial",
+      "importance": 2,
+      "importanceReason": "Steakhouse는 이더리움·MakerDAO 생태계에서 유명한 리스크 큐레이터지만 솔라나 내 활동은 초기 단계입니다. 기관형 데피 확장의 배경 지식으로는 유의미하나 당장의 영향은 제한적입니다."
+    },
+    {
+      "id": "01a26798-59f5-76cc-ad55-9d06534e9835",
+      "key": "defillama:stkesol-by-sol-strategies",
+      "name": "STKESOL by SOL Strategies",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://app.solstrategies.io/",
+      "documentationUrl": null,
+      "description": "Liquid staked SOL backed by SOL Strategies' (Nasdaq:STKE|CSE:HODL) compliant infrastructure.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/stkesol-by-sol-strategies",
+      "importance": 3,
+      "importanceReason": "나스닥 상장 솔라나 트레저리 기업 SOL Strategies가 운영하는 LST로, 기관 인프라 기반 스테이킹 옵션이라는 점에서 생태계 팔로워에게 주목할 만합니다. 다만 유통 규모가 Jito 등 대형 LST에 비해 작아 3점입니다."
+    },
+    {
+      "id": "01a26798-5a07-7238-ae21-22fa03c43a97",
+      "key": "defillama:streamflow",
+      "name": "Streamflow",
+      "category": "Payments",
+      "developer": null,
+      "websiteUrl": "https://streamflow.finance/",
+      "documentationUrl": null,
+      "description": "Streamflow exponentially grows on-chain economies by providing infrastructure for creation, distribution, and incentive alignment of tokens.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/streamflow",
+      "importance": 4,
+      "importanceReason": "Streamflow는 솔라나에서 토큰 베스팅·페이롤·에어드랍 등 스트리밍 결제 인프라로 널리 쓰이는 주요 프로젝트로, 생태계 내 토큰 유틸리티 설계에 실질적으로 활용된다. 다만 최종 사용자에게 즉각적인 긴급성은 상대적으로 낮아 4점이다."
+    },
+    {
+      "id": "01a26798-5a23-76a8-b9b1-a5d5892edcfe",
+      "key": "defillama:stronghold-staked-sol",
+      "name": "Stronghold Staked SOL",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://strongholdsol.com/",
+      "documentationUrl": null,
+      "description": "Native and LST (StrongSOL) on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/stronghold-staked-sol",
+      "importance": 2,
+      "importanceReason": "Sunny는 2021~2022년 솔라나 수익 집합기로 주목받았으나 현재는 활동성이 크게 줄어 과거 정보에 가깝다. 역사적 맥락으로는 알아둘 만하지만 현재 실무 영향은 작다."
+    },
+    {
+      "id": "01a26798-5a20-75ca-a023-eff5355dc47b",
+      "key": "defillama:sunny",
+      "name": "Sunny",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Sunny is a composable DeFi yield aggregator powered by Solana, one of the fastest growing blockchain ecosystems. The Sunny Protocol is designed with composability as a core feature, enabling other applications and protocols to easily build on top of it.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/sunny",
+      "importance": 2,
+      "importanceReason": "Sunny는 2021년 솔라나 DeFi 성장기의 대표적 수익 집합기였으나 Tulip에 합병된 후 FTX 사태 이전부터 사실상 활동이 중단된 프로젝트다. 역사적 배경으로는 알아둘 만하지만 현재 실무 영향이나 실행 가능성이 거의 없어 낮은 점수를 준다."
+    },
+    {
+      "id": "01a26798-5a1a-731d-82d0-761b6638ad15",
+      "key": "defillama:synatra",
+      "name": "Synatra",
+      "category": "Yield Aggregator",
+      "developer": null,
+      "websiteUrl": "https://synatra.xyz/",
+      "documentationUrl": null,
+      "description": "Synatra is a synthetic staking protocol providing a UX that feels traditional to traditional receipt token staking. The value accrued is achieved using various on-chain strategies such as lending, basis farming, and other automation instead of conventional staking via validators.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/synatra",
+      "importance": 2,
+      "importanceReason": "Synatra는 전략 기반 합성 스테이킹이라는 틈새 접근법을 취한 소규모 프로토콜로, 검증된 실적이나 생태계 내 영향력이 확인되지 않는다."
+    },
+    {
+      "id": "01a26798-5a07-7238-ae21-251725868395",
+      "key": "defillama:tessera-v",
+      "name": "Tessera V",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Prop AMM on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/tessera-v",
+      "importance": 2,
+      "importanceReason": "Prop AMM은 솔라나 DEX 환경에서 떠오르는 흐름이지만 Tessera V 자체는 아직 인지도와 검증된 규모가 작은 신규 플레이어다. 추후 동향을 지켜볼 만한 수준이다."
+    },
+    {
+      "id": "01a26798-59ec-77f8-8c3d-2910607d847e",
+      "key": "defillama:the-vault-liquid-staking",
+      "name": "The Vault Liquid Staking",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://thevault.finance/",
+      "documentationUrl": null,
+      "description": "vSOL is a stake pool that supports community-focused validators. Stake with us now to support the Solana native communities! At The Vault, we believe the Solana network will be the strongest if the network is secured by validators that have a large social stake in Solana. Most top validators by stake amount are not Solana focused entities, but instead represent the crypto industry in general. The Vault stake pool will strive to bring the financial stake in-line with the existing social stake of Solana-centric communities.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/the-vault-liquid-staking",
+      "importance": 3,
+      "importanceReason": "vSOL은 커뮤니티 검증인 중심 스테이킹을 지향해 솔라나 검증인 탈중앙화 논의와 연결되는 의미 있는 LST다. 다만 규모가 Jito 등 대형 스테이크 풀에 비해 작아 배경 지식 수준이다."
+    },
+    {
+      "id": "01a26798-5a39-70ee-9c82-aaf0f4600daa",
+      "key": "defillama:tramplin.io",
+      "name": "tramplin.io",
+      "category": "Staking Pool",
+      "developer": null,
+      "websiteUrl": "https://tramplin.io/",
+      "documentationUrl": null,
+      "description": "Tramplin is a non-custodial Premium staking platform with verifiable and random rewards distribution. Tramplin is first platform to utilise Premium staking, reward algorithm, that redistributes accumulated staking revenue to random users every 10 minutes (regular pool) and once a month (big pool). Results and randomisation proof are published on-chain for full transparency.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/tramplin.io",
+      "importance": 2,
+      "importanceReason": "tramplin.io는 무작위 보상 분배라는 복권식 메커니즘의 틈새 스테이킹 플랫폼으로, 솔라나 생태계 전반에 미치는 영향이나 검증된 신뢰도가 제한적이다."
+    },
+    {
+      "id": "01a26798-5a34-700f-9f83-de8fcdfddee1",
+      "key": "defillama:true-dex",
+      "name": "TRUE DEX",
+      "category": "Derivatives",
+      "developer": null,
+      "websiteUrl": "https://app.truefinance.ai/perps",
+      "documentationUrl": null,
+      "description": "TRUE DEX is a perpetuals exchange on Solana: orders match on a high-throughput sequencer and every block settles on-chain through a ZK verifier program, so collateral is always held on Solana and every state transition is provable.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/true-dex",
+      "importance": 2,
+      "importanceReason": "ZK 검증 기반 온체인 정산을 내세운 퍼페추얼 DEX로 기술적 시도는 흥미롭지만, Drift·Jupiter Perps 등이 장악한 카테고리에서 아직 검증되지 않은 신규 프로젝트다."
+    },
+    {
+      "id": "01a26798-5a2e-74ee-90d4-366317823d73",
+      "key": "defillama:turboflow-perps",
+      "name": "TurboFlow Perps",
+      "category": "Derivatives",
+      "developer": null,
+      "websiteUrl": "https://www.tf.xyz/",
+      "documentationUrl": null,
+      "description": "TurboFlow is an on-chain trading ecosystem focusing on the convergence of Perpetual Contracts and Prediction Markets. Everyone gets a seat at TurboFlow.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/turboflow-perps",
+      "importance": 2,
+      "importanceReason": "퍼페추얼과 예측 시장을 결합했다는 기획은 있으나 인지도, 유동성, 실사용 규모가 확인되지 않는 소규모 프로젝트로 실무 영향은 작다."
+    },
+    {
+      "id": "01a26798-5a45-73a5-b77e-af05a527ddf4",
+      "key": "defillama:uncx-network-solana",
+      "name": "UNCX Network Solana",
+      "category": "Token Locker",
+      "developer": null,
+      "websiteUrl": "https://uncx.network/",
+      "documentationUrl": null,
+      "description": "Locked Liquidity on Solana.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/uncx-network-solana",
+      "importance": 2,
+      "importanceReason": "UNCX는 EVM 쪽에서 유명한 토큰·유동성 락 업체의 솔라나 확장으로, 토큰 런칭 시 유동성 락이라는 실용적 기능을 제공하지만 솔라나 내에서는 아직 틈새 서비스다."
+    },
+    {
+      "id": "01a26798-59ef-75a2-b520-d562232b78de",
+      "key": "defillama:unit",
+      "name": "Unit",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://hyperunit.xyz/deposit",
+      "documentationUrl": null,
+      "description": "Unit is the asset tokenization layer on Hyperliquid, enabling seamless deposits and withdrawals.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/unit",
+      "importance": 4,
+      "importanceReason": "Hyperliquid로 SOL를 입출금하는 주요 토크나이제이션 레이어로, 솔라나와 Hyperliquid 간 자금 흐름에서 실질적인 역할을 하고 있어 솔라나 팔로워에게 주목할 가치가 큽니다. 다만 솔라나 자체 인프라는 아니라 5점은 아닙니다."
+    },
+    {
+      "id": "01a26798-5a0d-718c-a44d-35dacaa547d5",
+      "key": "defillama:unitas-usdu",
+      "name": "Unitas USDu",
+      "category": "Basis Trading",
+      "developer": null,
+      "websiteUrl": "https://app.unitas.so/",
+      "documentationUrl": null,
+      "description": "Unitas is a decentralized, yield-bearing stablecoin protocol built for the next generation of finance. It issues stablecoins that earn yield natively — no reliance on traditional banks. Powered by Solana, it's fast, scalable, and censorship-resistant",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/unitas-usdu",
+      "importance": 2,
+      "importanceReason": "수익-bearing 스테이블코인은 주목할 카테고리지만, Unitas 자체는 검증된 트랙션 정보가 부족한 신규 프로젝트로 실무 영향이 아직 제한적입니다."
+    },
+    {
+      "id": "01a26798-5a05-7438-aefd-d35177113e8a",
+      "key": "defillama:upshift",
+      "name": "Upshift",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://app.upshift.finance/",
+      "documentationUrl": null,
+      "description": "Upshift opens access to transparent yields backed by secure risk controls. Supply, stake and access cross-chain yields.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/upshift",
+      "importance": 2,
+      "importanceReason": "크로스체인 수익 상품을 제공하는 볼트형 프로토콜이지만 솔라나 생태계 내 인지도와 사용량이 아직 크지 않아 틈새 도구 수준입니다."
+    },
+    {
+      "id": "01a26798-5a3f-7038-8d45-82dd6509a375",
+      "key": "defillama:uxd",
+      "name": "UXD",
+      "category": "Partially Algorithmic Stablecoin",
+      "developer": null,
+      "websiteUrl": "https://uxd.fi/",
+      "documentationUrl": null,
+      "description": "Fully collateralized decentralized stablecoin backed by the Asset Liability Management Module",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/uxd",
+      "importance": 3,
+      "importanceReason": "솔라나 초기 DeFi를 대표했던 탈중앙화 스테이블코인으로 생태계 역사와 구조 이해에 유용한 배경 지식입니다. 다만 현재 사용량과 영향력은 예전보다 줄었습니다."
+    },
+    {
+      "id": "01a26798-5a22-702a-affa-5c1b0257a0bd",
+      "key": "defillama:vectis-finance",
+      "name": "Vectis Finance",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://vectis.finance/",
+      "documentationUrl": null,
+      "description": "Vectis is the premier platform for high-yield, low-risk opportunities on Solana, designed for both seasoned DeFi enthusiasts and newcomers.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/vectis-finance",
+      "importance": 2,
+      "importanceReason": "솔라나 내 수익 기회를 제공하는 플랫폼이지만 널리 검증된 주요 프로토콜이 아니어서 실무 영향은 제한적입니다."
+    },
+    {
+      "id": "01a26798-5a44-776d-8a19-abd5cd22d698",
+      "key": "defillama:wan-bridge",
+      "name": "Wan Bridge",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://bridge.wanchain.org/",
+      "documentationUrl": null,
+      "description": "Wanchain, the Wide Area Network chain, is the worlds premier decentralised blockchain interoperability solution.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/wan-bridge",
+      "importance": 3,
+      "importanceReason": "Wanchain은 오래된 검증된 인터체인 브릿지로 솔라나 연결 옵션 중 하나이지만, Wormhole 등 주류 브릿지 대비 사용량이 적어 참고 수준입니다."
+    },
+    {
+      "id": "01a26798-5a46-7450-84eb-f07e488e5826",
+      "key": "defillama:whales-market",
+      "name": "Whales Market",
+      "category": "OTC Marketplace",
+      "developer": null,
+      "websiteUrl": "https://whales.market/",
+      "documentationUrl": null,
+      "description": "Trade like a pro with advanced tools and features at your fingertips",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/whales-market",
+      "importance": 3,
+      "importanceReason": "프리마켓/OTC 거래 플랫폼으로 토큰 세일 물량 거래 등에서 실사용자가 있는 서비스입니다. 다만 특정 시점에만 필요한 틈새 용도라 긴급성은 낮습니다."
+    },
+    {
+      "id": "01a26798-5a41-71ae-b5b4-3ee6fba380e6",
+      "key": "defillama:world",
+      "name": "world",
+      "category": "Prediction Market",
+      "developer": null,
+      "websiteUrl": "https://world.xyz/",
+      "documentationUrl": null,
+      "description": "World is a prediction market on Solana.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/world",
+      "importance": 2,
+      "importanceReason": "솔라나 기반 예측 시장이라는 정보 외에 검증된 트랙션이나 차별점이 확인되지 않아 추측성이 큽니다."
+    },
+    {
+      "id": "01a26798-5a11-73ab-bb2a-67256b9b3517",
+      "key": "defillama:zerofi",
+      "name": "ZeroFi",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Prop AMM on Solana",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/zerofi",
+      "importance": 2,
+      "importanceReason": "Prop AMM을 내세우는 DEX지만 정보가 짧고 생태계 내 검증된 영향력이 확인되지 않아 틈새 프로젝트로 평가됩니다."
+    },
+    {
+      "id": "01a26798-5a44-776d-8a19-a7bd96a053e6",
+      "key": "defillama:zeus-btcsol",
+      "name": "Zeus btcSOL",
+      "category": "Liquid Restaking",
+      "developer": null,
+      "websiteUrl": "https://app.zeusnetwork.xyz/",
+      "documentationUrl": null,
+      "description": "btcSOL enables Solana token holders to stake their SOL and accumulate BTC daily.",
+      "chains": [
+        "Solana"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/zeus-btcsol",
+      "importance": 3,
+      "importanceReason": "비트코인-솔라나 연결을 추진하는 Zeus Network의 상품으로, SOL 스테이킹으로 BTC를 적립하는 신선한 구조라 주목할 만합니다. 다만 리스테이킹 카테고리 자체가 아직 초기 단계입니다."
+    }
+  ],
+  "categories": [
+    {
+      "name": "Liquid Staking",
+      "count": 31
+    },
+    {
+      "name": "Dexs",
+      "count": 24
+    },
+    {
+      "name": "Bridge",
+      "count": 10
+    },
+    {
+      "name": "Lending",
+      "count": 9
+    },
+    {
+      "name": "Risk Curators",
+      "count": 9
+    },
+    {
+      "name": "Derivatives",
+      "count": 8
+    },
+    {
+      "name": "Yield",
+      "count": 8
+    },
+    {
+      "name": "Onchain Capital Allocator",
+      "count": 5
+    },
+    {
+      "name": "RWA",
+      "count": 5
+    },
+    {
+      "name": "Yield Aggregator",
+      "count": 5
+    },
+    {
+      "name": "Liquid Restaking",
+      "count": 4
+    },
+    {
+      "name": "Basis Trading",
+      "count": 3
+    },
+    {
+      "name": "Staking Pool",
+      "count": 3
+    },
+    {
+      "name": "Canonical Bridge",
+      "count": 2
+    },
+    {
+      "name": "Indexes",
+      "count": 2
+    },
+    {
+      "name": "Launchpad",
+      "count": 2
+    },
+    {
+      "name": "Liquidity Manager",
+      "count": 2
+    },
+    {
+      "name": "Options Vault",
+      "count": 2
+    },
+    {
+      "name": "Prediction Market",
+      "count": 2
+    },
+    {
+      "name": "Token Locker",
+      "count": 2
+    },
+    {
+      "name": "CDP",
+      "count": 1
+    },
+    {
+      "name": "Dual-Token Stablecoin",
+      "count": 1
+    },
+    {
+      "name": "Gamified Mining",
+      "count": 1
+    },
+    {
+      "name": "Governance Incentives",
+      "count": 1
+    },
+    {
+      "name": "Options",
+      "count": 1
+    },
+    {
+      "name": "OTC Marketplace",
+      "count": 1
+    },
+    {
+      "name": "Partially Algorithmic Stablecoin",
+      "count": 1
+    },
+    {
+      "name": "Payments",
+      "count": 1
+    },
+    {
+      "name": "Privacy",
+      "count": 1
+    },
+    {
+      "name": "Reserve Currency",
+      "count": 1
+    },
+    {
+      "name": "Restaking",
+      "count": 1
+    },
+    {
+      "name": "Stablecoin Issuer",
+      "count": 1
+    }
+  ],
+  "total": 150,
+  "generatedAt": "2026-12-12T02:02:12.199Z"
 }

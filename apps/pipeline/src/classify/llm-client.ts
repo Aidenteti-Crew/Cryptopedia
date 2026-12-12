@@ -17,6 +17,9 @@ export interface LlmConfig {
 // instead of marking every remaining article as failed.
 export class LlmFatalError extends Error {}
 
+/** 계속 429 — API 사용 한도가 찬 것. 실행을 멈추고, 글은 실패로 세지 않는다 */
+export class LlmRateLimitedError extends LlmFatalError {}
+
 export function llmConfigFromEnv(env: NodeJS.ProcessEnv = process.env): LlmConfig {
   const apiKey = env.LLM_API_KEY?.trim()
   const model = env.LLM_MODEL?.trim()
@@ -66,6 +69,7 @@ export class OpenAiCompatibleClient implements LlmClient {
 
   async complete(system: string, user: string): Promise<string> {
     let lastError = 'unknown error'
+    let rateLimited = false
     for (let attempt = 1; attempt <= this.maxAttempts; attempt++) {
       let response: Response
       try {
@@ -101,9 +105,11 @@ export class OpenAiCompatibleClient implements LlmClient {
       }
       if (response.status === 429 || response.status >= 500) {
         lastError = `LLM request failed: ${response.status}`
+        rateLimited = response.status === 429
         await this.backoff(attempt, response.headers.get('retry-after'))
         continue
       }
+      rateLimited = false
       if (!response.ok) {
         throw new Error(`LLM request failed: ${response.status} ${response.statusText}`)
       }
@@ -125,6 +131,13 @@ export class OpenAiCompatibleClient implements LlmClient {
         continue
       }
       return text
+    }
+    // Still rate-limited after every retry: the quota is used up, not this article. Stop the run
+    // (fatal) instead of recording a failure, so the article keeps its attempts for the next run.
+    if (rateLimited) {
+      throw new LlmRateLimitedError(
+        `LLM rate limit (429) after ${this.maxAttempts} attempts: the API quota is used up — stopping this run`
+      )
     }
     throw new Error(`LLM request failed after ${this.maxAttempts} attempts: ${lastError}`)
   }

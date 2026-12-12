@@ -1,5 +1,6 @@
 import type { ContentEntry } from '@/lib/cryptopedia-types'
 import { calendarDay } from '@/lib/editorial-discovery'
+import { proposalKind } from '@/lib/development-discovery'
 import { isReleaseCandidate } from '@/lib/development-updates'
 
 const KIND_LABELS: Record<string, string> = {
@@ -19,9 +20,11 @@ export function ContentEntryRow({ entry, onOpen }: ContentEntryRowProps) {
   const date = entry.publishedAt ? calendarDay(entry.publishedAt).replaceAll('-', '.') : null
   const label = isReleaseCandidate(entry)
     ? '출시 후보'
-    : entry.subKind
-      ? KIND_LABELS[entry.subKind]
-      : undefined
+    : entry.subKind === 'ACP'
+      ? proposalKind(entry.sourceUrl) // ACP · EIP · ERC · SIMD — 문서 주소로
+      : entry.subKind
+        ? KIND_LABELS[entry.subKind]
+        : undefined
   const isFeed = entry.kind === 'MACRO' || entry.kind === 'UPDATE'
   const content = (
     <>

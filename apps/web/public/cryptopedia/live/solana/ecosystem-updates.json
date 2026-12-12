@@ -2,6 +2,136 @@
   "nextCursor": null,
   "items": [
     {
+      "id": "01a267c7-9f5c-77cf-a433-a023e39372cb",
+      "title": "투표 계정 v5로 계정 크기 3762→951바이트",
+      "summary": "솔라나 검증자는 투표 계정에 투표 기록과 보상 정보를 저장해요. v5는 최신 투표만 남기고 계정 크기를 3762바이트에서 951바이트로 줄여요.",
+      "kind": "UPDATE",
+      "subKind": "ACP",
+      "sourceName": "Solana Improvement Documents",
+      "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0701-vote-account-v5.md",
+      "publishedAt": "2026-12-11T19:41:21.000Z",
+      "collectedAt": "2026-12-12T01:04:25.442Z",
+      "importance": 3,
+      "importanceReason": "검증자 운영과 Alpenglow 전환에 영향을 주는 계정 구조 변경이지만 아직 Idea 단계 제안이에요. 확정 시점과 적용 여부가 불확실해 3점이에요.",
+      "conceptIds": [
+        "concept-validator",
+        "concept-proof-of-stake",
+        "concept-account-model"
+      ],
+      "network": "OTHER",
+      "upgradeName": "Vote Account v5",
+      "version": null,
+      "activatedAt": null,
+      "protocolStage": {
+        "stage": "PROPOSED",
+        "needsCheck": false,
+        "evidence": "Status: Idea",
+        "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0701-vote-account-v5.md",
+        "proposalCreatedAt": "2026-10-20T00:00:00.000Z",
+        "proposalUpdatedAt": "2026-12-11T19:41:21.000Z",
+        "includedIn": null
+      },
+      "whatChanged": [
+        {
+          "text": "투표 기록 배열을 최신 투표 하나로 바꾸고, 승인 투표자도 하나만 남겨요.",
+          "source": 1,
+          "evidence": "Replaces the `votes` array with a single optional `latest_vote`. 4. Replaces `authorized_voters` with a single `authorized_voter`."
+        },
+        {
+          "text": "모든 필드를 고정 크기로 만들어 제로카피 접근이 가능해요.",
+          "source": 1,
+          "evidence": "Dynamically-sized fields are now statically-sized for zero-copy access"
+        },
+        {
+          "text": "BLS 공개키를 모든 투표 계정에 필수로 넣어요.",
+          "source": 1,
+          "evidence": "`bls_pubkey_compressed` is now mandatory."
+        },
+        {
+          "text": "검증자 위치를 저장하는 location 필드가 새로 생겨요.",
+          "source": 1,
+          "evidence": "New `location` field described in more detail in [SIMD-0674]."
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267b3-bad7-774c-a8e5-8596c6a00a6c",
+      "title": "지갑 소유 증명 데모, 솔라나 데브넷 공개",
+      "summary": "기존 지갑 서명 방식은 양자 컴퓨터에 취약할 수 있어요. 블루시프트의 STARKraft가 데브넷에서 양자 이후에도 지갑 소유를 증명하는 방법을 보여줘요.",
+      "kind": "UPDATE",
+      "subKind": "OTHER",
+      "sourceName": "Solana X",
+      "sourceUrl": "https://x.com/solana/status/2131116374676418995",
+      "publishedAt": "2026-12-10T19:58:32.000Z",
+      "collectedAt": "2026-12-12T00:42:41.750Z",
+      "importance": 3,
+      "importanceReason": "양자 컴퓨터 시대의 지갑 소유 증명을 데브넷에서 시연하는 것으로, 실무 영향은 아직 제한적이지만 보안 관련해 알아두면 좋은 신기술이에요.",
+      "conceptIds": [
+        "concept-key-pair",
+        "concept-wallet",
+        "concept-key-management"
+      ],
+      "network": "OTHER",
+      "upgradeName": "STARKraft",
+      "version": null,
+      "activatedAt": null,
+      "protocolStage": null,
+      "whatChanged": [
+        {
+          "text": "STARKraft가 솔라나 데브넷에서 사용자가 지갑 소유를 증명하는 방식을 시연해요.",
+          "source": 1,
+          "evidence": ".@blueshift STARKraft is now live on Solana devnet, showing how users could prove wallet ownership in a post-quantum world."
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267b3-c940-74ac-a1b1-a5616942c846",
+      "title": "양자내성 암호 전환 기한 2027년 3월 31일로",
+      "summary": "솔라나는 양자 컴퓨터 위협에 대비해 암호 방식을 바꾸는 작업을 진행해요. PQ 워킹그룹 전 구성원이 2027년 3월 31일까지 전환을 완료하기로 약속했어요.",
+      "kind": "UPDATE",
+      "subKind": "OTHER",
+      "sourceName": "Solana X",
+      "sourceUrl": "https://x.com/solana/status/2130720198172745822",
+      "publishedAt": "2026-12-09T17:44:16.000Z",
+      "collectedAt": "2026-12-12T00:42:45.441Z",
+      "importance": 4,
+      "importanceReason": "양자내성 암호로의 전환 기한(2027년 3월 31일)이 공식 발표돼 생태계 전반에 영향이 크지만, 세부 변경 내용이 링크 뒤에 있어 긴급성은 낮아요.",
+      "conceptIds": [
+        "concept-key-pair",
+        "concept-network-upgrade",
+        "concept-security-governance"
+      ],
+      "network": "OTHER",
+      "upgradeName": "PQ cryptography upgrade",
+      "version": null,
+      "activatedAt": "2027-03-31T00:00:00.000Z",
+      "protocolStage": null,
+      "whatChanged": [
+        {
+          "text": "PQ 워킹그룹 모든 구성원이 2027년 3월 31일 기한을 지키기로 했어요.",
+          "source": 1,
+          "evidence": "Every member of the PQ Working Group is committed to meeting the March 31, 2027 timeline to upgrade their cryptography."
+        },
+        {
+          "text": "기존 사용자가 소외되지 않도록 전환을 진행해요.",
+          "source": 1,
+          "evidence": "No user will be left behind."
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
       "id": "01a25b1d-35c0-717f-ae37-900a8caa5e7f",
       "title": "Agave v4.5.0 안정 버전 출시",
       "summary": "Agave는 Solana 검증자와 노드가 사용하는 소프트웨어예요. v4.5.0 안정 버전이 나와 테스트넷·데브넷 포함 일반 사용에 권장돼요.",
@@ -22,6 +152,7 @@
       "version": "v4.5.0",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -48,6 +179,7 @@
       "version": "v5.0.0-alpha.2",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -74,6 +206,454 @@
       "version": "v26.11.3",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267b5-6169-7582-9fde-143934cdec42",
+      "title": "Alpenglow를 양자내성 합의로 개편한 Quantumglow",
+      "summary": "Alpenglow는 솔라나의 새 합의 프로토콜로 빠른 최종성을 제공해요. Quantumglow는 여기에 양자컴퓨터 위협에 견디는 보호를 더해 최종성 속도를 유지해요.",
+      "kind": "UPDATE",
+      "subKind": "OTHER",
+      "sourceName": "Solana X",
+      "sourceUrl": "https://x.com/solana/status/2129469218186010899",
+      "publishedAt": "2026-12-06T06:53:19.000Z",
+      "collectedAt": "2026-12-12T00:44:29.932Z",
+      "importance": 4,
+      "importanceReason": "솔라나 합의 프로토콜 Alpenglow를 양자내성 방식으로 적용한다는 발표로 생태계 전반에 영향이 크지만, 세부 일정과 내용이 부족해요.",
+      "conceptIds": [
+        "concept-consensus",
+        "concept-finality"
+      ],
+      "network": "OTHER",
+      "upgradeName": "Quantumglow",
+      "version": null,
+      "activatedAt": null,
+      "protocolStage": null,
+      "whatChanged": [
+        {
+          "text": "Alpenglow 합의에 양자내성 보호를 더해요.",
+          "source": 1,
+          "evidence": "Alpenglow, adapted to protect consensus and preserve fast finality"
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267c8-9315-71d6-8f9d-789a23504a49",
+      "title": "에포크 스테이크 스냅샷을 온체인 계정에 공개",
+      "summary": "지금까지 에포크별 검증자 스테이크 정보는 검증자 로컬 캐시에만 있었어요. 이 제안은 에포크 시작 시점의 스테이크·투표 계정 스냅샷을 에포크 번호로 조회하는 온체인 계정에 담아요.",
+      "kind": "UPDATE",
+      "subKind": "ACP",
+      "sourceName": "Solana Improvement Documents",
+      "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0676-on-chain-epoch-stakes.md",
+      "publishedAt": "2026-12-04T01:22:23.000Z",
+      "collectedAt": "2026-12-12T01:05:27.830Z",
+      "importance": 3,
+      "importanceReason": "검증자 스테이크·BLS 키 등 합의 입력을 온체인 계정으로 공개하는 표준 제안이라 팔로워에게 유의미하지만, 아직 제안 단계이고 선행 SIMD 활성화가 필요해 긴급성은 낮아요.",
+      "conceptIds": [],
+      "network": "OTHER",
+      "upgradeName": "On-Chain Epoch Stakes",
+      "version": null,
+      "activatedAt": null,
+      "protocolStage": {
+        "stage": "PROPOSED",
+        "needsCheck": false,
+        "evidence": "Status: Review",
+        "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0676-on-chain-epoch-stakes.md",
+        "proposalCreatedAt": "2026-03-23T00:00:00.000Z",
+        "proposalUpdatedAt": "2026-12-04T01:22:23.000Z",
+        "includedIn": null
+      },
+      "whatChanged": [
+        {
+          "text": "에포크 시작 시점의 스테이크·투표 계정 스냅샷을 에포크 번호가 키인 계정에 담아요.",
+          "source": 1,
+          "evidence": "Publish the stake and vote-account snapshot taken at the start of epoch `E` in an on-chain account keyed by `E`."
+        },
+        {
+          "text": "현재 에포크와 이전 7개 에포크, 총 8개의 스냅샷을 유지하고 오래된 계정은 에포크 경계에서 닫아요.",
+          "source": 1,
+          "evidence": "Retain eight snapshots: the current epoch and seven previous epochs. Close older accounts at epoch boundaries."
+        },
+        {
+          "text": "스냅샷에는 위임 스테이크, 수수료율, BLS 키와 서명자 인덱스 등이 들어가요.",
+          "source": 1,
+          "evidence": "It contains delegated stake, identity, commission, reward state, collectors, location, latest vote, root slot, and the BLS key and signer index used for Alpenglow in `E + 1`."
+        },
+        {
+          "text": "SIMD-0326과 SIMD-0357이 먼저 활성화되어야 이 기능도 활성화할 수 있어요.",
+          "source": 1,
+          "evidence": "Both features **MUST** be active before this proposal activates."
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267b6-611b-73e1-be16-fe9fc49a027d",
+      "title": "양자내성 서명 클러스터, 초당 18,500건 처리",
+      "summary": "양자컴퓨터가 기존 서명을 깨뜨릴 위험에 대비한 암호 기술이 필요해요. Anza가 모든 서명에 양자내성 암호를 쓰는 클러스터를 시험 중이고 초당 약 18,500건을 처리해요.",
+      "kind": "UPDATE",
+      "subKind": "OTHER",
+      "sourceName": "Solana X",
+      "sourceUrl": "https://x.com/solana/status/2128569463674986556",
+      "publishedAt": "2026-12-03T19:18:01.000Z",
+      "collectedAt": "2026-12-12T00:45:35.387Z",
+      "importance": 4,
+      "importanceReason": "양자내성 암호로 서명하는 프로토타입 클러스터가 18,500 TPS를 기록하고 2027년 3월 메인넷 적용 계획까지 제시돼 생태계 보안 로드맵에 중요해요. 다만 아직 프로토타입 단계라 확정성은 부족해요.",
+      "conceptIds": [
+        "concept-key-pair",
+        "concept-network",
+        "concept-node"
+      ],
+      "network": "OTHER",
+      "upgradeName": "post-quantum prototype cluster",
+      "version": null,
+      "activatedAt": null,
+      "protocolStage": null,
+      "whatChanged": [
+        {
+          "text": "10월부터 Agave 기반 클러스터의 모든 서명에 양자내성 암호를 사용해요.",
+          "source": 1,
+          "evidence": ".@anza_xyz has been running a post-quantum prototype cluster on Agave since October. Every signature uses post-quantum cryptography"
+        },
+        {
+          "text": "클러스터가 초당 약 18,500건의 거래를 처리해요.",
+          "source": 1,
+          "evidence": "the cluster lands transactions at ~18,500 TPS"
+        },
+        {
+          "text": "2027년 3월까지 솔라나 메인넷에 양자내성 자산 보안을 도입할 기반을 마련했어요.",
+          "source": 1,
+          "evidence": "The groundwork is in place to bring post-quantum asset security to Solana mainnet by March 2027."
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267b6-b33d-75dc-be74-9d9601e75b59",
+      "title": "메인넷에 양자내성 서명 도입, 2027년 1분기까지",
+      "summary": "솔라나 자산은 현재 알려진 공격에는 안전하지만 양자컴퓨터 위협에 대비가 필요해요. 개발팀이 2027년 3월 31일까지 메인넷에 양자내성 암호 서명을 적용하기로 했어요.",
+      "kind": "UPDATE",
+      "subKind": "OTHER",
+      "sourceName": "Solana X",
+      "sourceUrl": "https://x.com/solana/status/2128392754850054634",
+      "publishedAt": "2026-12-03T07:35:51.000Z",
+      "collectedAt": "2026-12-12T00:45:56.414Z",
+      "importance": 4,
+      "importanceReason": "솔라나 메인넷 자산 전체에 적용되는 양자내성 서명 전환이라 영향이 넓지만, 시한이 2027년 3월로 멀고 세부 일정이 아직 확정되지 않았어요.",
+      "conceptIds": [],
+      "network": "MAINNET",
+      "upgradeName": "post-quantum asset security",
+      "version": null,
+      "activatedAt": "2027-03-31T00:00:00.000Z",
+      "protocolStage": null,
+      "whatChanged": [
+        {
+          "text": "새로운 미래 대비 서명 방식으로 전환하는 작업이 진행 중이에요.",
+          "source": 1,
+          "evidence": "Solana developers have been working around the clock this year to transition to new futureproof signature schemes."
+        },
+        {
+          "text": "Anza와 Firedancer 등 핵심 팀이 10월부터 테스트 클러스터에서 양자내성 서명을 검증하고 있어요.",
+          "source": 1,
+          "evidence": "Core protocol teams, including Anza and Firedancer, have been running Solana test clusters with post-quantum signatures since October."
+        },
+        {
+          "text": "NSA와 업계 가이던스에 맞추기 위해 업그레이드 일정이 앞당겨졌어요.",
+          "source": 1,
+          "evidence": "they’ve further accelerated the timeline on quantum readiness to meet the guidance of the NSA and the technology industry at large."
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267c8-adf6-778c-b213-4bfc6aafa557",
+      "title": "블록 보상 수집 주소를 실시간 계정에서 조회",
+      "summary": "지금은 에포크 경계 시점의 스냅샷에 담긴 투표 계정 데이터로 블록 보상 수집 주소를 읽어요. 이 제안은 매 블록 보상 처리 시 리더의 현재 투표 계정을 직접 읽도록 바꿔요.",
+      "kind": "UPDATE",
+      "subKind": "ACP",
+      "sourceName": "Solana Improvement Documents",
+      "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0700-block-rewards-live-commission-collector.md",
+      "publishedAt": "2026-12-01T21:26:23.000Z",
+      "collectedAt": "2026-12-12T01:05:34.710Z",
+      "importance": 2,
+      "importanceReason": "검증자 보상 수집 방식의 내부 구현을 단순화하는 제안으로, 일반 사용자에게 즉각적 영향은 작아요. 다만 SIMD-0232 커스텀 커미션 수집과 연동되는 프로토콜 변경이라 참고할 만해요.",
+      "conceptIds": [
+        "concept-validator",
+        "concept-proof-of-stake",
+        "concept-consensus"
+      ],
+      "network": "OTHER",
+      "upgradeName": "Block Reward Live Commission Collector",
+      "version": null,
+      "activatedAt": null,
+      "protocolStage": {
+        "stage": "PROPOSED",
+        "needsCheck": false,
+        "evidence": "Status: Review",
+        "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0700-block-rewards-live-commission-collector.md",
+        "proposalCreatedAt": "2026-10-20T00:00:00.000Z",
+        "proposalUpdatedAt": "2026-12-01T21:26:23.000Z",
+        "includedIn": null
+      },
+      "whatChanged": [
+        {
+          "text": "매 블록 보상 수집 시 리더의 현재 투표 계정 데이터를 읽어요.",
+          "source": 1,
+          "evidence": "During reward collection at the end of each block, read the current vote account data for the leader."
+        },
+        {
+          "text": "투표 계정 확인에 실패하면 수수료와 보상을 소각해요.",
+          "source": 1,
+          "evidence": "The following checks MUST always be performed when reading live vote account data. If any check fails, fees or rewards are burned."
+        },
+        {
+          "text": "스냅샷에만 존재하는 숨은 데이터를 없애 보상 분배 과정을 단순화해요.",
+          "source": 1,
+          "evidence": "This proposal removes one piece of hidden cached data and simplifies the reward distribution process."
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267c8-b0ea-74dd-8899-a521897e05fa",
+      "title": "트랜잭션 V0와 주소 조회 테이블 제거 추진",
+      "summary": "솔라나 트랜잭션은 크기 제한을 우회하려고 주소 조회 테이블(ALT)을 쓰는 V0 형식을 써왔어요. V1 트랜잭션이 더 큰 크기와 96개 계정을 지원해 V0를 제거해요.",
+      "kind": "UPDATE",
+      "subKind": "ACP",
+      "sourceName": "Solana Improvement Documents",
+      "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0741-remove-transaction-v0.md",
+      "publishedAt": "2026-12-01T17:45:17.000Z",
+      "collectedAt": "2026-12-12T01:05:35.464Z",
+      "importance": 4,
+      "importanceReason": "V0 트랜잭션 제거는 dApp과 검증자 소프트웨어에 광범위한 영향을 주는 핵심 프로토콜 변경이에요. 아직 제안 단계라 확정·시점이 불확실해서 4점이에요.",
+      "conceptIds": [
+        "concept-transaction",
+        "concept-network-upgrade"
+      ],
+      "network": "OTHER",
+      "upgradeName": "SIMD-0741",
+      "version": null,
+      "activatedAt": null,
+      "protocolStage": {
+        "stage": "PROPOSED",
+        "needsCheck": false,
+        "evidence": "Status: Review",
+        "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0741-remove-transaction-v0.md",
+        "proposalCreatedAt": "2026-11-29T00:00:00.000Z",
+        "proposalUpdatedAt": "2026-12-01T17:45:17.000Z",
+        "includedIn": null
+      },
+      "whatChanged": [
+        {
+          "text": "기능이 켜진 블록부터 V0 트랜잭션은 거부되고, 포함한 블록도 거부돼요.",
+          "source": 1,
+          "evidence": "Once the feature is active for the block being produced/replayed, any V0 Transaction as defined above MUST be rejected. Leaders MUST NOT commit such a transaction to chain. Replayers MUST reject any block that contains such a transaction."
+        },
+        {
+          "text": "RPC 노드는 수수료 계산 같은 호출에서 V0 트랜잭션을 거부해요.",
+          "source": 1,
+          "evidence": "RPC nodes SHOULD reject V0 transactions for calls such as `getFeeForMessage`."
+        },
+        {
+          "text": "ALT 처리 코드는 합의에 영향 없이 정리할 수 있어요.",
+          "source": 1,
+          "evidence": "After activation, code for handling V0 transactions in block production and replay for live validators becomes dead and can be removed without impact on consensus."
+        },
+        {
+          "text": "과거 블록 데이터를 읽는 소비자를 위해 SDK에는 V0 타입을 남겨요.",
+          "source": 1,
+          "evidence": "We should retain the V0 Transaction types in the SDK for consumers of historical block data."
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267c8-e318-712f-a91a-60c33b53b88f",
+      "title": "SVM에 128비트 곱셈 JIT 가속 추가",
+      "summary": "SVM 프로그램은 128비트 곱셈을 BPF 명령 여러 개로 처리해 비용이 컸어요. 새 정적 호출을 JIT가 네이티브 명령으로 바꿔 컴퓨트를 약 75% 줄여요.",
+      "kind": "UPDATE",
+      "subKind": "ACP",
+      "sourceName": "Solana Improvement Documents",
+      "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0645-svm-jit-intrinsics.md",
+      "publishedAt": "2026-12-01T05:29:00.000Z",
+      "collectedAt": "2026-12-12T01:05:48.312Z",
+      "importance": 3,
+      "importanceReason": "프로토타입 기준 컴퓨트 75% 절감이라 의미 있지만, 아직 Draft 단계라 적용 시점과 확정 여부가 불확실해요.",
+      "conceptIds": [
+        "concept-execution-environment",
+        "concept-compute-unit"
+      ],
+      "network": "OTHER",
+      "upgradeName": "SVM JIT Intrinsics",
+      "version": null,
+      "activatedAt": null,
+      "protocolStage": {
+        "stage": "PROPOSED",
+        "needsCheck": false,
+        "evidence": "Status: Draft",
+        "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0645-svm-jit-intrinsics.md",
+        "proposalCreatedAt": "2026-08-25T00:00:00.000Z",
+        "proposalUpdatedAt": "2026-12-01T05:29:00.000Z",
+        "includedIn": null
+      },
+      "whatChanged": [
+        {
+          "text": "128비트 곱셈을 수행하는 정적 호출이 등록돼요.",
+          "source": 1,
+          "evidence": "This SIMD introduces `sol_multi3`, a static BPF call for wrapping 128-bit multiplication."
+        },
+        {
+          "text": "JIT가 이 호출을 x86-64 네이티브 곱셈 명령으로 바꿔 실행해요.",
+          "source": 1,
+          "evidence": "An SVM implementation can take advantage of the JIT process by lowering the call to native wide-multiplication operations on x86-64."
+        },
+        {
+          "text": "벤치마크에서 컴퓨트 소비가 45만 CU에서 11만 CU로 약 75% 줄었어요.",
+          "source": 1,
+          "evidence": "the JIT-lowered method consumed ~75% less compute (110k versus 450k CU) and ran approximately twice as fast in wall-clock time"
+        },
+        {
+          "text": "새 연산은 추가 컴퓨트 요금 없이 호출 명령 1 CU만 소비해요.",
+          "source": 1,
+          "evidence": "The operation consumes one compute unit: the normal instruction-meter charge for its `CALL_IMM` instruction. It must not incur any additional charge."
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267c8-dd55-702e-acb6-3f313a43e6b1",
+      "title": "v1 트랜잭션 계정 잠금 한도를 96에서 128로",
+      "summary": "Solana의 v1 트랜잭션은 한 번에 최대 96개 계정만 잠글 수 있어, 여러 프로그램을 조합한 트랜잭션이 한도에 걸릴 수 있어요. 이 제안은 한도를 128개로 올려 하나의 트랜잭션에서 더 많은 풀과 프로그램을 사용할 수 있게 해요.",
+      "kind": "UPDATE",
+      "subKind": "ACP",
+      "sourceName": "Solana Improvement Documents",
+      "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0743-increase-txv1-account-lock-limit-to-128.md",
+      "publishedAt": "2026-11-30T23:35:48.000Z",
+      "collectedAt": "2026-12-12T01:05:46.833Z",
+      "importance": 3,
+      "importanceReason": "여러 프로그램을 조합하는 DeFi 앱에 실질적인 영향을 주는 프로토콜 변경이지만, 아직 Draft 상태이고 SIMD-0596 이후에만 적용되어 확정성과 긴급성이 낮아요.",
+      "conceptIds": [
+        "concept-transaction",
+        "concept-account-model",
+        "concept-network-upgrade"
+      ],
+      "network": "OTHER",
+      "upgradeName": "SIMD-0743",
+      "version": null,
+      "activatedAt": null,
+      "protocolStage": {
+        "stage": "PROPOSED",
+        "needsCheck": false,
+        "evidence": "Status: Draft",
+        "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0743-increase-txv1-account-lock-limit-to-128.md",
+        "proposalCreatedAt": "2026-11-30T00:00:00.000Z",
+        "proposalUpdatedAt": "2026-11-30T23:35:48.000Z",
+        "includedIn": null
+      },
+      "whatChanged": [
+        {
+          "text": "v1 트랜잭션이 최대 128개의 계정 주소를 사용할 수 있어요, 기존 한도는 96개예요.",
+          "source": 1,
+          "evidence": "Increase the maximum number of account addresses in a v1 transaction from 96 to 128 after [SIMD-0596] activates."
+        },
+        {
+          "text": "이 기능은 SIMD-0596의 기능 게이트가 켜진 뒤에만 활성화될 수 있어요.",
+          "source": 1,
+          "evidence": "This proposal's feature gate MUST activate after the feature gate for [SIMD-0596]."
+        },
+        {
+          "text": "레거시와 v0 트랜잭션은 계속 64개 계정 잠금으로 제한돼요.",
+          "source": 1,
+          "evidence": "Legacy and v0 transactions MUST remain limited to 64 account locks."
+        },
+        {
+          "text": "96개 한도를 자체적으로 검사하던 SDK와 트랜잭션 빌더는 검증 로직을 128로 업데이트해야 해요.",
+          "source": 1,
+          "evidence": "SDKs and transaction builders that enforce the 96-account limit locally can update their v1 validation for the new limit."
+        }
+      ],
+      "changeFlags": [],
+      "activations": [],
+      "prerelease": null,
+      "compareUrl": null
+    },
+    {
+      "id": "01a267c8-e99c-740a-b2b6-125e73fa3520",
+      "title": "v1 트랜잭션 크기 제한을 8192바이트로",
+      "summary": "솔라나 v1 트랜잭션은 현재 최대 4096바이트로 제한돼요. 이 제한을 8192바이트로 늘려 한 트랜잭션에 최대 128개 계정을 담을 수 있게 해요.",
+      "kind": "UPDATE",
+      "subKind": "ACP",
+      "sourceName": "Solana Improvement Documents",
+      "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0742-increase-txv1-size-limit.md",
+      "publishedAt": "2026-11-30T23:35:42.000Z",
+      "collectedAt": "2026-12-12T01:05:49.976Z",
+      "importance": 3,
+      "importanceReason": "v1 트랜잭션 크기 제한을 2배로 늘리는 프로토콜 변경이라 지갑·RPC 등 생태계 전반에 영향이 있지만, 아직 Draft 단계라 확정성이 부족해요.",
+      "conceptIds": [
+        "concept-transaction",
+        "concept-network-upgrade"
+      ],
+      "network": "OTHER",
+      "upgradeName": null,
+      "version": null,
+      "activatedAt": null,
+      "protocolStage": {
+        "stage": "PROPOSED",
+        "needsCheck": false,
+        "evidence": "Status: Draft",
+        "sourceUrl": "https://github.com/solana-foundation/solana-improvement-documents/blob/57104715aeb8cccb499fe70890acb5722bf25614/proposals/0742-increase-txv1-size-limit.md",
+        "proposalCreatedAt": "2026-11-30T00:00:00.000Z",
+        "proposalUpdatedAt": "2026-11-30T23:35:42.000Z",
+        "includedIn": null
+      },
+      "whatChanged": [
+        {
+          "text": "v1 트랜잭션 최대 직렬화 크기가 4096바이트에서 8192바이트로 늘어요.",
+          "source": 1,
+          "evidence": "Increase the maximum serialized size of a v1 transaction from 4096 to 8192 bytes behind a new feature gate."
+        },
+        {
+          "text": "기존 레거시·v0 트랜잭션의 1232바이트 제한은 그대로 유지돼요.",
+          "source": 1,
+          "evidence": "| Legacy and v0 | 1232 bytes | 1232 bytes |"
+        },
+        {
+          "text": "리더는 초과 트랜잭션을 블록에서 제외하고, 검증자는 재실행 시 해당 블록을 거부해야 해요.",
+          "source": 1,
+          "evidence": "A leader MUST exclude oversized transactions from its block. A validator MUST reject a block containing an oversized transaction during replay."
+        },
+        {
+          "text": "RPC 제공자는 더 큰 v1 트랜잭션을 전송·조회 요청에서 처리해야 해요.",
+          "source": 1,
+          "evidence": "RPC providers must accept larger v1 transactions in `sendTransaction` and `simulateTransaction` requests and serve them in read responses such as `getTransaction` and `getBlock`."
+        }
+      ],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -100,6 +680,7 @@
       "version": "v4.5.0-rc.1",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -126,6 +707,7 @@
       "version": "v4.4.2",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -152,6 +734,7 @@
       "version": "v4.5.0-beta.0",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -178,6 +761,7 @@
       "version": "v4.5.0-rc.0",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -205,6 +789,7 @@
       "version": "v26.11.1",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -232,6 +817,7 @@
       "version": "v5.0.0-alpha.1",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -258,6 +844,7 @@
       "version": "v2.0.0-rc.4",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -284,6 +871,7 @@
       "version": "v2.0.0-rc.3",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -310,6 +898,7 @@
       "version": "v26.10.8",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -337,6 +926,7 @@
       "version": "v26.11.0",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -363,6 +953,7 @@
       "version": "v26.10.7",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -389,6 +980,7 @@
       "version": "v26.10.6",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -415,6 +1007,7 @@
       "version": "v4.4.1",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -441,6 +1034,7 @@
       "version": "v1.2.2",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -467,6 +1061,7 @@
       "version": "v0.30.3",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -493,6 +1088,7 @@
       "version": "v0.32.3",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -519,6 +1115,7 @@
       "version": "v0.31.3",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -545,6 +1142,7 @@
       "version": "v4.4.0",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -571,6 +1169,7 @@
       "version": "v26.10.5",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -597,6 +1196,7 @@
       "version": "v4.5.0-alpha.4",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -623,6 +1223,7 @@
       "version": "v26.10.4",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -650,6 +1251,7 @@
       "version": "v26.10.3",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -677,6 +1279,7 @@
       "version": "v26.10.2",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -703,6 +1306,7 @@
       "version": "v2.0.0-rc.2",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -729,6 +1333,7 @@
       "version": "v1.2.1",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -755,6 +1360,7 @@
       "version": "v0.32.2",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
@@ -781,11 +1387,12 @@
       "version": "v0.31.2",
       "activatedAt": null,
       "protocolStage": null,
+      "whatChanged": [],
       "changeFlags": [],
       "activations": [],
       "prerelease": null,
       "compareUrl": null
     }
   ],
-  "generatedAt": "2026-12-11T10:48:17.611Z"
+  "generatedAt": "2026-12-12T02:02:12.227Z"
 }

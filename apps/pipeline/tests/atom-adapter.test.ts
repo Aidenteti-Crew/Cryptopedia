@@ -60,3 +60,51 @@ describe('AtomAdapter', () => {
     expect(result).toEqual({ status: 'NOT_MODIFIED', articles: [], cursor })
   })
 })
+
+describe('AtomAdapter reading an RSS 2.0 feed', () => {
+  const rssSource: SourceConfig = {
+    ...source,
+    url: 'https://blog.ethereum.org/en/feed.xml',
+    chain: 'ethereum',
+    sourceName: 'Ethereum Foundation Blog',
+    adapter: 'RSS',
+    contentKind: 'BLOG',
+  }
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Ethereum Foundation Blog</title>
+    <item>
+      <title><![CDATA[Protocol Update 001]]></title>
+      <link>https://blog.ethereum.org/en/2026/12/09/protocol-update-001</link>
+      <guid isPermaLink="true">https://blog.ethereum.org/en/2026/12/09/protocol-update-001</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>EF</dc:creator>
+      <description>short</description>
+      <content:encoded><![CDATA[<p>Full post</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Second</title>
+      <link>https://blog.ethereum.org/en/2026/12/08/second</link>
+      <pubDate>not a date</pubDate>
+      <description>only a description</description>
+    </item>
+  </channel>
+</rss>`
+
+  it('maps items to articles: full content first, ISO dates, the link as guid when there is none', async () => {
+    const result = await new AtomAdapter(async () => new Response(rss)).collect(rssSource)
+    expect(result.articles).toHaveLength(2)
+    expect(result.articles[0]).toMatchObject({
+      title: 'Protocol Update 001',
+      url: 'https://blog.ethereum.org/en/2026/12/09/protocol-update-001',
+      guid: 'https://blog.ethereum.org/en/2026/12/09/protocol-update-001',
+      body: '<p>Full post</p>',
+      publishedAt: '2026-12-09T00:00:00.000Z',
+      author: 'EF',
+      adapter: 'RSS',
+    })
+    // an unreadable date is left empty so validation drops the item
+    expect(result.articles[1]).toMatchObject({ guid: 'https://blog.ethereum.org/en/2026/12/08/second', body: 'only a description', publishedAt: '' })
+  })
+})

@@ -1,5 +1,7 @@
 import { AcpGitHubAdapter } from '../adapters/acp-github-adapter.js'
+import { GitProposalsAdapter } from '../adapters/git-proposals-adapter.js'
 import type { SourceConfig } from '../config/source-config.js'
+import type { AdapterCursor, CollectionResult } from '../ingestion/contracts.js'
 import { insertArticles } from '../db/article-repository.js'
 import type { QueryFn } from '../db/query.js'
 import {
@@ -19,10 +21,19 @@ export interface RunAcpSourceResult {
   skippedInvalid: number
 }
 
+// Proposal repositories: Avalanche ACPs through the GitHub API, EIP · ERC · SIMD through git.
+export interface ProposalAdapter {
+  collect(source: SourceConfig, cursor: AdapterCursor): Promise<CollectionResult>
+}
+
+export function proposalAdapterFor(source: SourceConfig): ProposalAdapter {
+  return source.adapter === 'GIT_PROPOSALS' ? new GitProposalsAdapter() : new AcpGitHubAdapter()
+}
+
 export async function runAcpSource(
   query: QueryFn,
   source: SourceConfig,
-  adapter = new AcpGitHubAdapter()
+  adapter: ProposalAdapter = proposalAdapterFor(source)
 ): Promise<RunAcpSourceResult> {
   const sourceRecord = await getOrCreateSource(query, {
     urlHandle: source.url,

@@ -1,7 +1,2545 @@
 {
   "nextCursor": null,
-  "items": [],
-  "categories": [],
-  "total": 0,
-  "generatedAt": "2026-12-11T10:48:17.461Z"
+  "items": [
+    {
+      "id": "01a26798-5805-76bc-81e4-7f387c53ca0c",
+      "key": "defillama:3f",
+      "name": "3F",
+      "category": "Leveraged Farming",
+      "developer": null,
+      "websiteUrl": "https://www.3f.xyz/",
+      "documentationUrl": null,
+      "description": "3F is a vault protocol built on Morpho that gives you leveraged exposure to tokenized RWAs.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/3f",
+      "importance": 2,
+      "importanceReason": "Morpho 기반 레버리지 RWA 볼트라는 틈새 니치 상품으로, 생태계 전반에 미치는 영향이 아직 작다. RWA·레버리지 파밍에 관심 있는 실무자에게만 참고 가치가 있다."
+    },
+    {
+      "id": "01a26798-57ec-776e-9725-dfdcd3e820e3",
+      "key": "defillama:3jane-lending",
+      "name": "3Jane Lending",
+      "category": "Uncollateralized Lending",
+      "developer": null,
+      "websiteUrl": "https://www.3jane.xyz/",
+      "documentationUrl": null,
+      "description": "3Jane protocol is a peer-to-pool credit-based money market enabling algorithmic, real-time uncollateralized USDC credit lines for yield farmers, traders, businesses, and/or AI agents",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/3jane-lending",
+      "importance": 2,
+      "importanceReason": "담보 없는 USDC 신용공여라는 실험적 컨셉으로 주목할 만하지만 신규 프로젝트이고 실무 영향과 검증된 안정성이 아직 부족하다."
+    },
+    {
+      "id": "01a26798-57b0-70e8-9dc2-e3702d545533",
+      "key": "defillama:aave-v3",
+      "name": "Aave V3",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://aave.com/",
+      "documentationUrl": null,
+      "description": "Earn interest, borrow assets, and build applications",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/aave-v3",
+      "importance": 5,
+      "importanceReason": "이더리움 최대 규모 렌딩 프로토콜로, 예치·대출·개발 모든 측면에서 DeFi의 핵심 인프라다. 생태계 팔로워라면 반드시 알아야 하며 영향력이 넓고 오래 지속된다."
+    },
+    {
+      "id": "01a26798-5810-704e-8b3c-128a28270f60",
+      "key": "defillama:aegis-yusd",
+      "name": "Aegis YUSD",
+      "category": "Basis Trading",
+      "developer": null,
+      "websiteUrl": "https://app.aegis.im/",
+      "documentationUrl": null,
+      "description": "Aegis performs funding rate arbitrage through delta-neutral trades in spot and perpetual markets, effectively generating profits from funding fees. These fees, disbursed three times daily, align perpetual contract and spot prices, ultimately rewarding YUSD holders.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/aegis-yusd",
+      "importance": 2,
+      "importanceReason": "펀딩비 차익거래 기반 델타뉴트럴 스테이블코인으로, 특정 전략에 관심 있는 사용자에게 유용하지만 영향 범위가 제한적인 틈새 상품이다."
+    },
+    {
+      "id": "01a26798-580b-7282-a709-b1e3b8228f55",
+      "key": "defillama:aera-v3",
+      "name": "Aera V3",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://www.aera.finance/",
+      "documentationUrl": null,
+      "description": "Aera V3 is vault infrastructure where curators and guardians manage multi-depositor vaults that allocate deposits across DeFi strategies.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/aera-v3",
+      "importance": 3,
+      "importanceReason": "온체인 자본 배분·트레저리 관리라는 성장하는 볼트 큐레이션 트렌드에서 의미 있는 인프라지만, 아직 일반 사용자에게 즉각적·광범위한 영향은 아니다."
+    },
+    {
+      "id": "01a26798-5820-7654-b8c9-c007a9b4a170",
+      "key": "defillama:alchemix-v3",
+      "name": "Alchemix V3",
+      "category": "Synthetics",
+      "developer": null,
+      "websiteUrl": "https://alchemix.fi/",
+      "documentationUrl": null,
+      "description": "Alchemix is a DeFi protocol that allows for the creation of synthetic tokens that represent the future yield of a deposit. It enables users to retrieve near instant tokenized value against temporary* deposits of stablecoins.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/alchemix-v3",
+      "importance": 3,
+      "importanceReason": "미래 수익량 토큰화라는 독특한 모델의 오래된 검증된 프로토콜로, V3 업그레이드도 있어 배경 지식으로 알아둘 가치가 충분하다. 다만 영향력은 Aave급은 아니다."
+    },
+    {
+      "id": "01a26798-582c-74d1-9a18-196ac2e267e5",
+      "key": "defillama:anemoy-capital",
+      "name": "Anemoy Capital",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://www.anemoy.io/",
+      "documentationUrl": null,
+      "description": "Anemoy is a web3 native asset manager powered by Centrifuge, providing investors with exposure to a broad spectrum of superior assets",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/anemoy-capital",
+      "importance": 2,
+      "importanceReason": "Centrifuge 기반 RWA 자산운용사로, RWA 트렌드를 따라가는 데 참고가 되지만 개별 프로젝트로서의 실무 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-5806-732d-afdc-2e69085b83bd",
+      "key": "defillama:ao-bridge",
+      "name": "AO Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://ao.arweave.net/",
+      "documentationUrl": null,
+      "description": "A decentralized supercomputer built on top of Arweave's permanent data storage.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ao-bridge",
+      "importance": 2,
+      "importanceReason": "Arweave AO 생태계와의 연결 브리지로, 이더리움 팔로워에게는 틈새 인프라이며 설명 자체가 이더리움 중심과 거리가 있어 우선순위가 낮다."
+    },
+    {
+      "id": "01a26798-57bd-715f-bb56-3866e55a906f",
+      "key": "defillama:arbitrum-bridge",
+      "name": "Arbitrum Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://portal.arbitrum.io/bridge",
+      "documentationUrl": null,
+      "description": "The Arbitrum Bridge acts as a secure channel connecting Ethereum's mainnet (Layer-1) with the Arbitrum Rollup (Layer-2). This bridge allows users to transfer assets, like ETH or ERC-20 tokens, between these layers",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/arbitrum-bridge",
+      "importance": 4,
+      "importanceReason": "최대 L2인 Arbitrum과 이더리움을 잇는 정식 브리지로, L2 자산 이동의 기본 인프라다. 의미 있고 오래가는 지식이지만 사용 빈도나 긴급성에서 최상위 렌딩 프로토콜에는 미치지 못한다."
+    },
+    {
+      "id": "01a26798-57f7-751d-a93f-c3b1ed3e5aa5",
+      "key": "defillama:armitage-by-wintermute",
+      "name": "Armitage by Wintermute",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://armitage.wintermute.com/",
+      "documentationUrl": null,
+      "description": "Armitage is Wintermute's onchain vault curation arm, applying institutional-grade risk management and trading infrastructure to DeFi yield.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/armitage-by-wintermute",
+      "importance": 3,
+      "importanceReason": "Wintermute라는 주요 시장조성사의 볼트 큐레이션 진출은 Morpho 중심 큐레이터 생태계의 흐름을 보여주는 지표로, 배경 지식으로 알아둘 가치가 있다."
+    },
+    {
+      "id": "01a26798-5826-7638-9c0a-976b184bbea4",
+      "key": "defillama:arrakis-modular",
+      "name": "Arrakis Modular",
+      "category": "Liquidity Manager",
+      "developer": null,
+      "websiteUrl": "https://arrakis.finance/",
+      "documentationUrl": null,
+      "description": "Arrakis Modular represents the next evolution of the Arrakis liquidity management smart contract framework, aiming to overcome the limitations of previous versions (V1 and V2). Arrakis Modular introduces a universal Meta Vault standard. This modular framework allows Arrakis to create entirely different two-sided LP Vault integrations, which all reuse the same Meta Vault infrastructure and interfaces.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/arrakis-modular",
+      "importance": 3,
+      "importanceReason": "Arrakis는 이더리움에서 유니스wap V3 유동성 관리로 알려진 프로토콜이며, Modular의 Meta Vault 표준은 LP 인프라 흐름을 이해하는 데 유용한 배경 지식이다. 다만 일반 사용자에게 필수적이거나 긴급한 소식은 아니다."
+    },
+    {
+      "id": "01a26798-57e5-7309-baaf-59418da33874",
+      "key": "defillama:aster-bridge",
+      "name": "Aster Bridge",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://www.asterdex.com/",
+      "documentationUrl": null,
+      "description": "Aster is a decentralized perpetual exchange built for everyone. It offers MEV-free, one-click trading with up to 1001x leverage in Simple Mode, and full-featured, pro-grade tools in Pro Mode. Backed by YZi Labs, Aster is building the future of DeFi: fast, flexible, and community-first",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/aster-bridge",
+      "importance": 2,
+      "importanceReason": "Aster는 주로 BNB 체인 중심의 퍼페추얼 DEX로, 이더리움 생태계 팔로워에게는 주변적이다. 브리지 기능도 이더리움 핵심 인프라로 평가하기엔 근거가 부족하다."
+    },
+    {
+      "id": "01a26798-5828-7325-907e-edb741f2d1da",
+      "key": "defillama:autofinance",
+      "name": "AUTOfinance",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://www.auto.finance/",
+      "documentationUrl": null,
+      "description": "AUTOfinance maximizes returns through Autopools by autonomously routing liquidity across integrated DeFi destinations while preserving composability.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/autofinance",
+      "importance": 2,
+      "importanceReason": "Autopools 기반 수익 최적화는 흥미로운 접근이지만 인지도와 검증된 실적이 제한적인 틈새 수익 상품이다. 이더리움 전체에 미치는 영향은 작다."
+    },
+    {
+      "id": "01a26798-57f0-77f8-a06d-47dbefc9ae72",
+      "key": "defillama:avalanche-core-bridge",
+      "name": "Avalanche Core Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://core.app/bridge/",
+      "documentationUrl": null,
+      "description": "Native Bitcoin Bridge. ETH EVM support. No added fees or middlemen, ever.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/avalanche-core-bridge",
+      "importance": 2,
+      "importanceReason": "Avalanche Core 생태계의 브리지로 이더리움 사용자에게 직접적 실무 영향이 크지 않다. 설명도 불명확해 근거가 약하다."
+    },
+    {
+      "id": "01a26798-57eb-72b9-84b8-9e9c79c4c9a4",
+      "key": "defillama:avalon-superearn",
+      "name": "Avalon Superearn",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://app.avalonfinance.xyz/earn",
+      "documentationUrl": null,
+      "description": "Earn yield with real-time APY.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/avalon-superearn",
+      "importance": 2,
+      "importanceReason": "Avalon은 BTCfi 중심 프로토콜로 Superearn은 실시간 APY를 내세우는 수익 상품이지만, 이더리움 생태계에서의 검증된 영향력이나 긴급성이 부족하다."
+    },
+    {
+      "id": "01a26798-5821-7305-b2d5-0ee90c38df9d",
+      "key": "defillama:avant-aveth",
+      "name": "Avant avETH",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://app.avantprotocol.com/?ref=defillama",
+      "documentationUrl": null,
+      "description": "avETH is Avant's ETH-denominated token backed by managed delta-neutral and lending strategies; stake it as savETH to earn yield.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/avant-aveth",
+      "importance": 2,
+      "importanceReason": "avETH는 델타 중립·대출 전략 기반 ETH 수익 토큰으로 LRT류 트렌드와 관련 있으나, 신규·틈새 상품이라 생태계 전반의 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-57ee-706c-8d78-8cc5e6d5f314",
+      "key": "defillama:axelar",
+      "name": "Axelar",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://axelar.network/",
+      "documentationUrl": null,
+      "description": "Axelar delivers secure cross-chain communication for Web3. Our infrastructure enables dApp users to interact with any asset or application, on any chain, with one click.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/axelar",
+      "importance": 4,
+      "importanceReason": "Axelar는 이더리움을 포함한 주요 체인을 연결하는 대표적인 크로스체인 메시지 인프라로, 다수 dApp이 실제로 활용하고 있어 생태계 팔로워가 알아둘 가치가 충분하다. 다만 이더리움 고유 인프라는 아니어서 5점은 아니다."
+    },
+    {
+      "id": "01a26798-57fa-7168-918c-e5ed4f0ab65e",
+      "key": "defillama:axis",
+      "name": "Axis",
+      "category": "Basis Trading",
+      "developer": null,
+      "websiteUrl": "https://axis.to/",
+      "documentationUrl": null,
+      "description": "Quantitative yield protocol that issues USDx, a synthetic dollar backed by a cross-venue arbitrage engine. sUSDx is the staked yield-bearing vault.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/axis",
+      "importance": 2,
+      "importanceReason": "USDx는 기초자산 차익거래 기반 합성 달러로 신규성은 있으나 검증된 규모와 영향력이 작은 추측성·틈새 상품이다."
+    },
+    {
+      "id": "01a26798-57be-7068-ba92-4df0b53e4a56",
+      "key": "defillama:base-bridge",
+      "name": "Base Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://docs.base.org/base-chain/network-information/bridges-mainnet",
+      "documentationUrl": null,
+      "description": "Base Bridge enables the transfer of certain digital assets and other data back and forth between Ethereum and Base.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/base-bridge",
+      "importance": 5,
+      "importanceReason": "Base는 코인베이스가 운영하는 최상위 이더리움 L2로, 정식 브리지는 자산·데이터를 옮기는 핵심 경로다. 영향이 넓고 즉시 실행 가능하며 오래 유지되는 필수 인프라다."
+    },
+    {
+      "id": "01a26798-5816-707d-9581-0f29c6b9d275",
+      "key": "defillama:beefy",
+      "name": "Beefy",
+      "category": "Yield Aggregator",
+      "developer": null,
+      "websiteUrl": "https://beefy.com/",
+      "documentationUrl": null,
+      "description": "Beefy automates yield farming to make DeFi easy, safe and efficient for all. By autocompounding your tokens, Beefy unlocks higher returns so you earn more of what you love.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/beefy",
+      "importance": 3,
+      "importanceReason": "Beefy는 오래된 멀티체인 수익 어그리게이터로 이더리움 볼트도 운영해 알아두면 유용하다. 그러나 이더리움 특화 인프라는 아니고 긴급성은 낮다."
+    },
+    {
+      "id": "01a26798-57b4-700a-8b35-8b7451a9ed4e",
+      "key": "defillama:binance-staked-eth",
+      "name": "Binance staked ETH",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.binance.com/en/wbeth",
+      "documentationUrl": null,
+      "description": "A token created by depositing BETH into the BETH wrapper. Each WBETH represents 1 BETH (1:1 to staked ETH) plus all of its accrued ETH2.0 staking rewards",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/binance-staked-eth",
+      "importance": 3,
+      "importanceReason": "바이낸스라는 대형 거래소의 ETH 스테이킹 래퍼 토큰이라 인지도는 높지만, 중앙화된 상품이라 이더리움 온체인 생태계 핵심 인프라로서의 긴급성은 제한적이다."
+    },
+    {
+      "id": "01a26798-5804-73a9-8aff-f1b6a3afd837",
+      "key": "defillama:bitfi-basis",
+      "name": "BitFi Basis",
+      "category": "Basis Trading",
+      "developer": null,
+      "websiteUrl": "https://www.bitfi.one/",
+      "documentationUrl": null,
+      "description": "BitFi's bfBTC is a BTC yield token whose backing is held with Ceffu and on CEXs (Binance, OKX, Bybit) and deployed in basis and funding-rate strategies.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/bitfi-basis",
+      "importance": 2,
+      "importanceReason": "CEX 예치 자산 기반의 BTC 베이시스 전략 상품으로 틈새 수익 상품에 가깝고, 이더리움 생태계 전반에 미치는 영향이 작다."
+    },
+    {
+      "id": "01a26798-5821-7305-b2d5-0b4161256656",
+      "key": "defillama:blast-bridge",
+      "name": "Blast Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Bridge between Ethereum and Blast Mainnet.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/blast-bridge",
+      "importance": 2,
+      "importanceReason": "Blast L2의 표준 브리지이지만 Blast의 생태계 관심도가 크게 줄어 현재 이더리움 메인넷 팔로워에게 실무적 영향이 제한적이다."
+    },
+    {
+      "id": "01a26798-57e9-7022-9f39-96dae367c2ed",
+      "key": "defillama:cap",
+      "name": "cap",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://cap.app/",
+      "documentationUrl": null,
+      "description": "Cap is a stablecoin protocol that provides credible financial guarantees via two products: the dollar-denominated cUSD and the yield-bearing stcUSD.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/cap",
+      "importance": 3,
+      "importanceReason": "큐레이터 기반 리스크 모델을 도입한 신흥 스테이블코인 프로토콜로 성장 중이지만, 아직 규모와 검증된 실적 면에서 확실성이 부족하다."
+    },
+    {
+      "id": "01a26798-57c1-739a-bad4-5acf48db0f80",
+      "key": "defillama:ccip",
+      "name": "CCIP",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://chain.link/cross-chain",
+      "documentationUrl": null,
+      "description": "Chainlink CCIP is a cross-chain interoperability protocol that lets apps and assets move tokens and messages across blockchains through Chainlink’s own secure messaging and transfer layer",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ccip",
+      "importance": 4,
+      "importanceReason": "Chainlink의 크로스체인 메시징 표준으로 주요 기관·앱 채택이 늘고 있어 이더리움 생태계의 상호운용성을 이해하는 데 폭넓고 지속적인 영향이 있다."
+    },
+    {
+      "id": "01a26798-57e8-7348-baaa-0d31adf6a909",
+      "key": "defillama:cian-yield-layer",
+      "name": "CIAN Yield Layer",
+      "category": "Yield Aggregator",
+      "developer": null,
+      "websiteUrl": "https://yieldlayer.cian.app/vaults/0xB13aa2d0345b0439b064f26B82D8dCf3f508775d?chainId=1&utm_source=TPFDZE",
+      "documentationUrl": null,
+      "description": "Redistribute Yield Sources For Sustainable DeFi & Optimized APY For Your Assets",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/cian-yield-layer",
+      "importance": 2,
+      "importanceReason": "수익원 재분배를 표방하는 수익 애그리게이터이지만 사용자층이 좁고 생태계 전반의 파급력은 크지 않다."
+    },
+    {
+      "id": "01a26798-57fb-718e-8dad-d11910ea3670",
+      "key": "defillama:circle-gateway",
+      "name": "Circle Gateway",
+      "category": "Cross Chain Bridge",
+      "developer": null,
+      "websiteUrl": "https://www.circle.com/gateway",
+      "documentationUrl": null,
+      "description": "Circle Gateway enables a unified USDC balance, unlocking on-demand liquidity and redefining crosschain UX",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/circle-gateway",
+      "importance": 3,
+      "importanceReason": "USDC 발행사 Circle의 통합 잔액·크로스체인 유동성 상품으로 스테이블코인 UX 변화를 이해하는 데 의미가 있지만 아직 초기 단계다."
+    },
+    {
+      "id": "01a26798-581c-77bc-b9cf-edc599854603",
+      "key": "defillama:clearstar",
+      "name": "Clearstar",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://clearstar.xyz/",
+      "documentationUrl": null,
+      "description": "Building onchain infra and strategies.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/clearstar",
+      "importance": 2,
+      "importanceReason": "설명이 추상적이고 검증된 성과나 생태계 내 입지가 확인되지 않아 실무 영향을 판단하기 어렵다."
+    },
+    {
+      "id": "01a26798-57db-7569-8a8d-55dd5af2f812",
+      "key": "defillama:coinbase-wrapped-staked-eth",
+      "name": "Coinbase Wrapped Staked ETH",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.coinbase.com/price/coinbase-wrapped-staked-eth",
+      "documentationUrl": null,
+      "description": "Coinbase is allowing customers who stake ETH to receive an ERC20 utility token called Coinbase Wrapped Staked ETH (“cbETH”), which is a liquid representation of their staked-ETH.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/coinbase-wrapped-staked-eth",
+      "importance": 3,
+      "importanceReason": "코인베이스의 대표적인 유동성 스테이킹 토큰으로 스테이킹 시장 지형을 이해하는 배경 지식으로 가치가 있으나, 중앙화 상품이라 온체인 DeFi 핵심은 아니다."
+    },
+    {
+      "id": "01a26798-580f-756b-bbff-586d58a94277",
+      "key": "defillama:communityv3",
+      "name": "CommunityV3",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "An unmodified Uniswap V3 deployment on Ethereum with the factory owner burned, so the protocol fee can never be turned on — LPs keep 100% of swap fees. Offers 25 fee tiers from 0.01% to 5%.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/communityv3",
+      "importance": 2,
+      "importanceReason": "팩토리 오너를 소각한 Uniswap V3 포크로 LP 수수료 100% 보장이라는 점은 흥미롭지만, 틈새 LP 도구 수준의 영향력이다."
+    },
+    {
+      "id": "01a26798-57c3-745b-89ee-d9fb8cde862e",
+      "key": "defillama:compound-v3",
+      "name": "Compound V3",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://www.compound.xyz/",
+      "documentationUrl": null,
+      "description": "Compound is an algorithmic, autonomous interest rate protocol built for developers, to unlock a universe of open financial applications.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/compound-v3",
+      "importance": 5,
+      "importanceReason": "컴파운드는 이더리움 대출 대열의 대표 프로토콜이며 V3(Comet)는 수많은 DeFi 통합의 기반이 된다. 이더리움 생태계를 따라가는 사람이라면 반드시 알아야 할 핵심 인프라다."
+    },
+    {
+      "id": "01a26798-5819-742f-99e1-a5b314eecd4d",
+      "key": "defillama:concentrator",
+      "name": "Concentrator",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://concentrator.aladdin.club/",
+      "documentationUrl": null,
+      "description": "Aladdin concentrator is a platform that boosts rewards for Curve & Convex stakers and liquidity providers alike, all in a simple and easy to use interface.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/concentrator",
+      "importance": 3,
+      "importanceReason": "Curve/Convex 생태계 내 수익률 부스터로 실용적이지만 특정 니치에 국한된다. DeFi 수익 전략을 추적하는 사람에게는 알아두면 좋은 배경 지식 수준이다."
+    },
+    {
+      "id": "01a26798-57c6-7629-8935-56f97451d5f6",
+      "key": "defillama:concrete",
+      "name": "Concrete",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://app.concrete.xyz/",
+      "documentationUrl": null,
+      "description": "Concrete provides full-stack yield infrastructure for DeFi, powering automated, risk-managed vault products across major ecosystems. Concrete combines quantitative modeling, modular architecture, and cross-chain integrations to deliver institutional-grade vaults with transparent, sustainable performance.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/concrete",
+      "importance": 2,
+      "importanceReason": "리스크 관리형 볼트 인프라라는 점에서 의미는 있으나 인지도와 검증된 영향력이 제한적이다. 실무 영향이 아직 작은 틈새 도구로 평가된다."
+    },
+    {
+      "id": "01a26798-57d9-76a8-8579-6c707126d3b9",
+      "key": "defillama:convex-finance",
+      "name": "Convex Finance",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://www.convexfinance.com/",
+      "documentationUrl": null,
+      "description": "Convex simplifies your Curve-boosting experience to maximize your yields.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/convex-finance",
+      "importance": 4,
+      "importanceReason": "Curve 지배력과 vlCVX 거버넌스에서 여전히 막대한 영향력을 가진 주요 프로토콜이다. 다만 수명 주기의 정점이 지나 긴급성은 다소 떨어진다."
+    },
+    {
+      "id": "01a26798-57e0-70df-87ec-602320ab0b52",
+      "key": "defillama:cooler-loans",
+      "name": "Cooler Loans",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://app.olympusdao.finance/#/lending/cooler",
+      "documentationUrl": null,
+      "description": "Cooler Loans is Olympus DAO's native lending protocol. Borrowers deposit gOHM as collateral to borrow stablecoins at a fixed 0.5% APR.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/cooler-loans",
+      "importance": 2,
+      "importanceReason": "Olympus DAO 전용 대출 프로토콜로 gOHM 보유자 외에는 실무 영향이 작다. Olympus 생태계 팔로워에게나 의미 있는 틈새 서비스다."
+    },
+    {
+      "id": "01a26798-57c4-7558-b2da-84690b442a98",
+      "key": "defillama:curve-dex",
+      "name": "Curve DEX",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://curve.finance/",
+      "documentationUrl": null,
+      "description": "Curve is a decentralized exchange liquidity pool on Ethereum designed for extremely efficient stablecoin trading",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/curve-dex",
+      "importance": 5,
+      "importanceReason": "스테이블코인 유동성과 crvUSD, 수많은 DeFi 통합의 근간이 되는 핵심 DEX다. 이더리움 DeFi 전반에 넓고 오래 지속되는 영향을 미친다."
+    },
+    {
+      "id": "01a26798-57d2-75f9-8c13-12e0dc97cad6",
+      "key": "defillama:defi-saver-asset-management",
+      "name": "Defi Saver Asset Management",
+      "category": "CDP Manager",
+      "developer": null,
+      "websiteUrl": "https://defisaver.com/",
+      "documentationUrl": null,
+      "description": "DeFi Saver is a one-stop management solution for decentralized finance with advanced leverage management tools and unique automated management features.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/defi-saver-asset-management",
+      "importance": 3,
+      "importanceReason": "CDP 및 레버리지 포지션 관리에 유용한 검증된 도구지만, 사용자가 해당 상품을 쓸 때만 직접적 영향이 있다. 실용적인 배경 지식 수준이다."
+    },
+    {
+      "id": "01a26798-57e5-7309-baaf-5e9ab6831028",
+      "key": "defillama:derive-v3-options",
+      "name": "Derive V3 Options",
+      "category": "Options",
+      "developer": null,
+      "websiteUrl": "https://app.derive.xyz/",
+      "documentationUrl": null,
+      "description": "Options on Derive v3, a zkVM exchange settling on Ethereum.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/derive-v3-options",
+      "importance": 3,
+      "importanceReason": "zkVM 기반 옵션 거래소로 파생상품 트랙에서 주목할 만하지만, 옵션 자체가 니치 카테고리라 영향 범위가 제한적이다."
+    },
+    {
+      "id": "01a26798-57bb-772f-b178-2fb4a11b239c",
+      "key": "defillama:eigencloud",
+      "name": "EigenCloud",
+      "category": "Restaking",
+      "developer": null,
+      "websiteUrl": "https://www.eigencloud.xyz/",
+      "documentationUrl": null,
+      "description": "Eigen Labs is an AI research lab building tools for human and agent coordination that preserve and maximize individual agency in the PostAGI era",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/eigencloud",
+      "importance": 4,
+      "importanceReason": "EigenLayer로 이더리움 리스테이킹 서비스를 이끈 Eigen Labs의 확장 프로젝트로, 검증 가능한 인프라와 AI 에이전트 방향은 생태계 전반에 큰 파장을 줄 수 있다. 다만 EigenCloud 자체의 확산은 아직 검증 중이다."
+    },
+    {
+      "id": "01a26798-57fb-718e-8dad-d669b92f4611",
+      "key": "defillama:ember",
+      "name": "Ember",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://ember.so/",
+      "documentationUrl": null,
+      "description": "Ember originates and issues tokenized investment products, bringing funds, strategies, and real-world assets onchain.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ember",
+      "importance": 2,
+      "importanceReason": "RWA 토큰화는 성장하는 카테고리지만 Ember 자체는 인지도와 검증된 규모가 작다. 추적 가치는 있으나 실무 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-57ff-76f5-8bc1-bbe0ad948c0a",
+      "key": "defillama:enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://enzyme.finance/",
+      "documentationUrl": null,
+      "description": "Fast & cost-effective way to build, scale and monetize investment strategies.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/enzyme-finance",
+      "importance": 3,
+      "importanceReason": "Enzyme는 온체인 자산운용·펀드 관리 분야에서 오래된 검증된 프로토콜이지만, 주로 전문 운용자 대상의 틈새 영역이라 생태계 전반의 긴급성은 낮다."
+    },
+    {
+      "id": "01a26798-57b6-71e8-b57e-eb5db3302754",
+      "key": "defillama:ethena-usde",
+      "name": "Ethena USDe",
+      "category": "Basis Trading",
+      "developer": null,
+      "websiteUrl": "https://www.app.ethena.fi/join/3y20d",
+      "documentationUrl": null,
+      "description": "Ethena is a synthetic dollar protocol built on Ethereum",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ethena-usde",
+      "importance": 5,
+      "importanceReason": "Ethena의 USDe는 이더리움 기반 대표 합성 달러로 TVL과 수익 구조(기초거래) 면에서 DeFi 전반에 미치는 영향이 매우 크고, 스테이블코인 트렌드를 이해하는 데 필수적이다."
+    },
+    {
+      "id": "01a26798-57bb-772f-b178-31c9ce3e3752",
+      "key": "defillama:ether.fi-stake",
+      "name": "ether.fi Stake",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.ether.fi/",
+      "documentationUrl": null,
+      "description": "Decentralized and non-custodial Ethereum staking protocol.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ether.fi-stake",
+      "importance": 4,
+      "importanceReason": "ether.fi는 이더리움 스테이킹·리스테이킹 유동성 시장에서 상위권 규모를 차지하는 주요 프로토콜로, ETH 보유자에게 실질적인 활용도가 높다."
+    },
+    {
+      "id": "01a26798-5817-72c4-89f0-d0df3cc56a63",
+      "key": "defillama:euler-v2",
+      "name": "Euler V2",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://www.euler.finance/",
+      "documentationUrl": null,
+      "description": "Euler revolutionizes DeFi by letting any asset become collateral for a lending market. Lenders and borrowers get market leading risk-adjusted rates. Builders can create and manage markets exactly how they want them, with institutional-grade security.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/euler-v2",
+      "importance": 4,
+      "importanceReason": "Euler V2는 해킹 이후 재출시해 모듈형 렌딩 마켓 구조로 다시 성장한 주요 대출 프로토콜로, 이더리움 DeFi 렌딩 지형에서 의미가 크다."
+    },
+    {
+      "id": "01a26798-57c1-739a-bad4-55dfe7b7247e",
+      "key": "defillama:falcon-finance",
+      "name": "Falcon Finance",
+      "category": "Basis Trading",
+      "developer": null,
+      "websiteUrl": "https://app.falcon.finance/",
+      "documentationUrl": null,
+      "description": "Falcon issues USDf, a synthetic dollar minted against stablecoin and crypto collateral and backed by delta-neutral funding-rate and basis strategies.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/falcon-finance",
+      "importance": 3,
+      "importanceReason": "Falcon의 USDf는 Ethena류 델타중립 합성 달러 트렌드를 따라가는 프로젝트로, 성장 중이지만 아직 검증 기간이 짧아 확실성이 부족하다."
+    },
+    {
+      "id": "01a26798-580d-7228-9518-51e0cb1e6957",
+      "key": "defillama:fira",
+      "name": "Fira",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://www.fira.money/",
+      "documentationUrl": null,
+      "description": "Fixed-rate lending and borrowing, onchain. Lock rates. Sell yield. Exit anytime.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/fira",
+      "importance": 2,
+      "importanceReason": "Fira는 고정금리 렌딩이라는 틈새 분야의 신규 프로젝트로, 검증된 실적이나 생태계 파급력에 대한 정보가 부족하다."
+    },
+    {
+      "id": "01a26798-57d5-760e-9434-07a25ac3714d",
+      "key": "defillama:fluid-lending",
+      "name": "Fluid Lending",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://www.fluid.io/",
+      "documentationUrl": null,
+      "description": "An ever-evolving DeFi protocol and financial system of the future by Instadapp",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/fluid-lending",
+      "importance": 4,
+      "importanceReason": "Instadapp의 Fluid는 높은 TVL을 기록하며 이더리움 렌딩 시장에서 빠르게 주요 플레이어로 자리 잡은 프로토콜이다."
+    },
+    {
+      "id": "01a26798-5806-732d-afdc-324ab288ba56",
+      "key": "defillama:flux-finance",
+      "name": "Flux Finance",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://fluxfinance.com/",
+      "documentationUrl": null,
+      "description": "Flux Finance is a decentralized lending platform supporting permissioned assets",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/flux-finance",
+      "importance": 3,
+      "importanceReason": "Flux Finance는 Ondo 계열의 퍼미션드 자산 대출 플랫폼으로 RWA와 DeFi의 접점을 보여주는 사례지만, 이용 대상이 제한적이다."
+    },
+    {
+      "id": "01a26798-5801-71d8-8d27-6aa13f7266d2",
+      "key": "defillama:frankencoin",
+      "name": "Frankencoin",
+      "category": "CDP",
+      "developer": null,
+      "websiteUrl": "https://frankencoin.com/",
+      "documentationUrl": null,
+      "description": "Frankencoin is a collateralized, oracle-free stablecoin that tracks the value of the Swiss franc.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/frankencoin",
+      "importance": 2,
+      "importanceReason": "Frankencoin은 스위스 프랑 추적 오라클리스 스테이블코인으로 흥미로운 설계이나 규모와 영향력이 작은 틈새 프로젝트다."
+    },
+    {
+      "id": "01a26798-57e4-716d-b5ec-7a60a3522ee9",
+      "key": "defillama:fraxtal",
+      "name": "Fraxtal",
+      "category": "Chain",
+      "developer": null,
+      "websiteUrl": "https://frax.com/",
+      "documentationUrl": null,
+      "description": "Fraxtal, launched by Frax finance, is an L2 ETH scaling solution featuring a modular rollup design on the OP stack. It uses frxETH for gas, adds Blockspace Incentives (FLOX) for rewarding engagement, and offers a veFXS contract for cross-chain staking",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/fraxtal",
+      "importance": 3,
+      "importanceReason": "Fraxtal은 Frax가 OP Stack으로 구축한 L2로, frxETH 연계 등 Frax 생태계 통합이 특징이지만 L2 경쟁에서 아직 중견 규모다."
+    },
+    {
+      "id": "01a26798-57f2-75da-9746-8165deace0dd",
+      "key": "defillama:frax-usd",
+      "name": "Frax USD",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://frax.com/",
+      "documentationUrl": null,
+      "description": "Frax USD (frxUSD) is a fully collateralized stablecoin issued by Frax Finance, combining off-chain custodians holding cash-equivalent reserves with on-chain minting and redemption mechanisms",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/frax-usd",
+      "importance": 4,
+      "importanceReason": "Frax는 이더리움 대표 스테이블코인 발행사 중 하나로, frxUSD는 오프체인 준비금과 온체인 발행을 결합한 주요 스테이블코인이다. 다만 신규 발행물이라 USDT/USDC급 즉시성은 아니다."
+    },
+    {
+      "id": "01a26798-5818-7098-b05e-547bb48222a8",
+      "key": "defillama:fx-protocol",
+      "name": "fx Protocol",
+      "category": "Dual-Token Stablecoin",
+      "developer": null,
+      "websiteUrl": "https://fx.aladdin.club/",
+      "documentationUrl": null,
+      "description": "f(x) Protocol is a decentralized on-chain trading platform that enables stress-free leverage on ETH and WBTC while delivering the highest organic & sustainable yield on stablecoins. By utilizing an innovative mechanism, we offer up to 7X long or short exposure with minimum liquidation risk & funding costs. To fuel the leverage positions, the protocol mints fxUSD, a scalable & decentralized stablecoin with a strong peg to the dollar and backed by wstETH and WBTC.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/fx-protocol",
+      "importance": 3,
+      "importanceReason": "ETH/WBTC 저청산 레버리지와 fxUSD 발행이라 독특한 메커니즘을 가진 흥미로운 DeFi 프로토콜이지만, 규모와 채택도가 제한적이다."
+    },
+    {
+      "id": "01a26798-5815-77de-9663-8be1e4c227cb",
+      "key": "defillama:galaxy-curation",
+      "name": "Galaxy Curation",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://www.galaxy.com/",
+      "documentationUrl": null,
+      "description": "Galaxy is a global leader in digital assets and data center infrastructure, delivering solutions that accelerate progress in finance and artificial intelligence.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/galaxy-curation",
+      "importance": 3,
+      "importanceReason": "Galaxy는 디지털 자산 업계 최대 기관 중 하나로 볼트 큐레이션 참여 자체가 신뢰성 신호가 된다. 그러나 큐레이터 역할 자체는 배경 지식 수준이다."
+    },
+    {
+      "id": "01a26798-581e-70ca-a8b2-1f8c594c3d0e",
+      "key": "defillama:gami-labs",
+      "name": "Gami Labs",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://gamilabs.io/",
+      "documentationUrl": null,
+      "description": "Gami provides on-chain asset management infrastructure with active curation & dynamic risk management.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/gami-labs",
+      "importance": 2,
+      "importanceReason": "온체인 자산관리 큐레이션 인프라를 표방하지만 인지도와 실무 영향이 작은 틈새 참여자다."
+    },
+    {
+      "id": "01a26798-57dd-7798-9e04-c3c66229a02b",
+      "key": "defillama:gauntlet",
+      "name": "Gauntlet",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://www.gauntlet.xyz/",
+      "documentationUrl": null,
+      "description": "Our vaults provide risk-adjusted DeFi yields for institutional capital at scale. These strategies are optimized by our automated risk platform— designed by the most vigilant, quantitative minds in crypto.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/gauntlet",
+      "importance": 4,
+      "importanceReason": "Gauntlet은 Aave, Morpho 등 주요 DeFi의 리스크 관리와 볼트 큐레이션을 담당하는 업계 표준적 존재로, 예금자와 프로토콜 모두에 직접 영향을 준다."
+    },
+    {
+      "id": "01a26798-57cc-72fe-9965-2f8e33e5c77a",
+      "key": "defillama:grove-finance",
+      "name": "Grove Finance",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://data.grove.finance/",
+      "documentationUrl": null,
+      "description": "Grove is a capital allocation protocol within the Sky (formerly MakerDAO) ecosystem, launched June 2025. It deploys capital into tokenized RWA assets, Aave lending, Morpho vaults, and Curve LP positions across Ethereum, Base, Avalanche, and Plume",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/grove-finance",
+      "importance": 4,
+      "importanceReason": "Sky(구 MakerDAO) 생태계의 대규모 자본 배분 프로토콜로 RWA, Aave, Morpho 등 이더리움 핵심 DeFi에 자금을 공급하며 파급력이 크다."
+    },
+    {
+      "id": "01a26798-5808-744e-90a0-ceab2e543ead",
+      "key": "defillama:grvt-bridge",
+      "name": "Grvt Bridge",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://grvt.io/",
+      "documentationUrl": null,
+      "description": "Grvt is the preeminent DEX for onchain financial privacy that is powered by zero-knowledge technology, ensuring private, trustless, scalable and secure infrastructure",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/grvt-bridge",
+      "importance": 2,
+      "importanceReason": "Grvt 거래소 전용 브리지로, 특정 플랫폼 이용자 외에는 실무 영향이 제한적인 틈새 인프라다."
+    },
+    {
+      "id": "01a26798-57e7-70ed-b1e4-bb89711b9585",
+      "key": "defillama:huma",
+      "name": "Huma",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://app.huma.finance/",
+      "documentationUrl": null,
+      "description": "Permissionless DeFi yield, powered by real-world payment flows.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/huma",
+      "importance": 3,
+      "importanceReason": "실제 결제 현금흐름 기반 RWA/PayFi 수익을 제공하는 주목할 만한 프로토콜이지만, 이더리움 생태계 전체에 미치는 영향은 아직 중간 규모다."
+    },
+    {
+      "id": "01a26798-5808-744e-90a0-d04d5e92a5a6",
+      "key": "defillama:hyperithm",
+      "name": "Hyperithm",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://www.hyperithm.com/",
+      "documentationUrl": null,
+      "description": "Hyperithm is a premier digital asset manager based in Tokyo and Seoul, active in quant trading and venture investments.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/hyperithm",
+      "importance": 2,
+      "importanceReason": "도쿄·서울 기반 자산운용사의 큐레이터 참여로, 지역적·틈새적 역할이라 생태계 팔로워에게 실무 영향이 작다."
+    },
+    {
+      "id": "01a26798-5824-74d6-855a-c7d394df5fbf",
+      "key": "defillama:hyperlane",
+      "name": "Hyperlane",
+      "category": "Cross Chain Bridge",
+      "developer": null,
+      "websiteUrl": "https://www.hyperlane.xyz/",
+      "documentationUrl": null,
+      "description": "Open interoperability across 150+ chains | Bridge + issue tokens + build interchain apps.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/hyperlane",
+      "importance": 4,
+      "importanceReason": "150+ 체인을 잇는 주요 인터옵 레이어로, 이더리움과 롤업 생태계의 크로스체인 인프라에서 폭넓게 활용되고 있다."
+    },
+    {
+      "id": "01a26798-5823-7789-9a6e-f03b33fdc1f5",
+      "key": "defillama:idex-v1",
+      "name": "IDEX V1",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "The fastest, most secure decentralized exchange.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/idex-v1",
+      "importance": 2,
+      "importanceReason": "IDEX는 과거에 주목받았던 하이브리드 DEX이지만 현재 이더리움 DEX 시장에서 영향력이 크게 줄었고, V1은 구버전이라 실무적 중요성이 낮다."
+    },
+    {
+      "id": "01a26798-57fd-7385-aa08-bdd4e8c066fc",
+      "key": "defillama:infinifi",
+      "name": "infiniFi",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://infinifi.xyz/",
+      "documentationUrl": null,
+      "description": "infiniFi is building the future of decentralized finance by recreating modern banking infrastructure—on-chain. By merging liquid and illiquid assets into a capital-efficient system with transparent fractional reserves, infiniFi delivers superior yields to depositors without increasing systemic risk. Founded in 2024, infiniFi is backed by top Web3 investors and is integrated with major protocols like AAVE, Pendle, and Ethena.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/infinifi",
+      "importance": 2,
+      "importanceReason": "2024년 설립된 신생 수익 프로토콜로 부분지준 은행 모델이라는 흥미로운 접근이지만, 아직 검증과 생태계 파급력이 제한적이다."
+    },
+    {
+      "id": "01a26798-580f-756b-bbff-5d20ac3af674",
+      "key": "defillama:ink-bridge",
+      "name": "Ink Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://inkonchain.com/bridge",
+      "documentationUrl": null,
+      "description": "Bridge for Ink chain by Kraken",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ink-bridge",
+      "importance": 2,
+      "importanceReason": "크라켄의 L2인 Ink 전용 카노니컬 브리지로, 해당 체인 이용자에게는 필요하지만 이더리움 생태계 전체 관점에서는 틈새 인프라다."
+    },
+    {
+      "id": "01a26798-5827-712f-bf85-c31b01c19bce",
+      "key": "defillama:ipor-fusion",
+      "name": "IPOR Fusion",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://app.ipor.io/fusion",
+      "documentationUrl": null,
+      "description": "Fusion (by IPOR) is a meta DeFi aggregation, execution & intelligence engine that introduces a unified liquidity framework for on-chain asset management. Fusion combines various aggregation and routing protocols into a single smart contract layer, automating asset management and maximizing returns across yield sources. Imagine intelligence-driven execution for looping, carry trades, arbitrage, leveraged farming, and passive lending at your fingertips",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ipor-fusion",
+      "importance": 2,
+      "importanceReason": "온체인 자산 배분과 수익 자동화라는 흥미로운 방향이지만 아직 사용층이 좁고 생태계 전반의 필수 지식이라 보기 어렵다."
+    },
+    {
+      "id": "01a26798-57d0-709b-970a-d0baf0614150",
+      "key": "defillama:kelp",
+      "name": "Kelp",
+      "category": "Liquid Restaking",
+      "developer": null,
+      "websiteUrl": "https://kerneldao.com/kelp/restake/",
+      "documentationUrl": null,
+      "description": "Kelp is the second largest liquid restaking protocol with ~$2B+ in TVL. Its liquid restaked token, rsETH, is live across 10+ major L2s and 40+ DeFi platforms, allowing users to restake while maintaining full liquidity.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/kelp",
+      "importance": 4,
+      "importanceReason": "리스테이킹은 이더리움의 핵심 서사 중 하나이며, Kelp는 약 20억 달러 TVL의 2위 유동성 리스테이킹 프로토콜로 rsETH가 주요 L2와 DeFi에 광범위하게 배포되어 있다."
+    },
+    {
+      "id": "01a26798-57e1-776f-908c-53d9fba954f3",
+      "key": "defillama:kpk",
+      "name": "KPK",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://kpk.io/",
+      "documentationUrl": null,
+      "description": "KPK is a noncustodial onchain asset manager for DAOs, institutions and capital allocators, actively managing capital across DeFi since 2020. Over $7.9bn deployed onchain.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/kpk",
+      "importance": 2,
+      "importanceReason": "큐레이터라는 신흥 카테고리에서 규모 있는 운용사이지만, 주로 기관·DAO 대상 서비스라 일반 생태계 팔로워의 실무 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-57e6-720f-945a-baac29593eeb",
+      "key": "defillama:lagoon",
+      "name": "Lagoon",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://lagoon.finance/",
+      "documentationUrl": null,
+      "description": "LAGOON provides open, general-purpose, secure vault infrastructure to build and scale on-chain yield products. Powered by the ERC-7540 standard, curators manage deposits and withdrawals asynchronously, while users can join any public vault to start earning on their assets.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/lagoon",
+      "importance": 2,
+      "importanceReason": "ERC-7540 기반 볼트 인프라는 주목할 방향이지만 Lagoon 자체는 상대적으로 작은 플레이어로, 지금 당장 모두가 알아야 할 수준은 아니다."
+    },
+    {
+      "id": "01a26798-57b3-7299-b64d-2958372b0463",
+      "key": "defillama:layerzero-v2",
+      "name": "LayerZero V2",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://layerzero.network/",
+      "documentationUrl": null,
+      "description": "LayerZero is a technology that enables applications to move data across blockchains, uniquely supporting censorship-resistant messages and permissionless development through immutable smart contracts.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/layerzero-v2",
+      "importance": 4,
+      "importanceReason": "LayerZero V2는 이더리움을 포함한 주요 체인에서 가장 널리 쓰이는 크로스체인 메시징 인프라 중 하나로, 브리지·오라클 의존 구조를 이해하는 데 중요하다."
+    },
+    {
+      "id": "01a26798-57a4-752e-9db1-f8b72a596f62",
+      "key": "defillama:lido-liquid-staking",
+      "name": "Lido Liquid Staking",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://lido.fi/",
+      "documentationUrl": null,
+      "description": "Liquid staking for Ethereum and Polygon. Daily staking rewards, no lock ups.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/lido-liquid-staking",
+      "importance": 5,
+      "importanceReason": "Lido는 이더리움 최대 유동성 스테이킹 프로토콜로 stETH가 DeFi 전반의 기축 자산처럼 작동하며, 스테이킹 구조와 집중도 논의까지 생태계 전반에 광범위한 영향을 미친다."
+    },
+    {
+      "id": "01a26798-57cd-761f-adc6-1b8041f58a58",
+      "key": "defillama:lighter-bridge",
+      "name": "Lighter Bridge",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://app.lighter.xyz/",
+      "documentationUrl": null,
+      "description": "Lighter is a decentralized trading platform that is designed to deliver unmatched security and scale. Lighter provides verifiable matching and liquidations, while operating at the best-in-class traditional exchange level performances.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/lighter-bridge",
+      "importance": 2,
+      "importanceReason": "Lighter는 성장하는 퍼페추얼 DEX이지만 이 항목은 단순 입출금 브리지로, 트레이딩 플랫폼 자체를 따로 팔로우하지 않는다면 실무 영향이 작다."
+    },
+    {
+      "id": "01a26798-580c-7489-a9bd-766f73aa733a",
+      "key": "defillama:linea-bridge",
+      "name": "Linea Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://bridge.linea.build/",
+      "documentationUrl": null,
+      "description": "The main bridge, on a technical level, in Linea is the Canonical Message Bridge. This is the underlying set of smart contracts which keep track of receiving requests to move tokens to the other layer, and of sending the message that those tokens should be transferred.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/linea-bridge",
+      "importance": 4,
+      "importanceReason": "Linea는 주요 이더리움 L2 중 하나이며, 커니컬 브리지는 L1-L2 자산 이동의 핵심 인프라라서 L2 생태계를 따라가는 사람에게 꼭 알아둘 만하다. 다만 특정 L2 이용자에게 국한되어 긴급성은 다소 떨어진다."
+    },
+    {
+      "id": "01a26798-57d1-76e1-9467-75c6ded7e4f0",
+      "key": "defillama:liquid-collective",
+      "name": "Liquid Collective",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://liquidcollective.io/",
+      "documentationUrl": null,
+      "description": "Liquid Collective is a non-custodial staking protocol launched on Ethereum. Liquid Collective is built and run by a collective of leading web3 teams. The protocol was initially launched in 2023.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/liquid-collective",
+      "importance": 3,
+      "importanceReason": "기관 중심의 논커스터디얼 리퀴드 스테이킹 프로토콜로 이더리움 스테이킹 생태계의 배경 지식으로 유용하다. 다만 Lido 등 대형 프로토콜 대비 규모와 영향력이 제한적이다."
+    },
+    {
+      "id": "01a26798-57ef-73bd-bec5-14ac868d8d1a",
+      "key": "defillama:liquity-v1",
+      "name": "Liquity V1",
+      "category": "CDP",
+      "developer": null,
+      "websiteUrl": "https://www.liquity.org/",
+      "documentationUrl": null,
+      "description": "Liquity V1 is a decentralized and immutable borrowing protocol that allows you to draw 0% interest loans against Ether used as collateral.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/liquity-v1",
+      "importance": 4,
+      "importanceReason": "불변 컨트랙트로 0% 금리 ETH 대출을 제공하는 대표적인 탈중앙화 CDP 프로토콜로, DeFi 생태계에서 오랫동안 큰 TVL을 유지해왔다. V2 출시 이후 구버전이라는 점에서 최신성은 조금 떨어진다."
+    },
+    {
+      "id": "01a26798-580b-7282-a709-b6c0fe8d82dd",
+      "key": "defillama:lombard-vaults",
+      "name": "Lombard Vaults",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://www.lombard.finance/app/stake/?referrer=ssybnl",
+      "documentationUrl": null,
+      "description": "Lombard’s Bitcoin Earn is an automated yield product that generates Bitcoin-on-Bitcoin returns for depositors. Instead of routing capital into a single strategy or a single manager spreading their focus across multiple strategies, it distributes exposure across a set of sub-vaults dedicated to independent managers, each operating in a specific niche of the yield market. Each sub-vault operates in isolation, with its own logic, risk profile, and return drivers",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/lombard-vaults",
+      "importance": 2,
+      "importanceReason": "비트코인 예치금에 대한 자동 수익 상품으로, 틈새적인 BTCfi 수익 전략에 해당한다. 이더리움 생태계 전반에 미치는 실무 영향은 작다."
+    },
+    {
+      "id": "01a26798-57da-73f2-824b-e27fe716d0a0",
+      "key": "defillama:m0",
+      "name": "M0",
+      "category": "Stablecoin Issuer",
+      "developer": null,
+      "websiteUrl": "https://www.m0.org/",
+      "documentationUrl": null,
+      "description": "M0 is the modular stablecoin infrastructure. Build a stablecoin around your business, with the freedom to choose your regulated issuer and the option to change later",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/m0",
+      "importance": 3,
+      "importanceReason": "모듈형 스테이블코인 인프라로 여러 발행사(예: USDtb 등)의 기반이 되며 스테이블코인 트렌드를 이해하는 데 유용하다. 다만 아직 대중적 인지도와 직접 실행 가능성은 중간 수준이다."
+    },
+    {
+      "id": "01a26798-5810-704e-8b3c-0da54a6f67eb",
+      "key": "defillama:makina",
+      "name": "Makina",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://app.makina.finance/",
+      "documentationUrl": null,
+      "description": "Makina is DeFi execution infrastructure for onchain asset managers. Operators deploy strategies as Machines, vaults that allocate capital across protocols and chains through Calibers, with built-in accounting, risk controls and cross-chain execution.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/makina",
+      "importance": 2,
+      "importanceReason": "온체인 자산운용사를 위한 신규 실행 인프라로, 온체인 볼트/할당자라는 틈새 카테고리에 속한다. 검증된 실적과 생태계 파급력이 아직 크지 않다."
+    },
+    {
+      "id": "01a26798-57dc-74fb-8a04-4832a5494cb3",
+      "key": "defillama:mantle-bridge",
+      "name": "Mantle Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://app.mantle.xyz/bridge",
+      "documentationUrl": null,
+      "description": "Mantle Network is a Layer-2 (L2) scalability solution built on Ethereum which is the Layer-1 (L1).",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/mantle-bridge",
+      "importance": 4,
+      "importanceReason": "Mantle은 대형 이더리움 L2 중 하나이며 커니컬 브리지는 해당 L2 자산 이동의 기본 인프라다. L2 생태계 팔로워에게 의미 있지만 특정 L2 이용자 중심이라 긴급성은 제한적이다."
+    },
+    {
+      "id": "01a26798-57ca-7108-b1dd-963cdd8176bb",
+      "key": "defillama:maple",
+      "name": "Maple",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://www.maple.finance/",
+      "documentationUrl": null,
+      "description": "Maple Finance is an institutional capital marketplace powered by blockchain technology.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/maple",
+      "importance": 4,
+      "importanceReason": "이더리움 대표 기관 대출·크레딧 마켓으로 TVL과 대출 규모가 꾸준히 커져 렌딩 섹터에서 중요한 위치를 차지한다. 다만 일반 사용자보다 기관 중심이라 범위의 제약은 있다."
+    },
+    {
+      "id": "01a26798-57e3-7057-973f-b690023678de",
+      "key": "defillama:mellow-core",
+      "name": "Mellow Core",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://app.mellow.finance/vaults",
+      "documentationUrl": null,
+      "description": "Core Vaults are Mellow's current vault architecture for institutions, neobanks, fintechs, and asset issuers to launch Earn, treasury, and RWA products under their own brand. Each vault operates under a mandate covering eligible depositors, supported assets, approved venues, and allocation limits, enforced onchain by verifiers alongside multi-asset accounting, asynchronous deposit and redemption queues.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/mellow-core",
+      "importance": 3,
+      "importanceReason": "기관·핀테크 대상 온체인 볼트 인프라로, LRT와 온체인 자산운용 트렌드를 이해하는 데 도움이 되는 배경 지식이다. 주로 B2B 대상이라 일반 생태계 팔로워에게의 직접 영향은 중간 수준이다."
+    },
+    {
+      "id": "01a26798-57d7-738b-80da-aaf50edf6b0d",
+      "key": "defillama:meth-protocol",
+      "name": "mETH Protocol",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.methprotocol.xyz/",
+      "documentationUrl": null,
+      "description": "A permissionless, non-custodial ETH liquid staking protocol deployed on Ethereum L1 and governed by Mantle.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/meth-protocol",
+      "importance": 3,
+      "importanceReason": "Mantle이 거버넌스하는 mETH 리퀴드 스테이킹은 상당한 규모의 스테이킹 옵션이지만, Lido 등 1위 프로토콜 대비 생태계 내 위상은 부차적이다. 스테이킹 옵션 비교 시 알아두면 유용하다."
+    },
+    {
+      "id": "01a26798-57b9-7417-9408-2a3ef5564267",
+      "key": "defillama:morpho-blue",
+      "name": "Morpho Blue",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://app.morpho.org/",
+      "documentationUrl": null,
+      "description": "Morpho Blue is a trustless and efficient lending primitive with permissionless market creation",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/morpho-blue",
+      "importance": 5,
+      "importanceReason": "Morpho Blue는 이더리움 대출의 핵심 프리미티브로 성장해 수많은 볼트와 프로토콜의 기반이 되며, 생태계 전반에 광범위하고 지속적인 영향을 미칩니다."
+    },
+    {
+      "id": "01a26798-5803-7381-9372-050e84f7ac1c",
+      "key": "defillama:near-intents",
+      "name": "NEAR Intents",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://near.com/",
+      "documentationUrl": null,
+      "description": "NEAR Intents are a new type of transaction that allow information, requests, assets, and actions to be exchanged between AI agents, services, and end users",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/near-intents",
+      "importance": 2,
+      "importanceReason": "NEAR 중심의 AI 에이전트 인텐트 기능으로 이더리움 팔로워에게는 교차체인 유틸리티 정도의 틈새 관심사입니다."
+    },
+    {
+      "id": "01a26798-57f8-7146-aee4-b91384819ed9",
+      "key": "defillama:nexus-mutual-insurance",
+      "name": "Nexus Mutual Insurance",
+      "category": "Insurance",
+      "developer": null,
+      "websiteUrl": "https://nexusmutual.io/",
+      "documentationUrl": null,
+      "description": "Nexus Mutual offers decentralized cover against smart contract failure.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/nexus-mutual-insurance",
+      "importance": 4,
+      "importanceReason": "스마트 컨트랙트 리스크 커버의 대표주자로 DeFi 리스크 관리에서 오랜 기간 의미 있는 역할을 해왔으나, 즉각적·보편적 실행 사안은 아닙니다."
+    },
+    {
+      "id": "01a26798-5825-706a-8801-c89cd7bdc33d",
+      "key": "defillama:nodedao",
+      "name": "NodeDAO",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Experience the ease of staking on Ethereum 2.0 through NodeDAO's liquid staking service.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/nodedao",
+      "importance": 2,
+      "importanceReason": "Lido, Rocket Pool 등에 비해 규모와 인지도가 작은 리퀴드 스테이킹 서비스로 실무 영향이 제한적입니다."
+    },
+    {
+      "id": "01a26798-57de-701d-9d0d-05ebc04c9f87",
+      "key": "defillama:nonce-capital",
+      "name": "Nonce Capital",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://nonce-capital.xyz/",
+      "documentationUrl": null,
+      "description": "DeFi risk curator that manages asset allocation and strategies for third-party vaults, including ether.fi Liquid vaults and Midas tokenized funds.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/nonce-capital",
+      "importance": 2,
+      "importanceReason": "특정 볼트(ether.fi, Midas)의 자산 배분을 맡는 틈새 큐레이터로, 해당 상품 이용자가 아니면 영향이 작습니다."
+    },
+    {
+      "id": "01a26798-5818-7098-b05e-52eaab449773",
+      "key": "defillama:noon",
+      "name": "Noon",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://app.noon.capital/",
+      "documentationUrl": null,
+      "description": "Noon is a yield optimization protocol that generates delta-neutral returns, maximizes governance token utility, and ensures fair, sustainable value distribution",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/noon",
+      "importance": 2,
+      "importanceReason": "델타 중립 수익을 표방하는 수많은 이자 최적화 프로토콜 중 하나로 검증된 영향력이 아직 크지 않습니다."
+    },
+    {
+      "id": "01a26798-57c2-77a9-8ad8-d5f56dcb0da2",
+      "key": "defillama:obol",
+      "name": "Obol",
+      "category": "Staking Pool",
+      "developer": null,
+      "websiteUrl": "https://obol.org/",
+      "documentationUrl": null,
+      "description": "The Obol Collective is the largest Decentralized Operator Ecosystem. Powered by Obol Distributed Validators, the end game of Ethereum staking.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/obol",
+      "importance": 4,
+      "importanceReason": "분산 검증자(DV)는 이더리움 스테이킹 탈중앙화의 핵심 인프라로 의미가 크지만, 일반 사용자의 즉각적 실행 사안이라기보다 인프라적 과제입니다."
+    },
+    {
+      "id": "01a26798-57c8-7627-bbac-697424aeba4d",
+      "key": "defillama:optimism-bridge",
+      "name": "Optimism Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://app.optimism.io/bridge/deposit",
+      "documentationUrl": null,
+      "description": "Bridge between Optimism and Ethereum",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/optimism-bridge",
+      "importance": 4,
+      "importanceReason": "Optimism과 이더리움 간 자산 이동의 표준(canonical) 브리지로 L2 사용자라면 반드시 알아야 하는 기본 도구입니다."
+    },
+    {
+      "id": "01a26798-5823-7789-9a6e-f789a2f27550",
+      "key": "defillama:origami-finance",
+      "name": "Origami Finance",
+      "category": "Leveraged Farming",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Origami is a first-in-class automated leverage protocol launching on Ethereum and 🐻",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/origami-finance",
+      "importance": 2,
+      "importanceReason": "레버리지 파밍이라는 틈새 분야의 소규모 프로토콜로, 이더리움 생태계 전체에 미치는 영향이 제한적입니다."
+    },
+    {
+      "id": "01a26798-5814-727e-8e1d-21ae49a29cd2",
+      "key": "defillama:origin-ether",
+      "name": "Origin Ether",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://www.originprotocol.com/oeth",
+      "documentationUrl": null,
+      "description": "Origin Ether (OETH) is a yield-bearing ETH liquid staking token. Its yield comes from native ETH staking through validators run by Origin and from an AMO that provides OETH/WETH liquidity on Curve. It is distributed by automatically rebasing holders' balances. Super OETH (superOETHb) is its Base version",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/origin-ether",
+      "importance": 3,
+      "importanceReason": "OETH는 리베이스 방식의 수익형 LST로 LST 시장에서 알아두면 유용한 선택지이지만, 주류 LST 대비 규모와 긴급성은 낮습니다."
+    },
+    {
+      "id": "01a26798-581b-7058-bb62-2255e32a7f3d",
+      "key": "defillama:pancakeswap-amm-v3",
+      "name": "PancakeSwap AMM V3",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://pancakeswap.finance/swap",
+      "documentationUrl": null,
+      "description": "PancakeSwap V3: A More Efficient and User-Friendly DEX on BNB Chain",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/pancakeswap-amm-v3",
+      "importance": 3,
+      "importanceReason": "PancakeSwap은 대형 DEX 브랜드지만 이더리움에서는 Uniswap에 밀린 보조적 포지션이고, 설명도 BNB Chain 중심이라 이더리움 생태계 팔로워에게는 알아두면 좋은 수준이다."
+    },
+    {
+      "id": "01a26798-5827-712f-bf85-c587ad9c8331",
+      "key": "defillama:paradex-bridge",
+      "name": "Paradex Bridge",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://app.paradex.trade/r/defillama",
+      "documentationUrl": null,
+      "description": "Trade perpetuals on a high-performance DEX with deep liquidity, capital efficiency and low fees",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/paradex-bridge",
+      "importance": 2,
+      "importanceReason": "Paradex는 신생 퍼페추얼 DEX로 이더리움 메인 생태계 내 영향력이 제한적이며, 브리지 자체는 해당 플랫폼 이용자에게만 실무적 의미가 있다."
+    },
+    {
+      "id": "01a26798-57d3-77fb-bd89-0969602cf33b",
+      "key": "defillama:pendle-v2",
+      "name": "Pendle V2",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://pendle.finance/",
+      "documentationUrl": null,
+      "description": "Pendle Finance is a protocol that enables the trading of tokenized future yield on an AMM system.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/pendle-v2",
+      "importance": 4,
+      "importanceReason": "Pendle은 이더리움 DeFi에서 수익률 토큰화·거래의 대표 프로토콜로 TVL과 이용자가 꾸준히 크고, 포인트·이자 전략에 실제로 활용 가능하므로 생태계 팔로워가 알아야 할 주요 프로토콜이다."
+    },
+    {
+      "id": "01a26798-5822-7489-8c57-ba0f724e5326",
+      "key": "defillama:piku-finance",
+      "name": "Piku Finance",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://piku.co/",
+      "documentationUrl": null,
+      "description": "Piku Finance is an on-chain yield platform offering USP, a yield-optimized stablecoin, together with institutional-grade Morini Capital vaults focused on market-neutral, foreign exchange arbitrage, carry trade, and basis trade strategies.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/piku-finance",
+      "importance": 2,
+      "importanceReason": "Piku Finance는 틈새 온체인 수익 플랫폼으로 규모와 검증된 실적이 작아 이더리움 생태계 전반에 미치는 영향이 제한적이다."
+    },
+    {
+      "id": "01a26798-57bf-752e-bd31-2c7d74fc7dc5",
+      "key": "defillama:polygon-bridge",
+      "name": "Polygon Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://polygon.technology/",
+      "documentationUrl": null,
+      "description": "Ethereum sidechain",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/polygon-bridge",
+      "importance": 3,
+      "importanceReason": "Polygon PoS는 대규모 사이드체인 생태계로서 이더리움과의 자산 이동 수요가 많아 canonical bridge로서 알아둘 가치가 있지만, 이더리움 자체의 핵심 인프라는 아니다."
+    },
+    {
+      "id": "01a26798-5817-72c4-89f0-d54cfe0297e8",
+      "key": "defillama:polygon-zkevm-bridge",
+      "name": "Polygon zkEVM Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://portal.polygon.technology/bridge",
+      "documentationUrl": null,
+      "description": "Transfer assets between Polygon zkEVM and Ethereum",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/polygon-zkevm-bridge",
+      "importance": 3,
+      "importanceReason": "Polygon zkEVM은 이더리움 zk롤업 계열 L2로서 canonical bridge는 해당 L2 이용자에게 기본 인프라지만, zkEVM의 채택률이 상대적으로 낮아 범위가 제한적이다."
+    },
+    {
+      "id": "01a26798-57c5-7226-b15e-d545a0f30a74",
+      "key": "defillama:portal",
+      "name": "Portal",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://portalbridge.com/",
+      "documentationUrl": null,
+      "description": "A token bridge built on Wormhole.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/portal",
+      "importance": 3,
+      "importanceReason": "Wormhole 기반 Portal은 주요 크로스체인 토큰 브리지로 이더리움 자산 이동에 널리 쓰이는 인프라이지만, 브리지 선택지가 많아 긴급성은 낮다."
+    },
+    {
+      "id": "01a26798-580d-7228-9518-4e45e7d065a6",
+      "key": "defillama:pulsechain-bridge",
+      "name": "PulseChain Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://bridge.pulsechain.com/",
+      "documentationUrl": null,
+      "description": "Bridge between PulseChain and Ethereum",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/pulsechain-bridge",
+      "importance": 2,
+      "importanceReason": "PulseChain은 이더리움 포크 체인으로 생태계 내 위상과 이용 규모가 작고, 이더리움 팔로워에게 실무적 영향이 크지 않다."
+    },
+    {
+      "id": "01a26798-57f3-706a-80bb-47b99d85dd4b",
+      "key": "defillama:railgun",
+      "name": "Railgun",
+      "category": "Privacy",
+      "developer": null,
+      "websiteUrl": "https://railgun.org/",
+      "documentationUrl": null,
+      "description": "RAILGUN secures privacy for DEX trading and lending. Built without any bridge or layer-2, RAILGUN is a smart contract system that gives zk-SNARK privacy to any transaction or smart contract interaction on Ethereum.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/railgun",
+      "importance": 3,
+      "importanceReason": "Railgun은 L2나 브리지 없이 이더리움 자체에서 zk-SNARK 프라이버시를 제공하는 대표적 온체인 프라이버시 프로토콜로, 프라이버시 이슈를 따지는 팔로워에게 유의미한 배경 지식이다."
+    },
+    {
+      "id": "01a26798-57d6-735b-9df4-96afeba38e75",
+      "key": "defillama:re",
+      "name": "Re",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://app.re.xyz/",
+      "documentationUrl": null,
+      "description": "Re is a decentralized reinsurance protocol that bridges real-world insurance risk on-chain. It pools capital through stablecoins, issues tokenized receipt assets (reUSD, reUSDe), and allocates funds into regulated reinsurance contracts. Returns are generated from underwriting premiums and on-chain yield, with transparent reporting of collateral and performance.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/re",
+      "importance": 2,
+      "importanceReason": "Re는 RWA 재보험이라는 틈새 분야의 신규 프로토콜로 규모와 실증 사례가 아직 작아 이더리움 생태계 전반에 미치는 영향이 제한적이다."
+    },
+    {
+      "id": "01a26798-5803-7381-9372-08a273e5c9e6",
+      "key": "defillama:renzo",
+      "name": "Renzo",
+      "category": "Liquid Restaking",
+      "developer": null,
+      "websiteUrl": "https://app.renzoprotocol.com/restake",
+      "documentationUrl": null,
+      "description": "Renzo is an institutional-grade onchain platform for staking, restaking, and capital deployment, offering transparent, secure access to advanced yield strategies through modular products: Reserve Vaults, Staking Suite, and Enterprise Suite.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/renzo",
+      "importance": 4,
+      "importanceReason": "Renzo는 이더리움 리스테이킹(EigenLayer 생태계)의 주요 유동성 리스테이킹 프로토콜로, 리스테이킹 트랙을 따라가는 사람에게 중요한 인프라다. 다만 리스테이킹 수요 변동에 따라 영향력이 달라질 수 있어 4점."
+    },
+    {
+      "id": "01a26798-5812-7505-82b6-8904c00ad48a",
+      "key": "defillama:reserve-protocol",
+      "name": "Reserve Protocol",
+      "category": "Indexes",
+      "developer": null,
+      "websiteUrl": "https://reserve.org/",
+      "documentationUrl": null,
+      "description": "The Reserve Protocol is a platform which enables anyone to create yield-bearing, decentralized, and asset-backed currencies (RTokens). RTokens provide an alternative to inflation-prone currencies, empowering people to maintain their purchasing power over time and across borders",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/reserve-protocol",
+      "importance": 3,
+      "importanceReason": "RToken을 통한 자산 담보형 통화 발행 플랫폼으로 인덱스/합성자산 트렌드를 이해하는 데 유용한 배경 지식이지만, 사용자층이 제한적이고 긴급성은 낮다."
+    },
+    {
+      "id": "01a26798-5811-75fb-9f6f-f6f3e8510a14",
+      "key": "defillama:resupply",
+      "name": "Resupply",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://resupply.fi/",
+      "documentationUrl": null,
+      "description": "A decentralized stablecoin protocol, leveraging the liquidity and stability of lending markets",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/resupply",
+      "importance": 2,
+      "importanceReason": "비교적 신규 스테이블코인 대출 프로토콜로 생태계 내 영향력이 아직 작고, 특정 디파이 커뮤니티(Yearn/Convex 계열) 중심의 틈새 프로젝트다."
+    },
+    {
+      "id": "01a26798-57d4-751f-aec4-d45512a4e5f8",
+      "key": "defillama:robinhood-chain-bridge",
+      "name": "Robinhood Chain Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://robinhood.com/us/en/chain/",
+      "documentationUrl": null,
+      "description": "The canonical bridge for Robinhood Chain.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/robinhood-chain-bridge",
+      "importance": 3,
+      "importanceReason": "Robinhood의 L2 진출 자체는 이더리움 생태계 확장에서 주목할 만한 소식이지만, 항목 자체는 해당 체인 이용자에게만 필요한 단순 브리지 유틸리티다."
+    },
+    {
+      "id": "01a26798-57ed-7299-91de-3e9b61c98c20",
+      "key": "defillama:rockawayx",
+      "name": "RockawayX",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://rockawayx.com/",
+      "documentationUrl": null,
+      "description": "On-chain asset manager. Risk curator on Morpho and other DeFi lending protocols. Market-neutral yield strategies for institutional and HNWI clients - stablecoins, ETH, BTC, SOL",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/rockawayx",
+      "importance": 2,
+      "importanceReason": "Morpho 등의 리스크 큐레이터로 기관 대상 서비스에 가까워, 일반 이더리움 생태계 팔로워에게 실무 영향은 제한적이다."
+    },
+    {
+      "id": "01a26798-57c8-7627-bbac-6f4e91ef2f82",
+      "key": "defillama:rocket-pool",
+      "name": "Rocket Pool",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://rocketpool.net/",
+      "documentationUrl": null,
+      "description": "Rocket Pool is the first truly decentralised Ethereum staking pool. Liquid Staking, Audited SC, and Minimised Penalty Risk. Unlike solo stakers, who are required to put 32 ETH up for deposit to create a new validator, Rocket Pool nodes only need to deposit 16 ETH per validator. This will be coupled with 16 ETH from the staking pool (which stakers deposited in exchange for rETH) to create a new ETH2 validator.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/rocket-pool",
+      "importance": 5,
+      "importanceReason": "Rocket Pool은 이더리움 스테이킹의 탈중앙화 대안으로 가장 널리 알려진 핵심 유동성 스테이킹 프로토콜 중 하나로, 스테이킹 생태계를 따라가는 모든 사람이 알아야 할 인프라다."
+    },
+    {
+      "id": "01a26798-57ee-706c-8d78-887b615941e2",
+      "key": "defillama:saturn",
+      "name": "Saturn",
+      "category": "Stablecoin Wrapper",
+      "developer": null,
+      "websiteUrl": "https://app.saturn.credit/",
+      "documentationUrl": null,
+      "description": "Saturn is a dual-token Bitcoin-backed credit protocol where USDat is a stablecoin backed by tokenized treasuries and sUSDat is a yield-bearing version backed by digital credit exposure.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/saturn",
+      "importance": 2,
+      "importanceReason": "BTC 담보 기반 신용/스테이블코인 프로토콜로 신규성은 있으나 검증된 실적과 생태계 파급력이 아직 부족한 틈새 프로젝트다."
+    },
+    {
+      "id": "01a26798-582a-765e-a9b2-5c633b6f5507",
+      "key": "defillama:scroll-bridge",
+      "name": "Scroll Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://portal.scroll.io/bridge",
+      "documentationUrl": null,
+      "description": "Transfer assets between Scroll and Ethereum",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/scroll-bridge",
+      "importance": 3,
+      "importanceReason": "Scroll은 주요 zkEVM L2 중 하나로, 해당 체인 자산 이동의 기본 인프라인 커녜널 브리지는 Scroll 이용자에게 필수적이지만 생태계 전반의 긴급성은 중간 수준이다."
+    },
+    {
+      "id": "01a26798-57bf-752e-bd31-3052611ec89f",
+      "key": "defillama:sentora-curator",
+      "name": "Sentora Curator",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://sentora.com/",
+      "documentationUrl": null,
+      "description": "Sentora provides the institutional-grade foundation for powering the next generation of DeFi solutions. Sentora's vault platform unlocks access to DeFi through sophisticated strategies, robust risk management, and enterprise-grade security.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/sentora-curator",
+      "importance": 2,
+      "importanceReason": "기관용 볼트 플랫폼과 리스크 관리 서비스로, 큐레이터 시장에서 의미는 있으나 일반 생태계 팔로워에게 즉각적 영향은 작다."
+    },
+    {
+      "id": "01a26798-57f4-700d-ac7a-5e56e9c4be6a",
+      "key": "defillama:shift-defi",
+      "name": "Shift DeFi",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://shiftdefi.com/",
+      "documentationUrl": null,
+      "description": "A non-custodial DeFi platform bringing an institutional approach to portfolio construction, risk management, and on-chain yield",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/shift-defi",
+      "importance": 2,
+      "importanceReason": "기관식 포트폴리오 구성과 온체인 수익을 표방하는 신규 플랫폼으로, 아직 입증된 영향력이나 널리 알려진 실적이 부족하다."
+    },
+    {
+      "id": "01a26798-57b8-763c-9ab7-37eeba005cc8",
+      "key": "defillama:sky-lending",
+      "name": "Sky Lending",
+      "category": "CDP",
+      "developer": null,
+      "websiteUrl": "https://app.sky.money/",
+      "documentationUrl": null,
+      "description": "The USDS stablecoin powers the open Sky ecosystem. It is the upgraded version of DAI, providing new ways for you to have more rewarding crypto experiences.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/sky-lending",
+      "importance": 5,
+      "importanceReason": "Sky(구 MakerDAO)는 이더리움 DeFi의 근간이 되는 CDP 프로토콜이며, USDS는 DAI의 업그레이드판으로 생태계 전반에 걸친 영향력이 큽니다. 스테이블코인 및 DeFi 동향을 따르는 모두에게 필수적인 프로젝트입니다."
+    },
+    {
+      "id": "01a26798-580a-752b-83bf-d04e50dd44c2",
+      "key": "defillama:solvbtc-lsts",
+      "name": "SolvBTC LSTs",
+      "category": "Restaked BTC",
+      "developer": null,
+      "websiteUrl": "https://solv.finance/",
+      "documentationUrl": null,
+      "description": "SolvBTC LSTs, including xSolvBTC and SolvBTC.CORE, let you stake Bitcoin to secure blockchain networks while earning rewards, and 1:1 backed by Bitcoin. Unlike traditional staking, your assets remain liquid, ready to trade, lend, or provide liquidity - maximizing your Bitcoin’s earning potential.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/solvbtc-lsts",
+      "importance": 3,
+      "importanceReason": "이더리움 위에서 BTC를 활용한 리스테이킹/수익 창출이라는 성장 중인 BTCfi 섹터의 주요 수단이지만, 이더리움 코어 인프라 대비 틈새적 관심사입니다. 알아두면 유용한 배경 지식 수준입니다."
+    },
+    {
+      "id": "01a26798-57bc-71ce-adc0-46384cbe9386",
+      "key": "defillama:sparklend",
+      "name": "SparkLend",
+      "category": "Lending",
+      "developer": null,
+      "websiteUrl": "https://spark.finance/",
+      "documentationUrl": null,
+      "description": "SparkLend is a stablecoin lending market. Unlike other lending protocols where rates fluctuate based on utilization or loan size, SparkLend offers governance-defined rates that do not vary based on those factors. This is made possible by Spark’s Liquidity Layer (SLL), which supplies consistent stablecoin liquidity to the protocol",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/sparklend",
+      "importance": 4,
+      "importanceReason": "Sky(메이커) 생태계의 핵심 대출 프로토콜로 대규모 TVL과 거버넌스 기반 금리라는 차별점이 있어 DeFi 동향 추적에 중요합니다. 다만 Sky 자체보다 범위가 좁아 5점에는 미치지 않습니다."
+    },
+    {
+      "id": "01a26798-57b2-73b5-bbd6-e0146e91fb62",
+      "key": "defillama:ssv-network",
+      "name": "SSV Network",
+      "category": "Staking Pool",
+      "developer": null,
+      "websiteUrl": "https://ssv.network/",
+      "documentationUrl": null,
+      "description": "SSV Network enables decentralized Ethereum validation by distributing validator operations across multiple nodes, providing infrastructure for secure and decentralized staking.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ssv-network",
+      "importance": 5,
+      "importanceReason": "SSV는 분산 검증자 기술(DVT)로 이더리움 스테이킹 탈중앙화의 핵심 인프라이며, 대형 스테이킹 서비스들도 활용하고 있습니다. 스테이킹 생태계를 따르는 모든 이에게 필수적입니다."
+    },
+    {
+      "id": "01a26798-57f9-75ab-8c42-e5ad6334b786",
+      "key": "defillama:stader",
+      "name": "Stader",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://staderlabs.com/",
+      "documentationUrl": null,
+      "description": "Stader offers the most convenient & safest way to maximize your returns on staking.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/stader",
+      "importance": 3,
+      "importanceReason": "ETHx를 운영하는 중견 리퀴드 스테이킹 프로토콜로, Lido나 Rocket Pool 대비 규모와 영향력이 작습니다. 스테이킹 옵션을 넓히는 배경 지식으로는 유용합니다."
+    },
+    {
+      "id": "01a26798-57f1-700b-a59e-4e85e1d0e831",
+      "key": "defillama:stake-dao-yield",
+      "name": "Stake DAO Yield",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://stakedao.org/",
+      "documentationUrl": null,
+      "description": "Stake DAO is a non-custodial decentralized protocol enabling users to access optimized yield opportunities in DeFi",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/stake-dao-yield",
+      "importance": 3,
+      "importanceReason": "수익 최적화 및 리퀴드 락커 분야에서 알려진 프로토콜이지만, 이더리움 생태계의 핵심 인프라라기보다는 DeFi 수익 전략의 한 축입니다. 관심 있으면 알아두면 좋은 수준입니다."
+    },
+    {
+      "id": "01a26798-5802-751c-b5bd-311572a2abc7",
+      "key": "defillama:stake.link-liquid",
+      "name": "stake.link liquid",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://stake.link/staking-pools",
+      "documentationUrl": null,
+      "description": "Effortlessly stake your crypto assets with stake.link's easy to use, secure liquid staking protocol.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/stake.link-liquid",
+      "importance": 2,
+      "importanceReason": "stake.link는 주로 Chainlink(LINK) 스테이킹에 특화된 리퀴드 스테이킹으로, 이더리움 자체 생태계 팔로워에게는 실무 영향이 제한적인 틈새 서비스입니다."
+    },
+    {
+      "id": "01a26798-57cc-72fe-9965-316aaa1f33d7",
+      "key": "defillama:stakewise-v3",
+      "name": "StakeWise V3",
+      "category": "Liquid Staking",
+      "developer": null,
+      "websiteUrl": "https://stakewise.io/",
+      "documentationUrl": null,
+      "description": "Stake your ETH and manage your capital flexibly with the principal and yield tokens from StakeWise.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/stakewise-v3",
+      "importance": 3,
+      "importanceReason": "V3의 볼트 구조는 솔로 스테이킹과 리퀴드성을 결합한 의미 있는 혁신이지만, 시장 점유율은 중간 수준입니다. 스테이킹 기술 동향을 따르는 사람에게 유용한 배경 지식입니다."
+    },
+    {
+      "id": "01a26798-57fc-701d-95c4-63d09bada5cb",
+      "key": "defillama:stargate-v2",
+      "name": "Stargate V2",
+      "category": "Cross Chain Bridge",
+      "developer": null,
+      "websiteUrl": "https://stargate.finance/",
+      "documentationUrl": null,
+      "description": "Stargate V2 offers reduced bridging costs, expands chain connectivity, and improves capital efficiency using transaction batching, Hydra, and an AI-driven Planning Module (AIPM).",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/stargate-v2",
+      "importance": 4,
+      "importanceReason": "Stargate는 LayerZero 기반의 대표적인 크로스체인 브리지로, 이더리움과 타 체인 간 자산 이동에 널리 사용됩니다. 브리지 비용·효율 개선은 실무적으로 바로 활용 가능한 정보입니다."
+    },
+    {
+      "id": "01a26798-5807-7782-a4a1-d3f5a58c5b9a",
+      "key": "defillama:starknet-bridge",
+      "name": "Starknet Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://starkgate.starknet.io/",
+      "documentationUrl": null,
+      "description": "Transfer assets between StarkNet and Ethereum",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/starknet-bridge",
+      "importance": 4,
+      "importanceReason": "Starknet은 이더리움의 주요 ZK 롤업 L2이며, 이 공식 브리지는 L2-메인넷 자산 이동의 표준 수단입니다. L2 생태계를 따르는 사람에게 중요하지만, 브리지 자체의 범위는 L2 이용자에 한정됩니다."
+    },
+    {
+      "id": "01a26798-57cb-74fd-a856-0189c966a6fb",
+      "key": "defillama:steakhouse-financial",
+      "name": "Steakhouse Financial",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://www.steakhouse.financial/",
+      "documentationUrl": null,
+      "description": "We build transparent, efficient, and accessible financial primitives to power the next generation of capital markets on public blockchains",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/steakhouse-financial",
+      "importance": 3,
+      "importanceReason": "Sky(MakerDAO) 등 주요 프로토콜의 리스크 큐레이션과 DAO 재무 인프라에서 실질적 역할을 하는 주체라 알아두면 유용하지만, 대부분의 이더리움 팔로워에게는 배경 지식 수준이다."
+    },
+    {
+      "id": "01a26798-582b-70e9-bd45-7fb824c08f98",
+      "key": "defillama:sushiswap-v3",
+      "name": "SushiSwap V3",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://sushi.com/",
+      "documentationUrl": null,
+      "description": "SushiSwap V3: A Uniswap V3 fork",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/sushiswap-v3",
+      "importance": 2,
+      "importanceReason": "Uniswap V3의 포크로서 혁신성이 낮고, 쇠퇴한 Sushi의 현재 위상을 고려하면 이더리움 생태계 팔로워에게 실무적 영향이 제한적이다."
+    },
+    {
+      "id": "01a26798-57e0-70df-87ec-5f510cda5b65",
+      "key": "defillama:symbiotic",
+      "name": "Symbiotic",
+      "category": "Collateral Markets",
+      "developer": null,
+      "websiteUrl": "https://symbiotic.fi/",
+      "documentationUrl": null,
+      "description": "Symbiotic powers collateral markets, where capital is committed to financial obligations and enforced by code. Capital remains productive while committed, removing the tradeoff between being locked and earning. It backs products across credit, insurance, stablecoins, and RWA. Symbiotic powers 80+ vaults, 74,000+ active stakers, and 111 operators, with Chainlink, Nexus Mutual, and Cap Labs live in production. Backed by Paradigm, Pantera, Cyberfund and Coinbase Ventures.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/symbiotic",
+      "importance": 4,
+      "importanceReason": "EigenLayer에 비견되는 이더리움 재스테이킹/담보 시장 인프라로, 80+ 볼트와 수만 명의 스테이커를 확보하며 공유 보안이라는 핵심 주제에서 폭넓고 지속적인 영향을 미친다."
+    },
+    {
+      "id": "01a26798-582a-765e-a9b2-58a4d0ae5447",
+      "key": "defillama:team-finance",
+      "name": "Team Finance",
+      "category": "Token Locker",
+      "developer": null,
+      "websiteUrl": "https://www.team.finance/",
+      "documentationUrl": null,
+      "description": "TeamFinance gives you the toolkit to help create and grow a successful token. Don't spend $1000s when you don't need to, instead leverage our non-custodial smart contracts to mint your own customizable token, lock your team tokens or LP liquidity tokens, setup vesting contracts for your team and investors, and create staking pools with customizable rewards. All within one platform and able to be created in seconds!",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/team-finance",
+      "importance": 2,
+      "importanceReason": "팀 토큰 락업·베스팅 등 발행사 편의 도구 모음으로, 토큰을 발행하는 팀에는 유용하지만 생태계 전반의 영향은 틈새 수준이다."
+    },
+    {
+      "id": "01a26798-57ba-70f2-91de-f47df029e2c5",
+      "key": "defillama:tenet",
+      "name": "TENET",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://tenet.network/",
+      "documentationUrl": null,
+      "description": "TENET previous USDT0 is the technology that brings Tether assets to every supported network.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/tenet",
+      "importance": 3,
+      "importanceReason": "USDT0은 테더의 옴니체인 기술로 스테이블코인 유동성 확산에 의미가 있으나, 프로젝트 명칭과 정체성이 혼란스러워 팔로워가 즉시 파악해야 할 긴급성은 낮다."
+    },
+    {
+      "id": "01a26798-57e7-70ed-b1e4-b557a6920429",
+      "key": "defillama:theo-network-thusd",
+      "name": "Theo Network thUSD",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://app.theo.xyz/",
+      "documentationUrl": null,
+      "description": "thUSD is a yield-bearing stablecoin backed by thBILL (tokenized U.S. Treasury exposure) and a hedged physical-gold carry strategy; yield accrues to holders who stake into sthUSD.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/theo-network-thusd",
+      "importance": 2,
+      "importanceReason": "국채와 금 캐리로 담보된 신규 수익형 스테이블코인으로 RWA 트렌드를 보여주지만, 아직 규모와 검증이 작아 틈새 관심사다."
+    },
+    {
+      "id": "01a26798-57f6-74a6-b701-88e9132bdb9d",
+      "key": "defillama:tori-finance",
+      "name": "Tori Finance",
+      "category": "Basis Trading",
+      "developer": null,
+      "websiteUrl": "https://tori.finance/",
+      "documentationUrl": null,
+      "description": "Tori Finance is a synthetic dollar protocol where trUSD is backed by delta-neutral trading positions and can be staked into strUSD to earn yield from those market-neutral strategies.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/tori-finance",
+      "importance": 2,
+      "importanceReason": "델타 중립 전략 기반 합성 달러는 흥미로운 설계이나 수많은 유사 프로토콜 중 하나로, 생태계 전반에 미치는 영향이 아직 작다."
+    },
+    {
+      "id": "01a26798-57d3-77fb-bd89-04c8fc746566",
+      "key": "defillama:tornado-cash",
+      "name": "Tornado Cash",
+      "category": "Privacy",
+      "developer": null,
+      "websiteUrl": "https://tornadocash.eth.limo/",
+      "documentationUrl": null,
+      "description": "Non-custodial anonymous transactions on Ethereum.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/tornado-cash",
+      "importance": 4,
+      "importanceReason": "이더리움 프라이버시와 규제 논쟁을 상징하는 프로토콜로, OFAC 제재와 미국 법원 판결, 개발자 재판 등 생태계 전체에 광범위하고 오래 지속되는 파장을 일으켰다."
+    },
+    {
+      "id": "01a26798-5812-7505-82b6-848880110591",
+      "key": "defillama:treehouse-protocol",
+      "name": "Treehouse Protocol",
+      "category": "DOR",
+      "developer": null,
+      "websiteUrl": "https://www.treehouse.finance/",
+      "documentationUrl": null,
+      "description": "Treehouse is a decentralized application that introduces Treehouse Assets (tAssets) and Decentralized Offered Rates (DOR), new primitives that enable fixed income products in digital assets.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/treehouse-protocol",
+      "importance": 3,
+      "importanceReason": "tETH와 탈중앙화 금리(DOR)로 이더리움 고정수익·스테이킹 수익 시장을 개척하려는 주목할 만한 프리미티브이지만, 아직 보편적 필수 지식까지는 아니다."
+    },
+    {
+      "id": "01a26798-5814-727e-8e1d-25e26125a072",
+      "key": "defillama:tulipa-capital",
+      "name": "Tulipa Capital",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://www.tulipa.capital/",
+      "documentationUrl": null,
+      "description": "Tulipa Capital is dedicated to revolutionizing the crypto markets with transparency, efficiency, and proven resilience. Our advanced strategies and commitment to innovation empower institutional investors to deploy capital at scale.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/tulipa-capital",
+      "importance": 2,
+      "importanceReason": "기관 대상 리스크 큐레이터로 소개되지만 공개된 실적과 생태계 내 검증된 영향력이 제한적이어서 실무적 가치가 낮다."
+    },
+    {
+      "id": "01a26798-5828-7325-907e-ea44d62a9a1f",
+      "key": "defillama:ultrayield-curator",
+      "name": "UltraYield Curator",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://ultrayield.app/",
+      "documentationUrl": null,
+      "description": "UltraYield, created by leading crypto hedge fund Edge Capital, offers sophisticated yield-generating vaults that make institutional-grade strategies accessible to everyone.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/ultrayield-curator",
+      "importance": 2,
+      "importanceReason": "헤지펀드 출신 수익 볼트 큐레이터로 알려진 바가 적고 검증된 실적이나 생태계 내 영향력이 제한적이다. 틈새 수익 상품 수준이다."
+    },
+    {
+      "id": "01a26798-57fe-733c-9012-478ef4f7e4cb",
+      "key": "defillama:uncx-network-v2",
+      "name": "UNCX Network V2",
+      "category": "Token Locker",
+      "developer": null,
+      "websiteUrl": "https://uncx.network/",
+      "documentationUrl": null,
+      "description": "UNCX Network is a one-stop shop with providing its customers with everything they need to launch and maintain a sustainable and secure protocol. Create your token, secure your LP with our liquidity lockers, vest your supply according to your tokenomics and create farming/staking incentives with customisable rewards.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/uncx-network-v2",
+      "importance": 2,
+      "importanceReason": "토큰 락업·베스팅 등 토큰 론치 인프라로 실용적이지만, 일반 이더리움 팔로워에게는 틈새 도구에 가깝다. 긴급성이나 광범위한 영향은 부족하다."
+    },
+    {
+      "id": "01a26798-5815-77de-9663-843f2dbca489",
+      "key": "defillama:unichain-bridge",
+      "name": "Unichain Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://www.unichain.org/",
+      "documentationUrl": null,
+      "description": "The L2 designed for DeFi. By Uniswap. Built on the Superchain.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/unichain-bridge",
+      "importance": 4,
+      "importanceReason": "유니스왭이 만든 슈퍼체인 기반 L2로 이더리움 생태계의 롤업 확장 흐름에서 주목받는 프로젝트다. 브리지 자체는 기능적 도구라 5점까지는 아니다."
+    },
+    {
+      "id": "01a26798-57ca-7108-b1dd-9a8f15db170a",
+      "key": "defillama:uniswap-v4",
+      "name": "Uniswap V4",
+      "category": "Dexs",
+      "developer": null,
+      "websiteUrl": "https://app.uniswap.org/",
+      "documentationUrl": null,
+      "description": "Uniswap v4 inherits all of the capital efficiency gains of Uniswap v3, but provides flexibility via hooks and gas optimizations across the entire lifecycle",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/uniswap-v4",
+      "importance": 5,
+      "importanceReason": "이더리움 최대 DEX 유니스왭의 핵심 업그레이드로 훅 아키텍처가 DeFi 전반의 설계 방식을 바꾸고 있다. 모든 이더리움 팔로워가 알아야 할 필수 변화다."
+    },
+    {
+      "id": "01a26798-57f2-75da-9746-86f42e75837f",
+      "key": "defillama:unit",
+      "name": "Unit",
+      "category": "Bridge",
+      "developer": null,
+      "websiteUrl": "https://hyperunit.xyz/deposit",
+      "documentationUrl": null,
+      "description": "Unit is the asset tokenization layer on Hyperliquid, enabling seamless deposits and withdrawals.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/unit",
+      "importance": 2,
+      "importanceReason": "Hyperliquid 중심의 자산 토크나이제이션 레이어로, 이더리움 자금 유출입 통로 정도의 역할만 한다. 이더리움 생태계 자체에는 실무 영향이 작다."
+    },
+    {
+      "id": "01a26798-57d8-72d8-a490-7722f8862f93",
+      "key": "defillama:upshift",
+      "name": "Upshift",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://app.upshift.finance/",
+      "documentationUrl": null,
+      "description": "Upshift opens access to transparent yields backed by secure risk controls. Supply, stake and access cross-chain yields.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/upshift",
+      "importance": 2,
+      "importanceReason": "온체인 자본 배분·수익 상품을 제공하지만 인지도와 검증된 규모가 작다. 수익 파밍에 관심 있는 소수에게만 의미 있는 도구다."
+    },
+    {
+      "id": "01a26798-57f8-7146-aee4-bce6cf51ba5c",
+      "key": "defillama:usdd",
+      "name": "USDD",
+      "category": "CDP",
+      "developer": null,
+      "websiteUrl": "https://usdd.io/",
+      "documentationUrl": null,
+      "description": "Decentralized USD (USDD) is a fully decentralized stablecoin pegged to the US dollar through crypto reserves",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/usdd",
+      "importance": 2,
+      "importanceReason": "USDD는 트론 중심으로 성장한 스테이블코인으로 이더리움 생태계 내 사용처와 영향력이 제한적이다. CDP 스테이블코인 참고 사례 정도다."
+    },
+    {
+      "id": "01a26798-5805-76bc-81e4-7b3453ae161e",
+      "key": "defillama:usual-usd0",
+      "name": "Usual USD0",
+      "category": "RWA",
+      "developer": null,
+      "websiteUrl": "https://usual.money/",
+      "documentationUrl": null,
+      "description": "The Usual protocol is a decentralized finance framework centered around USD0, a stablecoin designed as a liquid deposit token. It embodies the principle of redistributing value generated by users through a revenue-based token, USUAL. This approach enables users to access yields while simultaneously gaining exposure to the protocol’s growth and long-term success.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/usual-usd0",
+      "importance": 3,
+      "importanceReason": "RWA 담보 스테이블코인 USD0로 이더리움에서 실제 TVL을 확보한 주목할 만한 프로토콜이지만, USD0++ 디페그 등 변동성 이슈로 확실성이 떨어진다."
+    },
+    {
+      "id": "01a26798-57d7-738b-80da-ae8257f98bca",
+      "key": "defillama:veda",
+      "name": "Veda",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://veda.tech/",
+      "documentationUrl": null,
+      "description": "Veda is the leading DeFi vault platform, enabling crypto applications, asset issuers, and protocols to build consumer-grade cross chain yield products. Veda's technology is powering many of DeFi's largest vault products, including ether.fi Liquid, Lombard DeFi Vault, and Mantle cmETH",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/veda",
+      "importance": 3,
+      "importanceReason": "ether.fi Liquid, Lombard 등 주요 볼트 상품을 뒤에서 지탱하는 인프라로 생태계 파악에 유용하다. 다만 최종 사용자에게 직접 노출되는 이름은 아니어서 4점에는 미치지 못한다."
+    },
+    {
+      "id": "01a26798-5801-71d8-8d27-6402fb11bf69",
+      "key": "defillama:vesper-v1",
+      "name": "Vesper V1",
+      "category": "Yield Aggregator",
+      "developer": null,
+      "websiteUrl": "https://vesper.finance/",
+      "documentationUrl": null,
+      "description": "Vesper is a platform for easy-to-use DeFi products.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/vesper-v1",
+      "importance": 1,
+      "importanceReason": "2021년형 수익 애그리게이터로 현재 활동성이 크게 줄어든 것으로 알려져 있어 시의성이 없다. 따라갈 가치가 낮은 낡은 정보다."
+    },
+    {
+      "id": "01a26798-5825-706a-8801-c45badb4267e",
+      "key": "defillama:waterline",
+      "name": "Waterline",
+      "category": "Risk Curators",
+      "developer": null,
+      "websiteUrl": "https://www.waterline.build/",
+      "documentationUrl": null,
+      "description": "Waterline is a risk curator on Morpho, building onchain vault solutions based on client specifications.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/waterline",
+      "importance": 3,
+      "importanceReason": "Morpho의 볼트 생태계에서 리스크 큐레이터 역할은 대출 리스크 관리에 실질적 영향을 주지만, 개별 큐레이터로서는 알아두면 좋은 수준의 정보다."
+    },
+    {
+      "id": "01a26798-5809-748c-9823-73802dc0bd86",
+      "key": "defillama:wise-token",
+      "name": "Wise Token",
+      "category": "Yield",
+      "developer": null,
+      "websiteUrl": "https://app.wisetoken.com/",
+      "documentationUrl": null,
+      "description": "A stable coin yield protocol, one of several powering WISE: the ETH-backed neutral reserve asset with the largest LP on Uniswap, and a Burn Alliance.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/wise-token",
+      "importance": 2,
+      "importanceReason": "WISE는 생태계 내 인지도와 검증된 실사용 사례가 제한적이고 설명이 홍보성에 가까워 실무 영향이 작다."
+    },
+    {
+      "id": "01a26798-57df-76f9-8995-2050b010a703",
+      "key": "defillama:world-chain-bridge",
+      "name": "World Chain Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://world.org/",
+      "documentationUrl": null,
+      "description": "World Chain is a permissionless Layer 2 blockchain on Ethereum, built with the OP Stack, offering scalability, security, Sybil resistance, community governance, and is part of the OP Superchain ecosystem",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/world-chain-bridge",
+      "importance": 3,
+      "importanceReason": "World Chain은 OP Superchain 소속 주요 L2로 자산 이동에 캐노니컬 브릿지가 필수 인프라지만, 브릿지 자체는 배경 지식에 가깝다."
+    },
+    {
+      "id": "01a26798-57e2-7338-aeb5-5debf7481ed5",
+      "key": "defillama:xdai-stake-bridge",
+      "name": "xDAI Stake Bridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": "https://www.gnosis.io/",
+      "documentationUrl": null,
+      "description": "The first-ever USD stable blockchain and multi-chain staking token.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/xdai-stake-bridge",
+      "importance": 3,
+      "importanceReason": "Gnosis Chain(xDAI)의 핵심 브릿지 인프라로 해당 체인 이용자에게는 중요하지만, 이더리움 메인넷 전체 관점에서는 범위가 제한적이다."
+    },
+    {
+      "id": "01a26798-57ea-71c3-bd74-fbe8dd18a2bc",
+      "key": "defillama:yearn-finance",
+      "name": "Yearn Finance",
+      "category": "Yield Aggregator",
+      "developer": null,
+      "websiteUrl": "https://yearn.fi/",
+      "documentationUrl": null,
+      "description": "Yearn.finance is an aggregator service for decentralized finance (DeFi) investors, using automation to allow them to maximize profits from yield farming.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/yearn-finance",
+      "importance": 4,
+      "importanceReason": "Yearn은 이더리움 DeFi 수확집약기의 원조격으로 지금도 활발히 운영되며, 생태계를 따라가는 사람이라면 반드시 알아야 할 프로토콜이다."
+    },
+    {
+      "id": "01a26798-5800-73ae-b708-445bbc7b480c",
+      "key": "defillama:yield-basis",
+      "name": "Yield Basis",
+      "category": "Leveraged Farming",
+      "developer": null,
+      "websiteUrl": "https://yieldbasis.com/",
+      "documentationUrl": null,
+      "description": "YieldBasis is an on-chain liquidity protocol solving Impermanent Loss problem in AMM pools. It turns crypto into productive assets starting from Bitcoin. Using Yield Basis, LPs have a direct spot exposure to an asset and earn organic yield with significantly improved risk/reward profile (compared to conventional AMMs).",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/yield-basis",
+      "importance": 3,
+      "importanceReason": "Curve 창업자가 만든 비영구손실 해결 프로토콜로 주목도가 높지만, 신생 프로토콜이라 검증과 장기 영향력이 아직 확실치 않다."
+    },
+    {
+      "id": "01a26798-5829-752e-9d40-72f8b9708005",
+      "key": "defillama:yieldnest",
+      "name": "YieldNest",
+      "category": "Onchain Capital Allocator",
+      "developer": null,
+      "websiteUrl": "https://yieldnest.finance/",
+      "documentationUrl": null,
+      "description": "YieldNest offers curated MAX vaults (ynETHx, ynUSDx, ynRWAx, ynBNB, ynBTCk) and the ynETH and ynLSDe restaking tokens, allocating deposits across risk-adjusted yield strategies.",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/yieldnest",
+      "importance": 3,
+      "importanceReason": "리스테이킹과 온체인 자본 배분은 이더리움의 핵심 주제이나, YieldNest는 EigenLayer 계열 주요 플레이어 대비 상대적으로 중간 규모라 참고 수준이다."
+    },
+    {
+      "id": "01a26798-57f4-700d-ac7a-60a383d6817d",
+      "key": "defillama:zama",
+      "name": "Zama",
+      "category": "Privacy",
+      "developer": null,
+      "websiteUrl": "https://www.zama.org/",
+      "documentationUrl": null,
+      "description": "Zama is an open source cryptography company building state-of-the-art Fully Homomorphic Encryption (FHE) solutions for blockchain",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/zama",
+      "importance": 4,
+      "importanceReason": "Zama는 FHE 기반 블록체인 프라이버시 분야의 선도 기업으로, 이더리움 로드맵의 프라이버시 방향성과 직결되어 넓고 지속적인 영향이 예상된다."
+    },
+    {
+      "id": "01a26798-5813-740f-a4f9-d9b1c794de85",
+      "key": "defillama:zircuit-staking",
+      "name": "Zircuit Staking",
+      "category": "Farm",
+      "developer": null,
+      "websiteUrl": "https://app.zircuit.com/liquidity-hub",
+      "documentationUrl": null,
+      "description": "The Zircuit staking is designed to reward participating users and communities that help bootstrap native, day-one liquidity to Zircuit. Zircuit is a modular zk rollup with AI-enabled security at the sequencer level",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/zircuit-staking",
+      "importance": 2,
+      "importanceReason": "Zircuit이라는 특정 L2의 초기 유동성 부트스트래핑용 스테이킹 프로그램으로, 생태계 전반에 미치는 실무 영향이 틈새 수준이다."
+    },
+    {
+      "id": "01a26798-57f5-7399-a1ee-885786696873",
+      "key": "defillama:zksync-era-txbridge",
+      "name": "zkSync Era txBridge",
+      "category": "Canonical Bridge",
+      "developer": null,
+      "websiteUrl": null,
+      "documentationUrl": null,
+      "description": "Imagine a platform where zksync enthusiasts and developers all come together to learn, create, and innovate",
+      "chains": [
+        "Ethereum"
+      ],
+      "sourceUrl": "https://defillama.com/protocol/zksync-era-txbridge",
+      "importance": 3,
+      "importanceReason": "zkSync Era는 주요 ZK 롤업이며 브릿지는 필수 인프라지만, 설명이 모호하고 브릿지 자체는 일반 이용자에게 배경 지식에 가깝다."
+    }
+  ],
+  "categories": [
+    {
+      "name": "Canonical Bridge",
+      "count": 19
+    },
+    {
+      "name": "Onchain Capital Allocator",
+      "count": 14
+    },
+    {
+      "name": "Risk Curators",
+      "count": 14
+    },
+    {
+      "name": "Lending",
+      "count": 12
+    },
+    {
+      "name": "Liquid Staking",
+      "count": 12
+    },
+    {
+      "name": "Bridge",
+      "count": 11
+    },
+    {
+      "name": "Yield",
+      "count": 10
+    },
+    {
+      "name": "RWA",
+      "count": 7
+    },
+    {
+      "name": "Basis Trading",
+      "count": 6
+    },
+    {
+      "name": "Dexs",
+      "count": 6
+    },
+    {
+      "name": "CDP",
+      "count": 4
+    },
+    {
+      "name": "Yield Aggregator",
+      "count": 4
+    },
+    {
+      "name": "Cross Chain Bridge",
+      "count": 3
+    },
+    {
+      "name": "Leveraged Farming",
+      "count": 3
+    },
+    {
+      "name": "Privacy",
+      "count": 3
+    },
+    {
+      "name": "Liquid Restaking",
+      "count": 2
+    },
+    {
+      "name": "Staking Pool",
+      "count": 2
+    },
+    {
+      "name": "Token Locker",
+      "count": 2
+    },
+    {
+      "name": "CDP Manager",
+      "count": 1
+    },
+    {
+      "name": "Chain",
+      "count": 1
+    },
+    {
+      "name": "Collateral Markets",
+      "count": 1
+    },
+    {
+      "name": "DOR",
+      "count": 1
+    },
+    {
+      "name": "Dual-Token Stablecoin",
+      "count": 1
+    },
+    {
+      "name": "Farm",
+      "count": 1
+    },
+    {
+      "name": "Indexes",
+      "count": 1
+    },
+    {
+      "name": "Insurance",
+      "count": 1
+    },
+    {
+      "name": "Liquidity Manager",
+      "count": 1
+    },
+    {
+      "name": "Options",
+      "count": 1
+    },
+    {
+      "name": "Restaked BTC",
+      "count": 1
+    },
+    {
+      "name": "Restaking",
+      "count": 1
+    },
+    {
+      "name": "Stablecoin Issuer",
+      "count": 1
+    },
+    {
+      "name": "Stablecoin Wrapper",
+      "count": 1
+    },
+    {
+      "name": "Synthetics",
+      "count": 1
+    },
+    {
+      "name": "Uncollateralized Lending",
+      "count": 1
+    }
+  ],
+  "total": 150,
+  "generatedAt": "2026-12-12T02:02:12.000Z"
 }

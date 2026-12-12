@@ -1,7 +1,12 @@
 import { buildCategoryRecord, type CategoryRecord } from '../classify/category-records.js'
 import { classifyArticle, type ClassificationOutcome } from '../classify/classify-article.js'
 import { LlmFatalError, type LlmClient } from '../classify/llm-client.js'
-import { parseAcpHeader, protocolStageFromAcp } from '../classify/protocol-stage.js'
+import {
+  parseAcpHeader,
+  parseProposalHeader,
+  protocolStageFromAcp,
+  protocolStageFromProposal,
+} from '../classify/protocol-stage.js'
 import {
   fetchPendingArticles,
   findIncludingRelease,
@@ -115,6 +120,12 @@ export async function runClassify(
         if (record?.type === 'TECH_UPDATE' && acp) {
           const includedIn = await findIncludingRelease(query, acp.number)
           record = { ...record, stage: protocolStageFromAcp(acp, article.url, includedIn) }
+        }
+        // EIP · ERC · SIMD — the stage comes from the document's own status, as for ACPs
+        const proposal =
+          record?.type === 'TECH_UPDATE' && !acp && article.body ? parseProposalHeader(article.body) : null
+        if (record?.type === 'TECH_UPDATE' && proposal) {
+          record = { ...record, stage: protocolStageFromProposal(proposal, article.url) }
         }
         if (record?.type === 'EVENT' && !(await isKnownTimezone(query, record.timezone))) {
           record = null

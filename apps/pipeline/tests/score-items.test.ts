@@ -25,6 +25,10 @@ describe('shared importance rubric', () => {
     expect(SYSTEM_PROMPT).toContain(IMPORTANCE_RUBRIC)
     expect(scoreSystemPrompt('PROJECT')).toContain(IMPORTANCE_RUBRIC)
     expect(scoreSystemPrompt('EVENT')).toContain(IMPORTANCE_RUBRIC)
+    // 그 체인 기준으로 — 다른 체인(Avalanche)에 없다고 깎지 않는다
+    expect(scoreSystemPrompt('PROJECT', 'solana')).toContain('Solana ecosystem directory')
+    expect(scoreSystemPrompt('PROJECT', 'solana')).not.toContain('Avalanche')
+    expect(scoreSystemPrompt('PROJECT')).toContain('Avalanche ecosystem directory')
   })
 })
 

@@ -21,16 +21,28 @@ export interface ItemScore {
   reason: string
 }
 
-// What is being rated differs; the scale is the shared IMPORTANCE_RUBRIC.
-const SUBJECT: Record<ScoreKind, string> = {
-  PROJECT:
-    'You rate each project listed in the Avalanche ecosystem directory, from the given facts and what you know about it. Judge its relevance to Avalanche, not global fame alone; if you do not know the project, rely on the facts.',
-  EVENT:
-    'You rate each Avalanche ecosystem event (meetup, workshop, hackathon, conference), using only the given facts. Do not reward an event for being in the past or the future; rate what it is.',
+/** 체인 id → 글에 쓰는 이름 (web3-kr 처럼 체인이 아닌 피드는 그대로 둔다) */
+const CHAIN_NAMES: Record<string, string> = {
+  avalanche: 'Avalanche',
+  ethereum: 'Ethereum',
+  solana: 'Solana',
+  'web3-kr': 'the Korean Web3 community',
+}
+export const chainDisplayName = (chain: string) =>
+  CHAIN_NAMES[chain] ?? chain.charAt(0).toUpperCase() + chain.slice(1)
+
+// What is being rated differs; the scale is the shared IMPORTANCE_RUBRIC. The chain is the one the
+// rows belong to — the prompt said "Avalanche" for every chain until 12/12, so Ethereum and Solana
+// projects were marked down for not being on Avalanche.
+const SUBJECT: Record<ScoreKind, (chain: string) => string> = {
+  PROJECT: (chain) =>
+    `You rate each project listed in the ${chain} ecosystem directory, from the given facts and what you know about it. Judge its relevance and impact for people following ${chain}, not global fame alone; never mark a project down for not being on another chain. If you do not know the project, rely on the facts.`,
+  EVENT: (chain) =>
+    `You rate each ${chain} ecosystem event (meetup, workshop, hackathon, conference), using only the given facts. Do not reward an event for being in the past or the future; rate what it is.`,
 }
 
-function systemPrompt(kind: ScoreKind): string {
-  return `${SUBJECT[kind]}
+function systemPrompt(kind: ScoreKind, chain = 'avalanche'): string {
+  return `${SUBJECT[kind](chainDisplayName(chain))}
 ${IMPORTANCE_RUBRIC}
 Reply with ONE JSON object and nothing else: {"scores": [{"id": string, "importance": integer 1-5, "reason": importance_reason}]}
 Return exactly one entry for every input id, with the id copied unchanged.`
@@ -64,24 +76,25 @@ function parseScores(text: string, ids: Set<string>): Map<string, ItemScore> {
   return scores
 }
 
-export function scoreSystemPrompt(kind: ScoreKind): string {
-  return systemPrompt(kind)
+export function scoreSystemPrompt(kind: ScoreKind, chain = 'avalanche'): string {
+  return systemPrompt(kind, chain)
 }
 
 export async function scoreBatch(
   llm: LlmClient,
   kind: ScoreKind,
-  items: ScoreItem[]
+  items: ScoreItem[],
+  chain = 'avalanche'
 ): Promise<Map<string, ItemScore>> {
   const ids = new Set(items.map((i) => i.id))
   const user = JSON.stringify(items.map((i) => ({ id: i.id, ...i.facts })))
-  const first = await llm.complete(systemPrompt(kind), user)
+  const first = await llm.complete(systemPrompt(kind, chain), user)
   try {
     return parseScores(first, ids)
   } catch (error) {
     const problem = error instanceof Error ? error.message : String(error)
     const second = await llm.complete(
-      systemPrompt(kind),
+      systemPrompt(kind, chain),
       `${user}\n\nYour previous reply was rejected: ${problem}. Reply again with ONE valid JSON object.`
     )
     return parseScores(second, ids)

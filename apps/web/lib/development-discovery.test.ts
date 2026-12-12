@@ -150,3 +150,16 @@ test('checkbox filters match any option within a group and combine groups togeth
     3
   )
 })
+
+test('proposal labels follow the document: ACP, EIP, ERC or SIMD', async () => {
+  const { proposalKind, proposalTabLabel, updateKindLabel } = await import('./development-discovery')
+  assert.equal(proposalKind('https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/77-x/README.md'), 'ACP')
+  assert.equal(proposalKind('https://github.com/ethereum/EIPs/blob/abc/EIPS/eip-7928.md'), 'EIP')
+  assert.equal(proposalKind('https://github.com/ethereum/ERCs/blob/abc/ERCS/erc-7579.md'), 'ERC')
+  assert.equal(proposalKind('https://github.com/solana-foundation/solana-improvement-documents/blob/x/proposals/0326-a.md'), 'SIMD')
+  const eip = { subKind: 'ACP', sourceUrl: 'https://github.com/ethereum/EIPs/blob/abc/EIPS/eip-7928.md' }
+  const erc = { subKind: 'ACP', sourceUrl: 'https://github.com/ethereum/ERCs/blob/abc/ERCS/erc-1.md' }
+  assert.equal(proposalTabLabel([eip, erc, { subKind: 'RELEASE', sourceUrl: 'https://x' }]), 'EIP·ERC')
+  assert.equal(proposalTabLabel([]), 'ACP')
+  assert.equal(updateKindLabel({ ...eip, id: 'e', title: 't', summary: '', kind: 'UPDATE' } as ContentEntry), 'EIP')
+})

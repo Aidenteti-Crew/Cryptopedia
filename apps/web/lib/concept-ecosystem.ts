@@ -33,6 +33,28 @@ export const PROJECT_CATEGORY_CONCEPTS: Record<string, string[]> = {
   'Development Infrastructure': ['concept-dev-framework'],
   'Blockchain as a Service': ['concept-appchain', 'concept-node'],
   x402: ['concept-agent-integration'],
+  /* Ethereum · Solana 프로젝트는 DefiLlama 분야 이름을 쓴다 (pipeline DEFILLAMA_PROTOCOLS, 12/12) */
+  Dexs: ['concept-dex-amm'],
+  'Liquidity Manager': ['concept-dex-amm'],
+  Lending: ['concept-oracle'],
+  'Uncollateralized Lending': ['concept-oracle'],
+  'Collateral Markets': ['concept-oracle'],
+  CDP: ['concept-stablecoin', 'concept-oracle'],
+  'CDP Manager': ['concept-stablecoin'],
+  'Stablecoin Issuer': ['concept-stablecoin'],
+  'Dual-Token Stablecoin': ['concept-stablecoin'],
+  'Stablecoin Wrapper': ['concept-stablecoin'],
+  'Liquid Staking': ['concept-proof-of-stake', 'concept-validator'],
+  'Staking Pool': ['concept-proof-of-stake', 'concept-validator'],
+  Restaking: ['concept-proof-of-stake', 'concept-validator'],
+  'Liquid Restaking': ['concept-proof-of-stake'],
+  Bridge: ['concept-bridge', 'concept-cross-chain-messaging'],
+  'Canonical Bridge': ['concept-bridge', 'concept-rollup'],
+  'Cross Chain Bridge': ['concept-bridge', 'concept-cross-chain-messaging'],
+  RWA: ['concept-fungible-token', 'concept-token-standard'],
+  Launchpad: ['concept-fungible-token'],
+  'Prediction Market': ['concept-oracle'],
+  Chain: ['concept-rollup'],
 }
 
 /* 개념 → 그 개념을 쓰는 프로젝트 분야들 (/projects?concept= 필터) */

@@ -162,6 +162,110 @@ sources:
         maxItems: 50
 
   # Ethereum · Solana official X accounts (2026-12-12): 생태계 소식 for the two new chain collections.
+  # ── Ethereum · Solana 개선 제안 (2026-12-12) ──────────────────────────────
+  # The Ethereum and Solana counterparts of Avalanche's ACPs, shown on 개발 업데이트 with their stage
+  # (제안 · 확정 · 적용 · 중단) read from each document's status. Read with git (a partial clone in
+  # PIPELINE_CACHE_DIR), not the GitHub API: the EIP repo alone has ~1,000 documents and the
+  # unauthenticated API allows 60 calls an hour. The first run takes proposals changed in the last
+  # 30 days; after that only new proposals and status changes become updates (not typo fixes).
+  # EIPs: protocol-level only (Core · Networking · Interface). ERCs: app standards are mostly
+  # drafts, so only Review and later. SIMDs: all but withdrawn.
+  - url: 'https://github.com/ethereum/EIPs'
+    chain: 'ethereum'
+    source_name: 'Ethereum Improvement Proposals'
+    source_type: 'CUSTOM'
+    adapter: 'GIT_PROPOSALS'
+    content_kind: 'GOVERNANCE'
+    authority: 'OFFICIAL'
+    min_interval_hours: 6
+    proposals:
+      repo_url: 'https://github.com/ethereum/EIPs.git'
+      branch: 'master'
+      folder: 'EIPS'
+      prefix: 'EIP'
+      number_field: 'eip'
+      categories: ['Core', 'Networking', 'Interface']
+      exclude_statuses: ['Withdrawn', 'Moved']
+      initial_window_days: 30
+
+  - url: 'https://github.com/ethereum/ERCs'
+    chain: 'ethereum'
+    source_name: 'Ethereum Request for Comments'
+    source_type: 'CUSTOM'
+    adapter: 'GIT_PROPOSALS'
+    content_kind: 'GOVERNANCE'
+    authority: 'OFFICIAL'
+    min_interval_hours: 6
+    proposals:
+      repo_url: 'https://github.com/ethereum/ERCs.git'
+      branch: 'master'
+      folder: 'ERCS'
+      prefix: 'ERC'
+      number_field: 'eip'
+      statuses: ['Review', 'Last Call', 'Final', 'Living']
+      initial_window_days: 30
+
+  - url: 'https://github.com/solana-foundation/solana-improvement-documents'
+    chain: 'solana'
+    source_name: 'Solana Improvement Documents'
+    source_type: 'CUSTOM'
+    adapter: 'GIT_PROPOSALS'
+    content_kind: 'GOVERNANCE'
+    authority: 'OFFICIAL'
+    min_interval_hours: 6
+    proposals:
+      repo_url: 'https://github.com/solana-foundation/solana-improvement-documents.git'
+      branch: 'main'
+      folder: 'proposals'
+      prefix: 'SIMD'
+      number_field: 'simd'
+      exclude_statuses: ['Withdrawn']
+      initial_window_days: 30
+
+  # Ethereum Foundation blog (RSS 2.0, free): protocol news, ecosystem support, events and
+  # research — the classifier files each post as tech update, macro, event or general. The feed
+  # holds the whole archive (650+ posts), so only the last 30 days are kept.
+  - url: 'https://blog.ethereum.org/en/feed.xml'
+    chain: 'ethereum'
+    source_name: 'Ethereum Foundation Blog'
+    source_type: 'RSS'
+    adapter: 'RSS'
+    content_kind: 'BLOG'
+    authority: 'OFFICIAL'
+    recency_window_days: 30
+    min_interval_hours: 6
+
+  # ── Ethereum · Solana 프로젝트 (2026-12-12) ───────────────────────────────
+  # Neither chain publishes a project directory like Avalanche's Builder Hub, so projects come
+  # from DefiLlama's public protocol list (api.llama.fi/protocols: free, no key, open data):
+  # the largest protocols by TVL on the chain, one per parent protocol, exchanges (CEX) left out.
+  # Each project links back to its DefiLlama page. Read once a day (the list is ~10 MB).
+  - url: 'https://defillama.com/chain/ethereum'
+    chain: 'ethereum'
+    source_name: 'DefiLlama Ethereum Protocols'
+    source_type: 'WEBSITE'
+    adapter: 'DEFILLAMA_PROTOCOLS'
+    content_kind: 'PROJECT'
+    authority: 'THIRD_PARTY'
+    min_interval_hours: 23
+    defillama:
+      chain_name: 'Ethereum'
+      limit: 150
+      exclude_categories: ['CEX']
+
+  - url: 'https://defillama.com/chain/solana'
+    chain: 'solana'
+    source_name: 'DefiLlama Solana Protocols'
+    source_type: 'WEBSITE'
+    adapter: 'DEFILLAMA_PROTOCOLS'
+    content_kind: 'PROJECT'
+    authority: 'THIRD_PARTY'
+    min_interval_hours: 23
+    defillama:
+      chain_name: 'Solana'
+      limit: 150
+      exclude_categories: ['CEX']
+
   - url: 'https://x.com/ethereum'
     chain: 'ethereum'
     source_name: 'Ethereum X'

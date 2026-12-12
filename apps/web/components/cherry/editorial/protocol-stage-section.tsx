@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 
 import type { ContentEntry } from '@/lib/cryptopedia-types'
+import { proposalKind } from '@/lib/development-discovery'
 import { calendarDay } from '@/lib/editorial-discovery'
 import { stageLabel } from '@/lib/protocol-stage'
 
@@ -38,7 +39,7 @@ export function ProtocolStageSection({ stage }: { stage: ProtocolStage }) {
                 <span className="ml-2 text-xs text-[var(--editorial-muted)]">{stage.evidence}</span>
               )}
             </p>
-            {stage.sourceUrl && <SourceLink href={stage.sourceUrl}>ACP 문서</SourceLink>}
+            {stage.sourceUrl && <SourceLink href={stage.sourceUrl}>{proposalKind(stage.sourceUrl)} 문서</SourceLink>}
           </dd>
         </div>
         <div className="grid gap-1 p-4 sm:grid-cols-[96px_1fr]">

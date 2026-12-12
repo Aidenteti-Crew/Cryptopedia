@@ -27,6 +27,46 @@ function entryUrl(entry: AtomEntry): string {
   return links.find((link) => !link['@_rel'] || link['@_rel'] === 'alternate')?.['@_href'] ?? ''
 }
 
+interface RssItem {
+  title?: string | { '#text'?: string }
+  link?: string | { '#text'?: string }
+  guid?: string | { '#text'?: string }
+  pubDate?: string
+  description?: string | { '#text'?: string }
+  'content:encoded'?: string | { '#text'?: string }
+  'dc:creator'?: string | { '#text'?: string }
+  author?: string | { '#text'?: string }
+}
+
+/** RFC 822 date (pubDate) → ISO; leaves an unreadable date empty so validation drops the item */
+function rssDate(value: string | undefined): string {
+  const date = value ? new Date(value) : null
+  return date && !Number.isNaN(date.getTime()) ? date.toISOString() : ''
+}
+
+function parseRssItems(raw: RssItem | RssItem[] | undefined, source: SourceConfig): NormalizedArticle[] {
+  const items = Array.isArray(raw) ? raw : raw ? [raw] : []
+  return items.map((item) => {
+    const url = text(item.link).trim()
+    const guid = text(item.guid).trim() || url
+    return {
+      sourceUrl: source.url,
+      adapter: source.adapter,
+      contentKind: source.contentKind,
+      authority: source.authority,
+      externalId: guid,
+      guid,
+      title: text(item.title),
+      url,
+      normalizedUrl: normalizeUrl(url),
+      canonicalUrl: normalizeUrl(url),
+      body: text(item['content:encoded']) || text(item.description),
+      publishedAt: rssDate(item.pubDate),
+      author: text(item['dc:creator']) || text(item.author) || undefined,
+    }
+  })
+}
+
 function parseEntries(xml: string, source: SourceConfig): NormalizedArticle[] {
   const parser = new XMLParser({
     ignoreAttributes: false,
@@ -42,7 +82,12 @@ function parseEntries(xml: string, source: SourceConfig): NormalizedArticle[] {
     // single malicious entity regardless of this count.
     processEntities: { maxTotalExpansions: 100000 },
   })
-  const document = parser.parse(xml) as { feed?: { entry?: AtomEntry | AtomEntry[] } }
+  const document = parser.parse(xml) as {
+    feed?: { entry?: AtomEntry | AtomEntry[] }
+    rss?: { channel?: { item?: RssItem | RssItem[] } }
+  }
+  // RSS 2.0 (<rss><channel><item>) — e.g. the Ethereum Foundation blog. Same article shape.
+  if (document.rss) return parseRssItems(document.rss.channel?.item, source)
   const rawEntries = document.feed?.entry
   const entries = Array.isArray(rawEntries) ? rawEntries : rawEntries ? [rawEntries] : []
 
@@ -72,11 +117,13 @@ export class AtomAdapter {
   constructor(private readonly fetchFn: FetchLike = fetch) {}
 
   async collect(source: SourceConfig, cursor: AdapterCursor = {}): Promise<CollectionResult> {
-    if (source.adapter !== 'ATOM') {
+    if (source.adapter !== 'ATOM' && source.adapter !== 'RSS') {
       throw new Error(`AtomAdapter cannot collect adapter=${source.adapter}`)
     }
 
-    const headers = new Headers({ Accept: 'application/atom+xml, application/xml;q=0.9' })
+    const headers = new Headers({
+      Accept: 'application/atom+xml, application/rss+xml, application/xml;q=0.9',
+    })
     if (cursor.etag) headers.set('If-None-Match', cursor.etag)
     if (cursor.lastModified) headers.set('If-Modified-Since', cursor.lastModified)
 
